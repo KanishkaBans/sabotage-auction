@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sabotage Auction Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: three hash views. #screen = 1920x1080 audience stage scaled to the window; #desk = organiser control desk with a live preview; no hash = a chooser. */
+:root{
+  --bg:#EEF1F5; --card:#FFFFFF; --ink:#141C2A; --muted:#5B6778; --line:#CCD4DE; --accent:#2346C8; --accent-soft:#E3E8FB;
+  --amber:#F2B705; --amber-ink:#17191C; --ok:#1F7A4D; --bad:#B42D24; --warn-soft:#FBF0DC;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* audience stage: one deliberate dark look in every theme */
+  --s-bg:#0C1320; --s-panel:#142033; --s-line:#27364D; --s-ink:#F4F6FA; --s-muted:#8F9CB2; --s-amber:#F2B705; --s-blue:#7F99FF; --s-green:#3DD598; --s-red:#FF7A70;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0F151D; --card:#18212C; --ink:#E6EBF1; --muted:#97A4B4; --line:#2D3947; --accent:#8CA4FF; --accent-soft:#1E2947;
+  --ok:#5FCF96; --bad:#FF8A7E; --warn-soft:#352A16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0F151D; --card:#18212C; --ink:#E6EBF1; --muted:#97A4B4; --line:#2D3947; --accent:#8CA4FF; --accent-soft:#1E2947;
+  --ok:#5FCF96; --bad:#FF8A7E; --warn-soft:#352A16; color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- landing ---------- */
+.landing{max-width:860px;margin:0 auto;padding-block:3rem;display:grid;gap:1.5rem}
+.landing h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.choice{display:grid;gap:.4rem;text-align:left;background:var(--card);border:1.5px solid var(--ink);padding:1.25rem;color:var(--ink)}
+.choice b{font-family:var(--f-display);font-size:1.4rem}
+.choice span{color:var(--muted);font-size:.92rem}
+.choice:hover{background:var(--accent-soft)}
+.how{background:var(--card);border:1px solid var(--line);padding:1rem 1.25rem}
+.how ol{margin:.5rem 0 0;padding-left:1.2rem;display:grid;gap:.35rem}
+.status-line{font-size:.85rem;color:var(--muted)}
+
+/* ---------- audience stage ---------- */
+.screen-wrap{position:fixed;inset:0;background:var(--s-bg);overflow:hidden;z-index:5}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--s-bg);color:var(--s-ink);
+  font-family:var(--f-body);overflow:hidden}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(-45deg,var(--s-amber) 0 22px,#17191C 22px 44px)}
+.st-top{position:absolute;left:80px;right:80px;top:48px;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:24px;letter-spacing:.14em;text-transform:uppercase}
+.st-top .brand{color:var(--s-amber);font-weight:600}
+.st-top .where{color:var(--s-muted)}
+.st-body{position:absolute;left:80px;right:80px;top:120px;bottom:64px}
+.fade{animation:fade .45s ease}
+@keyframes fade{from{transform:translateY(18px)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.fade{animation:none}.bump{animation:none!important}}
+
+.v-title{display:grid;place-content:center;justify-items:center;text-align:center;height:100%;gap:36px}
+.v-title h1{font-size:136px;font-weight:800;letter-spacing:-.025em;color:var(--s-ink);max-width:1600px}
+.v-title .tag{font-size:52px;color:var(--s-amber);font-family:var(--f-display);font-weight:600}
+.v-title .facts{display:flex;gap:56px;font-size:32px;color:var(--s-muted)}
+.v-title .facts b{display:block;color:var(--s-ink);font-family:var(--f-mono);font-size:56px}
+.v-title .teams{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:1500px}
+.chip{font-family:var(--f-mono);font-size:26px;padding:8px 18px;border:2px solid var(--s-line);color:var(--s-ink)}
+
+.v-over h2{font-size:72px;font-weight:800;margin-bottom:36px}
+.grid10{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.lcard{background:var(--s-panel);border:2px solid var(--s-line);padding:26px 26px 22px;min-height:330px;display:grid;grid-template-rows:auto auto 1fr auto;gap:12px;position:relative}
+.lcard .n{font-family:var(--f-mono);font-size:24px;color:var(--s-amber);font-weight:600}
+.lcard .nm{font-family:var(--f-display);font-size:44px;font-weight:800;line-height:1.02}
+.lcard .ol{font-size:25px;color:var(--s-muted);line-height:1.3}
+.lcard .rs{font-family:var(--f-mono);font-size:22px;color:var(--s-ink)}
+.lcard.sold{border-color:var(--s-green)} .lcard.passed{opacity:.55} .lcard.live{border-color:var(--s-amber);box-shadow:0 0 0 4px rgba(242,183,5,.25)}
+.badge{position:absolute;top:22px;right:22px;font-family:var(--f-mono);font-size:19px;font-weight:600;padding:4px 10px;letter-spacing:.06em}
+.badge.sold{background:var(--s-green);color:#08140E} .badge.live{background:var(--s-amber);color:#17191C} .badge.passed{background:var(--s-line);color:var(--s-ink)}
+
+.v-spot{display:grid;grid-template-columns:720px 1fr;gap:80px;height:100%}
+.v-spot .left{display:grid;align-content:space-between;padding-top:20px}
+.v-spot .count{font-family:var(--f-mono);font-size:28px;color:var(--s-amber);letter-spacing:.1em;text-transform:uppercase}
+.v-spot .nm{font-family:var(--f-display);font-size:130px;font-weight:800;line-height:.98;letter-spacing:-.02em;margin-top:24px}
+.v-spot .tg{font-size:44px;color:var(--s-muted);margin-top:28px;line-height:1.25}
+.reserve{font-family:var(--f-mono);font-size:36px;color:var(--s-muted)}
+.reserve b{display:block;font-size:96px;color:var(--s-ink);font-weight:600}
+.items{display:grid;gap:22px;align-content:start;padding-top:20px}
+.it{border-bottom:2px solid var(--s-line);padding-bottom:18px}
+.it .lb{font-family:var(--f-mono);font-size:22px;color:var(--s-blue);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.it .tx{font-size:34px;line-height:1.3;margin-top:8px}
+.warnbox{background:rgba(242,183,5,.12);border-left:10px solid var(--s-amber);padding:22px 28px}
+.warnbox .lb{color:var(--s-amber)}
+
+.v-auc{display:grid;grid-template-columns:1fr 640px;gap:56px;height:100%}
+.v-auc .lot .k{font-family:var(--f-mono);font-size:28px;color:var(--s-amber);letter-spacing:.12em;text-transform:uppercase}
+.v-auc .lot .nm{font-family:var(--f-display);font-size:120px;font-weight:800;line-height:1;margin-top:14px;letter-spacing:-.02em}
+.v-auc .lot .tg{font-size:38px;color:var(--s-muted);margin-top:16px}
+.bidbox{margin-top:48px;background:var(--s-panel);border:2px solid var(--s-line);padding:36px 44px}
+.bidbox .lb{font-family:var(--f-mono);font-size:26px;color:var(--s-muted);letter-spacing:.12em;text-transform:uppercase}
+.bidbox .amt{font-family:var(--f-mono);font-size:250px;font-weight:600;line-height:1;color:var(--s-amber);margin-top:6px;display:inline-block}
+.bidbox .amt.idle{color:var(--s-muted)}
+.bidbox .who{font-family:var(--f-display);font-size:68px;font-weight:700;margin-top:10px}
+.bidbox .who.idle{color:var(--s-muted);font-size:44px;font-weight:600}
+.hist{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hist span{font-family:var(--f-mono);font-size:24px;color:var(--s-muted);border:2px solid var(--s-line);padding:6px 14px}
+/* live bidding animations */
+.stage.live::before{animation:tape 1.1s linear infinite}
+@keyframes tape{to{background-position:62.2px 0}}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--s-red);margin-right:14px;vertical-align:1px;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.bidbox{position:relative;overflow:hidden}
+.bidbox .sweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%);transform:translateX(-110%)}
+.bidbox.newbid{animation:flash 1s ease-out}
+.bidbox.newbid .sweep{animation:sweep .9s ease-out}
+@keyframes flash{0%{border-color:var(--s-amber);box-shadow:0 0 0 0 rgba(242,183,5,.6),inset 0 0 160px rgba(242,183,5,.28)}100%{border-color:var(--s-line);box-shadow:0 0 0 48px rgba(242,183,5,0),inset 0 0 0 rgba(242,183,5,0)}}
+@keyframes sweep{to{transform:translateX(110%)}}
+.amt.grow{animation:grow .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes grow{0%{transform:scale(.86)}60%{transform:scale(1.07)}100%{transform:none}}
+.who.swap{animation:swap .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes swap{from{transform:translateX(90px)}to{transform:none}}
+.hist span.pop{animation:pop .45s ease-out}
+@keyframes pop{from{transform:translateX(-46px) scale(.8)}to{transform:none}}
+.prow.lead{animation:leadpulse 1.6s ease-in-out infinite}
+@keyframes leadpulse{0%,100%{box-shadow:0 0 0 3px rgba(242,183,5,.3)}50%{box-shadow:0 0 0 11px rgba(242,183,5,.06)}}
+.prow.lead.jump{animation:rowjump .6s ease-out,leadpulse 1.6s ease-in-out .6s infinite}
+@keyframes rowjump{from{transform:translateX(-30px) scale(1.03)}to{transform:none}}
+.callban{position:absolute;right:30px;top:22px;font-family:var(--f-display);font-weight:800;font-size:50px;letter-spacing:.04em;padding:6px 28px;transform:rotate(3deg);background:var(--s-amber);color:#17191C;z-index:2}
+.callban.c2{background:var(--s-red);color:#1A0B0B;animation:throb .9s ease-in-out infinite}
+.callban.in{animation:callin .55s cubic-bezier(.2,.9,.3,1.3)}
+.callban.c2.in{animation:callin .55s cubic-bezier(.2,.9,.3,1.3),throb .9s ease-in-out .55s infinite}
+@keyframes callin{from{transform:translateX(150%) rotate(3deg)}to{transform:rotate(3deg)}}
+@keyframes throb{50%{transform:rotate(3deg) scale(1.07)}}
+/* sold animations */
+.stampx.slam{animation:slam .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes slam{0%{transform:rotate(-16deg) scale(3.2)}70%{transform:rotate(-3deg) scale(.93)}100%{transform:rotate(-4deg) scale(1)}}
+.st-body.fade.shake,.st-body.shake{animation:shake .5s ease .5s}
+@keyframes shake{20%{transform:translate(-16px,7px)}40%{transform:translate(13px,-9px)}60%{transform:translate(-9px,5px)}80%{transform:translate(5px,-2px)}100%{transform:none}}
+.rise{animation:rise .65s cubic-bezier(.2,.8,.3,1) both}
+.rise.d1{animation-delay:.35s}.rise.d2{animation-delay:.5s}.rise.d3{animation-delay:.65s}.rise.d4{animation-delay:.8s}.rise.d5{animation-delay:.95s}
+@keyframes rise{from{transform:translateY(60px)}to{transform:none}}
+.confetti{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;z-index:6}
+@media (prefers-reduced-motion: reduce){
+  .stage.live::before,.dot,.bidbox.newbid,.bidbox.newbid .sweep,.amt.grow,.who.swap,.hist span.pop,.prow.lead,.prow.lead.jump,
+  .callban,.callban.in,.callban.c2,.stampx.slam,.st-body.shake,.st-body.fade.shake,.rise{animation:none!important}}
+.board h3{font-family:var(--f-mono);font-size:24px;color:var(--s-muted);letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:16px}
+.prow{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:9px 18px;border:2px solid var(--s-line);margin-bottom:8px;background:var(--s-panel);line-height:1.2}
+.prow .pn{font-size:30px;font-weight:600}
+.prow .pp{font-family:var(--f-mono);font-size:34px;font-weight:600;text-align:right}
+.prow .ps{font-size:21px;color:var(--s-muted);grid-column:1 / -1;display:flex;align-items:center;gap:14px}
+.prow .bar{flex:1;height:8px;background:var(--s-line)}
+.prow .bar i{display:block;height:100%;background:var(--s-blue)}
+.prow.lead{border-color:var(--s-amber);box-shadow:0 0 0 3px rgba(242,183,5,.25)}
+.prow.lead .pn::after{content:"  LEADING";font-family:var(--f-mono);font-size:18px;color:var(--s-amber);letter-spacing:.1em}
+.prow.out{opacity:.5}
+
+.v-sold{display:grid;place-content:center;justify-items:center;text-align:center;height:100%;gap:20px}
+.stampx{font-family:var(--f-display);font-weight:800;font-size:210px;color:var(--s-amber);border:14px solid var(--s-amber);padding:0 60px;transform:rotate(-4deg);line-height:1.12;letter-spacing:.04em}
+.stampx.pass{color:var(--s-muted);border-color:var(--s-muted)}
+.v-sold .l1{font-size:64px;margin-top:40px}
+.v-sold .l1 b{font-weight:700}
+.v-sold .l2{font-family:var(--f-mono);font-size:110px;font-weight:600;color:var(--s-amber)}
+.v-sold .l3{font-size:44px;color:var(--s-muted)}
+.v-sold .l3 b{color:var(--s-ink);font-family:var(--f-mono)}
+.v-sold .meth{font-family:var(--f-mono);font-size:26px;color:var(--s-blue);letter-spacing:.12em;text-transform:uppercase}
+
+.v-board{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;height:100%}
+.v-board h2{font-size:56px;font-weight:800;margin-bottom:24px}
+.stbl{width:100%;border-collapse:collapse;font-size:28px}
+.stbl td{padding:12px 10px;border-bottom:2px solid var(--s-line)}
+.stbl td.r{text-align:right;font-family:var(--f-mono)}
+.stbl .mut{color:var(--s-muted)}
+.stbl .gr{color:var(--s-green);font-weight:600}
+
+.wait{display:grid;place-content:center;text-align:center;height:100%;gap:20px}
+.wait h2{font-size:96px;font-weight:800}
+.wait p{font-size:36px;color:var(--s-muted)}
+.fsbtn{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9;font-family:var(--f-mono);font-size:12px;
+  background:rgba(20,32,51,.85);color:#F4F6FA;border:1px solid #27364D;padding:6px 10px;opacity:.25;transition:opacity .2s}
+.fsbtn:hover,.fsbtn:focus-visible{opacity:1}
+.conn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9;font-family:var(--f-mono);font-size:12px;color:#8F9CB2;opacity:.6}
+
+/* ---------- desk ---------- */
+.desk{max-width:1400px;margin:0 auto;padding-block:1rem 3rem;display:grid;gap:1rem}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:.75rem}
+.dhead h1{font-size:1.5rem;font-weight:800}
+.pill{font-family:var(--f-mono);font-size:.75rem;padding:.2rem .55rem;border:1px solid currentColor}
+/* fixed sizes so the desk never moves under the mouse while it saves */
+#stPill{width:19rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#msg{min-height:2.7em}
+#soldBtn{min-width:16.5rem}
+.pill.ok{color:var(--ok)} .pill.bad{color:var(--bad)} .pill.wait{color:var(--muted)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);padding:1rem;display:grid;gap:.75rem;min-width:0}
+.box h2{font-size:1.05rem;display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.box h2 small{font-family:var(--f-mono);font-size:.68rem;font-weight:500;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.btn{border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:.45rem .8rem;font-weight:500;font-size:.9rem}
+.btn:hover:not(:disabled){background:var(--accent-soft)}
+.btn.on{background:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sold{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700;letter-spacing:.04em}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.armed{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.45}
+select,input[type=number],input[type=text]{font:inherit;padding:.4rem .5rem;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
+input[type=number]{width:6.5rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem 1rem;background:var(--accent-soft);padding:.75rem 1rem;align-items:baseline;min-height:4.9rem;align-content:start}
+.now .ln{font-family:var(--f-display);font-weight:700;font-size:1.35rem}
+.now .bd{font-family:var(--f-mono);font-size:1.6rem;font-weight:600;text-align:right}
+.now .sub{color:var(--muted);font-size:.85rem}
+.paddles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.pbtn{display:grid;gap:.1rem;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:.55rem .6rem;min-width:0;height:8.6rem;align-content:start;overflow:hidden}
+.pbtn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.pbtn .k{font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.pbtn .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbtn .act{font-family:var(--f-mono);font-size:1.25rem;color:#fff;background:var(--accent);font-weight:700;padding:.25rem .5rem;margin-top:.25rem;text-align:center}
+.pbtn .act small{display:block;font-size:.72rem;font-weight:500;opacity:.9}
+.pbtn .why{font-size:.75rem;color:var(--muted)}
+.pbtn.lead{border-color:var(--amber);background:var(--warn-soft)}
+.stepper{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem .75rem;border:1.5px dashed var(--line)}
+.stepper .lbl{font-weight:600}
+#stAmt{width:7.5rem;font-family:var(--f-mono);font-size:1.5rem;font-weight:600;text-align:center;padding:.3rem .4rem}
+.btn.step{font-size:1.1rem;font-weight:700;padding:.5rem 1rem}
+.btn.plus{background:var(--accent);border-color:var(--accent);color:#fff;font-size:1.35rem;padding:.55rem 1.5rem}
+.btn.plus:hover:not(:disabled){background:var(--accent);filter:brightness(1.1)}
+.msg{font-size:.88rem;min-height:1.3em}
+.msg.err{color:var(--bad)} .msg.ok{color:var(--ok)}
+.preview{position:relative;width:100%;aspect-ratio:16/9;background:#0C1320;overflow:hidden;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.tbl th{font-family:var(--f-mono);font-size:.66rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.35rem .4rem;border-bottom:1px solid var(--line)}
+.tbl td{padding:.35rem .4rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl input[type=text]{width:100%;padding:.25rem .4rem}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:.3rem;font-size:.84rem;max-height:14rem;overflow:auto}
+.log li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:.4rem}
+.log time{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.keys{font-size:.8rem;color:var(--muted)}
+.keys kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--line);padding:0 .3rem;background:var(--card)}
+.readonly{background:var(--warn-soft);padding:.75rem 1rem;font-size:.9rem}
+details summary{cursor:pointer;font-weight:600}
+.setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.6rem}
+.setgrid label{display:grid;gap:.2rem;font-size:.85rem;color:var(--muted)}
+@media (max-width:1000px){ .dgrid{grid-template-columns:minmax(0,1fr)} .paddles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .choices{grid-template-columns:minmax(0,1fr)} .setgrid{grid-template-columns:minmax(0,1fr)} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =====================================================================
+   PASTE YOUR FIREBASE WEB APP CONFIG HERE
+   Firebase console > Project settings > General > Your apps > Web app > Config
+   Leave the PASTE_ values in place to run on one computer only.
+   ===================================================================== */
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDVxHfnc647rUx29pOzzP_g3qvVNDz_mMw",
+  authDomain: "sabotage-auction.firebaseapp.com",
+  databaseURL: "https://sabotage-auction-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "sabotage-auction",
+  appId: "1:181839820418:web:d8d5d8a97cb9fd3c1ba69b"
+};
+</script>
+<script type="module">
+const cfg = window.FIREBASE_CONFIG || {};
+const ready = cfg.apiKey && !/PASTE/.test(cfg.apiKey) && cfg.databaseURL && !/PASTE/.test(cfg.databaseURL);
+if (ready) {
+  try {
+    const V = "10.12.2";
+    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const dbm = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`);
+    const am = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+    const app = initializeApp(cfg);
+    window.FB = { db: dbm.getDatabase(app), auth: am.getAuth(app),
+      ref: dbm.ref, onValue: dbm.onValue, get: dbm.get, set: dbm.set, remove: dbm.remove,
+      runTransaction: dbm.runTransaction, signInAnonymously: am.signInAnonymously,
+      onAuthStateChanged: am.onAuthStateChanged };
+  } catch (e) { window.FB_ERROR = String((e && e.message) || e); }
+}
+window.FB_READY = true;
+window.dispatchEvent(new Event("fb-ready"));
+</script>
+
+<script>
+(function(){
+"use strict";
+/* ================= static content: the 10 lots ================= */
+const LOTS=[
+ {id:1,name:"GymGhost",tagline:"The gym membership that charges you for skipping.",ol:"A gym membership that charges you for every session you skip.",
+  sells:"A gym membership with a twist. Members commit to a weekly workout schedule and pay a small “ghost fee” for every session they skip. One app gives access to 140 partner gyms.",
+  market:"Adults aged 22–40 in six large cities who have joined a gym before and stopped going.",
+  revenue:"$19 monthly membership plus $6 for each skipped session. Small corporate wellness pilots.",
+  stat:"85,000 members signed up in three years. Net revenue grew 7x, from $3.3M in 2023 to $23.3M in 2025.",
+  warning:"Customers have been disputing their card charges far more often since a pricing update in mid-2024.",reserve:25},
+ {id:2,name:"SnoozePod",tagline:"Nap pods you rent by the minute.",ol:"Soundproof nap pods in offices and stations, booked by the minute.",
+  sells:"Soundproof sleeping pods in office parks and train stations, booked by the minute through an app.",
+  market:"Office workers and commuters in busy business districts who want a short rest during the day.",
+  revenue:"$0.40 per minute of pod use, plus a $29 monthly pass for up to 10 hours.",
+  stat:"Pods run at 92% occupancy at peak times across 210 pods in four cities.",
+  warning:"Cleaning and maintenance costs have risen faster than bookings this year.",reserve:20},
+ {id:3,name:"DryDrop",tagline:"Umbrellas on demand, from a dock on every corner.",ol:"Shared umbrellas you unlock with an app and drop at any dock.",
+  sells:"Shared umbrellas unlocked by app from 1,800 street docks and returned to any dock in the city.",
+  market:"Commuters and tourists in rainy cities who get caught without an umbrella.",
+  revenue:"$1 per unlock plus $0.50 an hour, with a $3 refundable deposit per user.",
+  stat:"1.2 million unlocks in the last rainy season, up 140% on the year before.",
+  warning:"Umbrella replacement costs were much higher than planned last season.",reserve:15},
+ {id:4,name:"NightBite",tagline:"A kitchen that only opens after midnight.",ol:"Hot meals delivered only between midnight and 4am.",
+  sells:"Hot meals delivered between midnight and 4am from three delivery-only kitchens.",
+  market:"Night-shift workers, students and late-night gamers in one large city.",
+  revenue:"Menu prices with no delivery fee; customers order through the NightBite app.",
+  stat:"Average order value is $38, more than double a typical food delivery order.",
+  warning:"A large share of orders comes from a small number of addresses.",reserve:20},
+ {id:5,name:"BoxBack",tagline:"Reusable delivery boxes for online brands.",ol:"Tough reusable boxes that online shops use instead of cardboard.",
+  sells:"Durable delivery boxes that online shops use instead of cardboard. Customers send them back to be reused.",
+  market:"Online fashion and beauty brands that want greener packaging.",
+  revenue:"Brands pay $1.80 for every order shipped in a BoxBack box.",
+  stat:"3.1 million boxes shipped for 40 brands, including 4 of the 10 largest fashion sites.",
+  warning:"Fewer boxes are coming back than the plan assumed.",reserve:25},
+ {id:6,name:"AlarmAngel",tagline:"A real person calls to wake you up.",ol:"Wake-up calls from real people who stay on the line until you're up.",
+  sells:"Morning wake-up calls from trained human callers who stay on the line until you are out of bed.",
+  market:"Students, shift workers and heavy sleepers who sleep through ordinary alarms.",
+  revenue:"$15 a month for one call a day; $25 a month for two.",
+  stat:"97% customer satisfaction and a net promoter score of 74.",
+  warning:"Staffing the early-morning shift is getting harder and more expensive.",reserve:15},
+ {id:7,name:"RoomieMatch",tagline:"Find a flatmate you'll actually like.",ol:"An app that matches flatmates on habits, budget and lifestyle.",
+  sells:"A matchmaking app that pairs flatmates on lifestyle, budget and habits, with verified profiles.",
+  market:"Young professionals and students moving to a new city.",
+  revenue:"$12.99 a month subscription to message matches.",
+  stat:"62% of matched pairs still live together a year later. The app is rated 4.6 stars.",
+  warning:"Advertising costs to find new users keep climbing.",reserve:20},
+ {id:8,name:"BrewBot",tagline:"Robot baristas on campus.",ol:"Robot coffee kiosks in universities and office lobbies.",
+  sells:"Automated coffee kiosks with robotic arms, placed in universities and office lobbies.",
+  market:"Students and office workers who want fast, cheap specialty coffee.",
+  revenue:"Coffee sold at $2.50 a cup. Kiosks are leased from the manufacturer.",
+  stat:"1,400 cups a day across 38 kiosks, with queues at peak hours.",
+  warning:"Some kiosks spend more time out of service than expected.",reserve:30},
+ {id:9,name:"InkWell",tagline:"Handwritten letters, written by robots.",ol:"Robot pens that write real handwritten letters for companies.",
+  sells:"Pen-written letters and cards produced by robotic writers, for companies' customer mailings.",
+  market:"Banks, insurers and property firms that want letters their customers actually open.",
+  revenue:"Companies pay $3.20 per letter, sold as campaigns.",
+  stat:"2.3 million letters sent for 140 corporate clients, including six large banks.",
+  warning:"Repeat orders from clients are lower than the sales team forecast.",reserve:20},
+ {id:10,name:"TinyTrolley",tagline:"Groceries for one, delivered.",ol:"Tiny-portion groceries, like one egg or half a loaf, in 20 minutes.",
+  sells:"Tiny-portion grocery delivery: single eggs, half loaves and 100g packs, delivered in 20 minutes.",
+  market:"People living alone in city apartments who waste food from big packs.",
+  revenue:"Item prices plus a $0.99 delivery fee, with no minimum order.",
+  stat:"Customers order 9.2 times a month, far more often than on rival grocery apps.",
+  warning:"The average basket size has been falling.",reserve:15}
+];
+const LOT=Object.fromEntries(LOTS.map(l=>[l.id,l]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const SID=Math.random().toString(36).slice(2,10);
+const LOCAL_KEY="sabotage-auction-live-v1";
+
+function fresh(){return{v:1,rev:0,by:"",settings:{start:100,inc:2,cap:80,oneWin:true},
+  paddles:"ABCDEFGH".split("").map((c,i)=>({id:i+1,code:c,name:"Team "+c})),
+  lots:{},screen:{type:"title",spot:0,lotId:null},auction:{lotId:null,bids:[]},log:[]};}
+function norm(d){const f=fresh();if(!d||typeof d!=="object")return f;
+  const s=Object.assign(f,d);s.settings=Object.assign(fresh().settings,d.settings||{});
+  if(!Array.isArray(s.paddles)||!s.paddles.length)s.paddles=fresh().paddles;
+  s.lots=s.lots&&typeof s.lots==="object"?s.lots:{};s.screen=Object.assign(fresh().screen,d.screen||{});
+  s.auction=Object.assign({lotId:null,bids:[]},d.auction||{});if(!Array.isArray(s.auction.bids))s.auction.bids=[];
+  if(!Array.isArray(s.log))s.log=[];return s;}
+
+/* ================= shared state ================= */
+let S=null;              // null = not set up yet
+let loaded=false;        // first answer from the store (or local) arrived
+let mode="connecting";   // connecting | live | local
+let canWrite=false, roChecked=false, readOnlyReason="";
+let db=null, ref=null, bc=null;
+let saveState="idle";    // idle | saving | saved | error
+let writing=false, dirty=false;
+
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
+
+/* derived */
+const P=id=>S.paddles.find(p=>p.id===id);
+const lotSt=id=>S.lots[id]||{status:"waiting"};
+const spent=pid=>Object.values(S.lots).reduce((a,l)=>a+(l.status==="sold"&&l.soldTo===pid?(+l.price||0):0),0);
+const purse=pid=>S.settings.start-spent(pid);
+const owned=pid=>{const e=Object.entries(S.lots).find(([,l])=>l.status==="sold"&&l.soldTo===pid);return e?LOT[e[0]]:null;};
+const lead=()=>S.auction.bids.length?S.auction.bids[S.auction.bids.length-1]:null;
+const money=n=>"$"+(Math.round(n*10)/10)+"M";
+
+/* ================= sync: Firebase Realtime Database =================
+   The whole auction is one JSON string at auction/state. Every desk change runs as a
+   Firebase transaction on the latest saved state, so two desks never overwrite each other. */
+let fb=null, stateRef=null, organiser=false, pinChecked=false, online=true, localNote="", authProblem="";
+let lastServer=null;            // last state saved in Firebase
+let pending=[];                 // desk clicks not saved yet: {id, fn, allowEmpty}
+let chain=Promise.resolve(), seq=0;
+let committed=false, REPLAY=false, SILENT=false;
+const DESK_KEY="sabotage-desk-name";
+let deskName=String(ls(DESK_KEY)||"").slice(0,24);
+// a short ID per browser, so the log always shows which desk did what, even with no name typed
+const DESK_ID=(()=>{let id=ls("sabotage-desk-id");if(!id||!/^[A-Z0-9]{4}$/.test(id)){id=Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,"X");ls("sabotage-desk-id",id);}return id;})();
+const parseState=v=>{if(typeof v!=="string")return null;try{return norm(JSON.parse(v));}catch(e){return null;}};
+
+async function connect(){
+  const slow=setTimeout(()=>{if(!loaded)renderStatus(true);},10000);
+  if(!window.FB_READY)await new Promise(r=>{window.addEventListener("fb-ready",r,{once:true});setTimeout(r,12000);});
+  fb=window.FB||null;
+  if(!fb){clearTimeout(slow);startLocal(window.FB_ERROR?"Firebase didn't load ("+window.FB_ERROR+"), so this copy runs on this computer only.":"");return;}
+  mode="live";
+  fb.onValue(fb.ref(fb.db,".info/connected"),snap=>{online=snap.val()===true;renderStatus();});
+  stateRef=fb.ref(fb.db,"auction/state");
+  fb.onValue(stateRef,snap=>{
+    clearTimeout(slow);const v=parseState(snap.val());
+    if(!v||!lastServer||(v.rev||0)>=(lastServer.rev||0))lastServer=v; // never step back to an older copy
+    loaded=true;rebuild();
+  },err=>{clearTimeout(slow);loaded=true;renderAll();renderStatus(false,"Can't read the auction ("+((err&&err.code)||"error")+"). Check the database rules.");});
+  try{
+    await new Promise(res=>{let done=false;
+      fb.onAuthStateChanged(fb.auth,u=>{if(u&&!done){done=true;res();}});
+      fb.signInAnonymously(fb.auth).catch(e=>{authProblem=(e&&e.code)||"auth error";if(!done){done=true;res();}});});
+    const u=fb.auth.currentUser;
+    if(u){const mine=await fb.get(fb.ref(fb.db,"organisers/"+u.uid)).catch(()=>null);organiser=!!(mine&&mine.exists());}
+  }catch(e){authProblem=(e&&e.code)||"auth error";}
+  pinChecked=true;roChecked=true;canWrite=organiser;
+  readOnlyReason=organiser?"":"Enter the desk PIN to run the auction.";
+  renderAll();
+}
+function startLocal(note){
+  mode="local";canWrite=true;roChecked=true;pinChecked=true;organiser=true;localNote=note||"";
+  try{const r=ls(LOCAL_KEY);S=r?norm(JSON.parse(r)):null;}catch(e){S=null;}
+  try{bc=new BroadcastChannel("sabotage-auction-live");bc.onmessage=e=>{if(e.data&&e.data.rev!==undefined){S=norm(e.data);renderAll();}};}catch(e){bc=null;}
+  window.addEventListener("storage",e=>{if(e.key===LOCAL_KEY&&e.newValue){try{S=norm(JSON.parse(e.newValue));renderAll();}catch(_){}}});
+  loaded=true;renderAll();
+}
+async function unlock(pin){
+  const u=fb&&fb.auth.currentUser;
+  if(!u)throw new Error(authProblem?"Firebase sign-in is off ("+authProblem+"). Turn on Anonymous sign-in in Firebase.":"Still connecting. Try again in a moment.");
+  await fb.set(fb.ref(fb.db,"organisers/"+u.uid),String(pin));
+  organiser=true;canWrite=true;readOnlyReason="";
+}
+async function lockDesk(){
+  const u=fb&&fb.auth.currentUser;if(u){try{await fb.remove(fb.ref(fb.db,"organisers/"+u.uid));}catch(e){}}
+  organiser=false;canWrite=false;readOnlyReason="Enter the desk PIN to run the auction.";renderAll();
+}
+function commit(logText){
+  if(!S)return;
+  if(logText){S.log.unshift({t:Date.now(),x:(deskName||("Desk "+DESK_ID))+": "+logText});S.log=S.log.slice(0,60);}
+  S.rev=(S.rev||0)+1;S.by=SID;committed=true;
+  if(!REPLAY)renderAll();
+  if(mode!=="live")persist();
+}
+function persist(){
+  ls(LOCAL_KEY,JSON.stringify(S));try{bc&&bc.postMessage(JSON.parse(JSON.stringify(S)));}catch(e){}saveState="saved";renderStatus();
+}
+/* What the desk shows: the saved state plus this desk's clicks that are still saving. */
+function rebuild(){
+  S=lastServer?norm(JSON.parse(JSON.stringify(lastServer))):null;
+  const done=(S&&S.applied)||[];
+  // a click leaves the waiting list only once the saved state shows it, so it never blinks off screen
+  pending=pending.filter(p=>!done.includes(p.id)&&!p.dropped);
+  if(pending.length){REPLAY=true;SILENT=true;
+    for(const p of pending){if(!S&&!p.allowEmpty)continue;try{committed=false;p.fn();}catch(_){}}
+    SILENT=false;REPLAY=false;}
+  if(!pending.length&&saveState==="saving")saveState="saved";
+  renderAll();
+}
+async function save(item){
+  let saved=false;
+  try{
+    const res=await fb.runTransaction(stateRef,cur=>{
+      let base=parseState(cur);
+      if((cur===null||cur===undefined)&&lastServer)base=norm(JSON.parse(JSON.stringify(lastServer))); // first pass may come before the cache: Firebase re-checks it
+      if(cur!==null&&cur!==undefined&&!base)return; // unreadable data: leave it alone
+      const onScreen=S; // what the desk shows must never change inside a save
+      const baseRev=(base&&base.rev)||0;
+      S=base;committed=false;REPLAY=true;
+      let out;
+      try{
+        item.fn();
+        if(committed&&S){
+          S.rev=baseRev+1; // always counts up by one, even after a reset
+          S.applied=[item.id,...(S.applied||[])].slice(0,40);
+          out=JSON.stringify(S);
+        }
+      }catch(e){out=undefined;}
+      finally{REPLAY=false;S=onScreen;}
+      return out; // undefined = rejected or nothing changed: save nothing
+    },{applyLocally:false});
+    saved=!!(res&&res.committed);
+    // use the value Firebase just saved straight away, rather than waiting for the update to arrive
+    if(saved&&res.snapshot&&typeof res.snapshot.val==="function"){const v=parseState(res.snapshot.val());if(v&&(!lastServer||(v.rev||0)>=(lastServer.rev||0)))lastServer=v;}
+  }catch(e){
+    saveState="error";
+    const msg=String((e&&(e.code||e.message))||"error");
+    if(/permission/i.test(msg)){organiser=false;canWrite=false;readOnlyReason="This desk is locked. Enter the desk PIN again.";}
+    renderStatus(false,"Not saved ("+msg+"). Try again.");
+  }finally{
+    if(!saved)item.dropped=true; // rejected or failed: stop showing it
+    else setTimeout(()=>{item.dropped=true;rebuild();},8000); // safety net if the update never arrives
+    rebuild();
+  }
+}
+
+/* ================= routing ================= */
+function view(){const h=(location.hash||"").replace("#","");return h==="desk"||h==="screen"?h:"home";}
+window.addEventListener("hashchange",()=>{built="";renderAll();});
+let built="";
+
+function renderAll(){
+  const v=view();
+  if(v==="screen"){buildScreen();drawStage($("#mainStage"),true);}
+  else if(v==="desk"){buildDesk();renderDesk();}
+  else buildHome();
+}
+
+/* ================= home ================= */
+function buildHome(){
+  if(built!=="home"){built="home";
+    $("#app").innerHTML=`<div class="landing">
+      <div class="eyebrow">Young Business Leader · Day 1, Round 2</div>
+      <h1>Sabotage Auction Live</h1>
+      <p style="color:var(--muted);max-width:62ch">One page, two views. Organisers run the auction from the desk on one computer; the projector shows the audience screen on another. Both stay in sync over the internet.</p>
+      <div class="choices">
+        <button class="choice" type="button" data-go="desk"><b>Organiser desk</b><span>Show the businesses, take bids, record sales and track every purse.</span></button>
+        <button class="choice" type="button" data-go="screen"><b>Audience screen</b><span>Full-screen view for the projector. It follows the desk automatically.</span></button>
+      </div>
+      <div class="how"><b>How to run it</b><ol>
+        <li>On each organiser laptop, open this site, choose <b>Organiser desk</b> and enter the desk PIN.</li>
+        <li>On the projector computer, open the same site, choose <b>Audience screen</b>, then click <b>Full screen</b> in the bottom-right corner. No PIN needed.</li>
+        <li>Everything you do on the desk appears on the audience screen within a second or two.</li></ol></div>
+      <p class="status-line" id="homeStatus"></p></div>`;
+    $("#app").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{location.hash=b.dataset.go;}));
+  }
+  const hs=$("#homeStatus");
+  if(hs)hs.textContent=mode==="live"?"Connected: shared live data is on.":mode==="local"?"Firebase isn't connected yet, so this copy runs on this computer only (other windows of this browser stay in sync).":"Connecting…";
+}
+
+/* ================= audience screen ================= */
+function buildScreen(){
+  if(built==="screen")return;built="screen";
+  $("#app").innerHTML=`<div class="screen-wrap" id="screenWrap"><div class="stage" id="mainStage"></div></div>
+    <button class="fsbtn" id="fsBtn" type="button">Full screen</button><div class="conn" id="conn"></div>`;
+  const fit=()=>fitStage($("#mainStage"),window.innerWidth,window.innerHeight);
+  window.addEventListener("resize",fit);fit();
+  $("#fsBtn").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){$("#fsBtn").textContent="Full screen not available: use the browser's View menu";}});
+}
+function fitStage(el,w,h){if(!el)return;const s=Math.min(w/1920,h/1080);el.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`;}
+
+let lastKey={};
+function drawStage(el,isMain){
+  if(!el)return;
+  const conn=$("#conn");
+  if(isMain&&conn)conn.textContent=mode==="live"?"live":mode==="local"?"this computer only":"connecting…";
+  let top="",body="",key="";
+  if(!loaded){top="";body=`<div class="wait"><h2>Connecting…</h2><p>Waiting for the auction data.</p></div>`;key="wait";}
+  else if(!S){body=`<div class="wait"><h2>Starting soon</h2><p>Waiting for the organisers to begin.</p></div>`;key="none";}
+  else{
+    const sc=S.screen||{};key=sc.type+":"+(sc.spot??"")+":"+(sc.lotId??"");
+    if(sc.type==="overview"){top="All businesses";body=vOverview();}
+    else if(sc.type==="spotlight"){const i=Math.max(0,Math.min(LOTS.length-1,sc.spot|0));top=`Business ${i+1} of ${LOTS.length}`;body=vSpot(LOTS[i]);}
+    else if(sc.type==="auction"){const l=LOT[S.auction.lotId];top=l?"Live auction":"Auction";body=l?vAuction(l):vBoard();if(!l)key="board";}
+    else if(sc.type==="sold"||sc.type==="passed"){const l=LOT[sc.lotId];top=sc.type==="sold"?"Sold":"Passed";body=l?(sc.type==="sold"?vSold(l):vPassed(l)):vBoard();}
+    else if(sc.type==="board"){top="Results so far";body=vBoard();}
+    else{top="";body=vTitle();}
+  }
+  const prev=el._p||{};
+  const fadeIn=prev.key!==key;
+  const html=`<div class="st-top"><span class="brand"></span><span class="where">${esc(top)}</span></div><div class="st-body">${body}</div>`;
+  const isAuc=!!S&&!!loaded&&S.screen.type==="auction"&&!!LOT[S.auction.lotId];
+  const b=isAuc?lead():null;const nb=isAuc?S.auction.bids.length:0;const call=isAuc?(S.auction.call|0):0;
+  const state={key,nb,amt:b?b.a:0,leader:b?b.p:null,call,html};
+  el.classList.toggle("live",isAuc);
+  if(html===prev.html){el._p=state;return;} // nothing changed: let running animations finish
+  el.innerHTML=html;
+  const bodyEl=el.querySelector(".st-body");
+  if(fadeIn)bodyEl.classList.add("fade");
+  if(isAuc&&!fadeIn){
+    const newBid=nb>(prev.nb||0);
+    if(newBid&&b){
+      el.querySelector(".bidbox")?.classList.add("newbid");
+      const amt=el.querySelector(".amt");
+      if(amt){amt.classList.add("grow");countUp(amt,prev.amt||0,b.a,650);}
+      if(prev.leader!==b.p)el.querySelector(".who")?.classList.add("swap");
+      el.querySelector(".hist span")?.classList.add("pop");
+      el.querySelector(".prow.lead")?.classList.add("jump");
+    }
+    if(call&&call!==prev.call)el.querySelector(".callban")?.classList.add("in");
+  }
+  if(fadeIn&&S&&(S.screen.type==="sold"||S.screen.type==="passed")){
+    el.querySelector(".stampx")?.classList.add("slam");
+    el.querySelectorAll(".v-sold > :not(.stampx)").forEach((n,i)=>n.classList.add("rise","d"+Math.min(5,i+1)));
+    if(S.screen.type==="sold"){
+      bodyEl.classList.add("shake");
+      confetti(el);
+      const pl=el.querySelector("[data-left]");
+      if(pl){const to=+pl.dataset.left,from=+pl.dataset.was;pl.textContent=money(from);setTimeout(()=>countUp(pl,from,to,1300),900);}
+    }
+  }
+  el._p=state;
+}
+const REDUCE=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+function countUp(node,from,to,ms){
+  if(REDUCE||from===to){node.textContent=money(to);return;}
+  const t0=performance.now();let done=false;
+  const step=now=>{if(done||!node.isConnected)return;const u=Math.min(1,(now-t0)/ms);const e=1-Math.pow(1-u,3);
+    node.textContent="$"+Math.round(from+(to-from)*e)+"M";if(u<1)requestAnimationFrame(step);else{done=true;node.textContent=money(to);}};
+  requestAnimationFrame(step);
+  setTimeout(()=>{if(!done&&node.isConnected){done=true;node.textContent=money(to);}},ms+400);
+}
+function confetti(stage){
+  if(REDUCE)return;
+  const cv=document.createElement("canvas");cv.className="confetti";cv.width=1920;cv.height=1080;stage.appendChild(cv);
+  const ctx=cv.getContext("2d");const cols=["#F2B705","#7F99FF","#3DD598","#F4F6FA","#FF7A70"];const ps=[];
+  for(let i=0;i<220;i++){const burst=i<120;
+    ps.push({x:burst?960+(Math.random()-.5)*200:Math.random()*1920,y:burst?560:-40-Math.random()*500,
+      vx:burst?(Math.random()-.5)*26:(Math.random()-.5)*4,vy:burst?-14-Math.random()*20:2+Math.random()*4,
+      r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:10+Math.random()*12,h:6+Math.random()*8,c:cols[i%cols.length]});}
+  const t0=performance.now();
+  const tick=now=>{const t=now-t0;ctx.clearRect(0,0,1920,1080);
+    for(const p of ps){p.vy+=.55;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=Math.max(0,Math.min(1,(3600-t)/700));ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}
+    if(t<3600&&cv.isConnected)requestAnimationFrame(tick);else cv.remove();};
+  setTimeout(()=>requestAnimationFrame(tick),350);
+  setTimeout(()=>cv.remove(),5000);
+}
+function vTitle(){
+  return `<div class="v-title"><h1>Bid blind. Build smart. Survive.</h1>
+   <div class="facts"><div><b>${S.paddles.length}</b>teams</div><div><b>${money(S.settings.start)}</b>each to spend</div><div><b>${LOTS.length}</b>businesses up for auction</div></div></div>`;
+}
+function vOverview(){
+  return `<div class="v-over"><h2>Tonight's ${LOTS.length} businesses</h2><div class="grid10">${LOTS.map((l,i)=>{
+    const st=lotSt(l.id);const live=S.auction.lotId===l.id&&S.screen.type==="auction";
+    let cls="",badge="";
+    if(st.status==="sold"){cls="sold";badge=`<span class="badge sold">SOLD</span>`;}
+    else if(st.status==="passed"){cls="passed";badge=`<span class="badge passed">PASSED</span>`;}
+    else if(live){cls="live";badge=`<span class="badge live">BIDDING</span>`;}
+    const foot=st.status==="sold"?`${esc(P(st.soldTo)?.name||"")} · ${money(st.price)}`:"Up for auction";
+    return `<div class="lcard ${cls}">${badge}<span class="n">${String(i+1).padStart(2,"0")}</span><span class="nm">${esc(l.name)}</span><span class="ol">${esc(l.ol)}</span><span class="rs">${foot}</span></div>`;}).join("")}</div></div>`;
+}
+function vSpot(l){
+  const it=(lb,tx,warn)=>`<div class="it ${warn?"warnbox":""}"><div class="lb">${lb}</div><div class="tx">${esc(tx)}</div></div>`;
+  return `<div class="v-spot"><div class="left"><div><div class="count">Business ${LOTS.indexOf(l)+1} of ${LOTS.length}</div><div class="nm">${esc(l.name)}</div><div class="tg">${esc(l.tagline)}</div></div>
+    <div class="reserve">Bidding starts at<b>$0M</b></div></div>
+    <div class="items">${it("1 · The service or product",l.sells)}${it("2 · Target market",l.market)}${it("3 · Revenue model",l.revenue)}${it("4 · One attractive statistic",l.stat)}${it("5 · One market warning",l.warning,true)}</div></div>`;
+}
+function vAuction(l){
+  const b=lead();const bids=S.auction.bids;
+  const amt=b?money(b.a):"$0M";
+  const who=b?esc(P(b.p)?.name||""):"Waiting for the first bid";
+  const hist=bids.slice(-7,-1).reverse().map(x=>`<span>${esc(P(x.p)?.name||"")} ${money(x.a)}</span>`).join("");
+  const call=S.auction.call|0;
+  const ban=b&&call?`<div class="callban c${call}">${call===1?"GOING ONCE…":"GOING TWICE…"}</div>`:"";
+  return `<div class="v-auc"><div class="lot"><div class="k"><span class="dot"></span>Now bidding · business ${LOTS.indexOf(l)+1} of ${LOTS.length}</div><div class="nm">${esc(l.name)}</div><div class="tg">${esc(l.tagline)}</div>
+    <div class="bidbox"><div class="sweep"></div>${ban}<div class="lb">${b?"Current bid":"Bidding starts at"}</div><div class="amt ${b?"":"idle"}">${amt}</div><div class="who ${b?"":"idle"}">${who}</div>
+    ${hist?`<div class="hist">${hist}</div>`:""}</div></div>
+    <div class="board">${purseBoard(b?b.p:null)}</div></div>`;
+}
+function purseBoard(leadId){
+  const max=S.settings.start||100;
+  return `<h3>Purses</h3>${S.paddles.map(p=>{const pu=purse(p.id);const o=owned(p.id);
+    const out=S.settings.oneWin&&o;const cls=(p.id===leadId?"lead ":"")+(out?"out":"");
+    return `<div class="prow ${cls}"><span class="pn">${esc(p.name)}</span><span class="pp">${money(pu)}</span>
+      <span class="ps"><span>${o?"Owns "+esc(o.name):"Still bidding"}</span><span class="bar"><i style="width:${Math.max(0,Math.min(100,pu/max*100))}%"></i></span></span></div>`;}).join("")}`;
+}
+function vSold(l){
+  const st=lotSt(l.id);const p=P(st.soldTo);const left=purse(st.soldTo);
+  const remaining=S.paddles.filter(x=>!owned(x.id)).length;
+  return `<div class="v-sold"><div class="stampx">SOLD</div>
+    ${st.method==="sealed"?`<div class="meth">Sealed round award</div>`:""}
+    <div class="l1"><b>${esc(p?.name||"")}</b> bought <b>${esc(l.name)}</b></div>
+    <div class="l2">for ${money(st.price)}</div>
+    <div class="l3">Purse left: <b data-left="${left}" data-was="${left+(+st.price||0)}">${money(left)}</b> (was ${money(left+(+st.price||0))})</div>
+    <div class="l3" style="font-size:32px">${remaining} ${remaining===1?"team still has":"teams still have"} no business</div></div>`;
+}
+function vPassed(l){
+  return `<div class="v-sold"><div class="stampx pass">PASSED</div><div class="l1">No bids on <b>${esc(l.name)}</b></div>
+    <div class="l3">It moves to the sealed round.</div></div>`;
+}
+function vBoard(){
+  const rows=LOTS.map(l=>{const st=lotSt(l.id);
+    const s=st.status==="sold"?`<span class="gr">${esc(P(st.soldTo)?.name||"")}</span>`:st.status==="passed"?`<span class="mut">Passed</span>`:`<span class="mut">Not yet sold</span>`;
+    return `<tr><td>${esc(l.name)}</td><td>${s}</td><td class="r">${st.status==="sold"?money(st.price):""}</td></tr>`;}).join("");
+  const prow=S.paddles.map(p=>{const o=owned(p.id);return `<tr><td>${esc(p.name)}</td><td class="mut">${o?esc(o.name):"—"}</td><td class="r">${money(purse(p.id))}</td></tr>`;}).join("");
+  return `<div class="v-board"><div><h2>Businesses</h2><table class="stbl">${rows}</table></div><div><h2>Purses</h2><table class="stbl">${prow}</table></div></div>`;
+}
+
+/* ================= organiser desk ================= */
+let msgText="",msgKind="";
+let lastOpenLot=null;
+let kbdOn=ls("sabotage-kbd")==="1";
+function say(t,k){if(SILENT)return;msgText=t;msgKind=k||"";const m=$("#msg");if(m){m.textContent=t;m.className="msg "+(k||"");}}
+function buildDesk(){
+  if(built==="desk")return;built="desk";
+  $("#app").innerHTML=`<div class="desk">
+   <div class="dhead"><div><div class="eyebrow">Sabotage Auction · Organiser desk</div><h1>Run the auction</h1></div>
+     <div class="row"><label class="row" style="gap:.4rem" for="deskName"><span class="keys">Your name in the log</span>
+       <input type="text" id="deskName" maxlength="24" placeholder="Desk ${DESK_ID}" style="width:9rem"></label>
+     <span class="pill wait" id="stPill">Connecting…</span>
+     <button class="btn" type="button" id="toScreen">Show audience screen in this window</button>
+     <button class="btn" type="button" id="toHome">Home</button></div></div>
+   <div id="deskNote"></div>
+   <div id="deskMain"></div></div>`;
+  const dn=$("#deskName");dn.value=deskName;
+  dn.addEventListener("change",()=>{deskName=dn.value.trim().slice(0,24);ls(DESK_KEY,deskName);});
+  $("#toScreen").addEventListener("click",()=>{location.hash="screen";});
+  $("#toHome").addEventListener("click",()=>{location.hash="";});
+}
+function renderStatus(slow,errText){
+  const pill=$("#stPill");if(!pill)return;
+  if(errText){pill.className="pill bad";pill.textContent=errText;return;}
+  if(mode==="local"){pill.className="pill wait";pill.textContent="This computer only (Firebase not connected)";return;}
+  if(loaded&&!online){pill.className="pill bad";pill.textContent="Offline: reconnecting…";return;}
+  if(!loaded){pill.className="pill wait";pill.textContent=slow?"Still connecting: check the internet connection":"Connecting…";return;}
+  if(saveState==="saving"){pill.className="pill wait";pill.textContent="Saving…";return;}
+  if(saveState==="error"){pill.className="pill bad";pill.textContent="Last change not saved";return;}
+  pill.className="pill ok";pill.textContent="Live: audience screen in sync";
+}
+function renderDesk(){
+  renderStatus();
+  const note=$("#deskNote"),main=$("#deskMain");
+  if(mode==="live"&&pinChecked&&!organiser){
+    if(!note.querySelector("#pinForm")){
+      note.innerHTML=`<div class="box" style="max-width:34rem"><h2>Unlock the desk</h2>
+        <p>Enter the desk PIN to run the auction. The audience screen doesn't need it.</p>
+        <form class="row" id="pinForm"><input type="password" id="pinIn" autocomplete="off" aria-label="Desk PIN" style="width:11rem">
+        <button class="btn primary" type="submit">Unlock</button></form><p class="msg" id="pinMsg"></p></div>`;
+      $("#pinForm").addEventListener("submit",async e=>{e.preventDefault();const pin=$("#pinIn").value.trim();const m=$("#pinMsg");
+        if(!pin){m.textContent="Type the PIN first.";m.className="msg err";return;}
+        m.textContent="Checking…";m.className="msg";
+        try{await unlock(pin);note.innerHTML="";renderAll();}
+        catch(err){m.textContent=/permission/i.test(String(err&&(err.code||err.message)))?"That PIN didn't work.":String((err&&err.message)||err);m.className="msg err";}});
+    }
+  }else if(mode==="live"&&organiser){
+    if(!note.querySelector("#lockBtn")){note.innerHTML=`<div class="row" style="justify-content:flex-end"><button class="btn" type="button" id="lockBtn">Lock this desk</button></div>`;
+      $("#lockBtn").addEventListener("click",lockDesk);}
+  }else note.innerHTML=localNote?`<div class="readonly">${esc(localNote)}</div>`:"";
+  if(!loaded){main.innerHTML=`<div class="box"><p>Connecting to the auction data…</p></div>`;return;}
+  if(!S){
+    main.innerHTML=`<div class="box"><h2>No auction set up yet</h2><p>Start a new auction with 8 teams (Team A to Team H), $100M each, and the 10 businesses. You can rename teams and change the settings afterwards.</p>
+      <div class="row"><button class="btn primary" type="button" id="setup" ${canWrite?"":"disabled"}>Set up the auction</button></div></div>`;
+    $("#setup").addEventListener("click",()=>act(()=>{if(S){say("The auction is already set up.","ok");return;}S=fresh();commit("Auction set up");},null,true));
+    return;
+  }
+  if(!main.querySelector("#deskBody"))main.innerHTML=deskSkeleton();
+  wireDeskOnce();
+  updDesk();
+}
+function deskSkeleton(){
+  return `<div id="deskBody" class="dgrid">
+   <div style="display:grid;gap:1rem;min-width:0">
+    <section class="box"><h2>On the audience screen <small>click to switch</small></h2>
+     <div class="seg" id="scrBtns">
+      <button class="btn" type="button" data-scr="title">1. Title</button>
+      <button class="btn" type="button" data-scr="overview">2. All businesses</button>
+      <button class="btn" type="button" data-scr="spotlight">3. One business at a time</button>
+      <button class="btn" type="button" data-scr="auction">4. Auction</button>
+      <button class="btn" type="button" data-scr="board">5. Results board</button></div>
+     <div class="row"><button class="btn" type="button" id="spPrev" aria-label="Previous business">◀ Previous</button>
+      <select id="spSel" aria-label="Business to show"></select>
+      <button class="btn" type="button" id="spNext" aria-label="Next business">Next ▶</button>
+      <span class="keys">Arrow keys move through businesses.</span></div></section>
+
+    <section class="box"><h2>Auction <small>open bidding</small></h2>
+     <div class="row"><select id="lotSel" aria-label="Business to auction"></select><button class="btn primary" type="button" id="openLot">Open bidding on screen</button></div>
+     <div class="now" id="nowBox"></div>
+     <p class="keys" style="margin:0">Click <b>+ $2M</b> on the team that raised its paddle. The bid goes up on screen straight away.</p>
+     <div class="paddles" id="padGrid"></div>
+     <div class="row"><span class="keys">Jump bid:</span><input type="number" id="jmpAmt" min="1" step="1" placeholder="$M" aria-label="Jump bid in millions">
+      <select id="jmpPad" aria-label="Team making the jump bid"></select><button class="btn" type="button" id="jmpBid">Enter jump bid</button></div>
+     <div class="row"><button class="btn" type="button" id="undoBid">Undo last bid</button>
+      <button class="btn" type="button" id="go1Btn">Going once</button>
+      <button class="btn" type="button" id="go2Btn">Going twice</button>
+      <button class="btn sold" type="button" id="soldBtn">SOLD</button>
+      <button class="btn" type="button" id="passBtn">Pass: no bid</button></div>
+     <p class="msg" id="msg" role="status"></p>
+     <p class="keys"><label style="display:inline-flex;gap:.35rem;align-items:center;color:var(--ink)"><input type="checkbox" id="kbdOn"> Use keyboard shortcuts</label>
+      (off unless ticked): <kbd>1</kbd>–<kbd>8</kbd> + $2M for team A–H · <kbd>G</kbd> going once, then twice · <kbd>S</kbd> sold · <kbd>U</kbd> undo bid</p></section>
+
+    <section class="box"><h2>Sealed round or correction <small>record a sale directly</small></h2>
+     <div class="row"><select id="manPad" aria-label="Team"></select><select id="manLot" aria-label="Business"></select>
+      <input type="number" id="manAmt" min="1" step="1" placeholder="$M" aria-label="Price in millions">
+      <label class="row" style="gap:.3rem"><input type="checkbox" id="manSealed" checked> Sealed round</label>
+      <button class="btn primary" type="button" id="manRec">Record sale</button></div>
+     <p class="msg" id="manMsg"></p></section>
+   </div>
+   <div style="display:grid;gap:1rem;min-width:0">
+    <section class="box"><h2>Audience sees <small>live preview</small></h2><div class="preview" id="prevWrap"><div class="stage" id="prevStage"></div></div></section>
+    <section class="box"><h2>Teams and purses <small>click a name to rename</small></h2>
+     <table class="tbl"><thead><tr><th>Team</th><th>Business</th><th class="r">Paid</th><th class="r">Purse</th><th></th></tr></thead><tbody id="purseBody"></tbody></table></section>
+    <section class="box"><details><summary>Settings and reset</summary>
+     <div class="setgrid">
+      <label>Starting purse ($M)<input type="number" id="setStart" min="1" step="1"></label>
+      <label>Minimum raise ($M)<input type="number" id="setInc" min="1" step="1"></label>
+      <label>Bid cap ($M)<input type="number" id="setCap" min="1" step="1"></label>
+      <label class="row" style="gap:.4rem;color:var(--ink)"><input type="checkbox" id="setOne"> One business per team</label></div>
+     <div class="row" style="margin-top:.75rem"><button class="btn" type="button" id="saveSet">Save settings</button>
+      <button class="btn danger" type="button" id="resetAll">Reset the whole auction</button></div></details></section>
+    <section class="box"><h2>Log</h2><ul class="log" id="logList"></ul></section>
+   </div></div>`;
+}
+let wired=false;
+function wireDeskOnce(){
+  if(wired&&$("#scrBtns")?.dataset.w)return;wired=true;$("#scrBtns").dataset.w="1";
+  $("#scrBtns").querySelectorAll("[data-scr]").forEach(b=>b.addEventListener("click",()=>act(()=>setScreen(b.dataset.scr))));
+  $("#spPrev").addEventListener("click",()=>act(()=>spot(-1)));
+  $("#spNext").addEventListener("click",()=>act(()=>spot(1)));
+  $("#spSel").addEventListener("change",e=>{const v=+e.target.value;act(()=>{S.screen={type:"spotlight",spot:v,lotId:null};commit();});});
+  $("#openLot").addEventListener("click",e=>{const id=+$("#lotSel").value,btn=e.currentTarget;act(()=>openLot(id,btn),()=>openLot(id,null));});
+  $("#jmpBid").addEventListener("click",()=>{const v=+$("#jmpAmt").value,pid=+$("#jmpPad").value;
+    if(!(v>0)){say("Type the jump bid in $M first.","err");return;}act(()=>bid(pid,v));});
+  $("#undoBid").addEventListener("click",()=>{const x=seen();act(()=>undoBid(x));});
+  $("#soldBtn").addEventListener("click",()=>{const x=seen();act(()=>sold(x));});
+  {const ko=$("#kbdOn");ko.checked=kbdOn;ko.addEventListener("change",()=>{kbdOn=ko.checked;ls("sabotage-kbd",kbdOn?"1":"0");});}
+  $("#go1Btn").addEventListener("click",()=>act(()=>going(1)));
+  $("#go2Btn").addEventListener("click",()=>act(()=>going(2)));
+  $("#passBtn").addEventListener("click",e=>{const btn=e.currentTarget;act(()=>pass(btn),()=>pass(null));});
+  $("#manRec").addEventListener("click",()=>{const a=readManual();act(()=>manualSale(a));});
+  $("#saveSet").addEventListener("click",()=>{const v=readSettings();act(()=>saveSettings(v));});
+  $("#resetAll").addEventListener("click",e=>{const btn=e.currentTarget;act(()=>resetAll(btn),()=>resetAll(null));});
+  $("#padGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pad]");if(b){const pid=+b.dataset.pad;act(()=>bid(pid));}});
+  $("#purseBody").addEventListener("change",e=>{const i=e.target.closest("[data-name]");if(i){const pid=+i.dataset.name,v=i.value;act(()=>rename(pid,v));}});
+  $("#purseBody").addEventListener("click",e=>{const b=e.target.closest("[data-undo]");if(b){const id=+b.dataset.undo;act(()=>undoSale(id,b),()=>undoSale(id,null));}});
+  const pw=$("#prevWrap");const fitP=()=>fitStage($("#prevStage"),pw.clientWidth,pw.clientHeight);
+  try{new ResizeObserver(fitP).observe(pw);}catch(e){window.addEventListener("resize",fitP);}fitP();
+  fillSettings();
+}
+/* fn: runs now. replay: runs again on the latest saved state (defaults to fn; pass a version without confirm steps). */
+function act(fn,replay,allowEmpty){
+  if(!canWrite){say(readOnlyReason||"You can't change the auction from this account.","err");return;}
+  if(!S&&!allowEmpty)return;
+  committed=false;
+  try{fn();}catch(e){say("That didn't work: "+(e&&e.message||e),"err");return;}
+  if(mode==="live"&&committed){
+    const item={id:DESK_ID+"-"+Date.now().toString(36)+"-"+(++seq),fn:replay||fn,allowEmpty:!!allowEmpty};
+    pending.push(item);saveState="saving";renderStatus();
+    chain=chain.then(()=>save(item));
+  }
+}
+function arm(btn,label,fn){
+  if(btn.dataset.armed==="1"){btn.dataset.armed="";btn.classList.remove("armed");btn.textContent=btn.dataset.label;fn();return;}
+  btn.dataset.label=btn.textContent;btn.dataset.armed="1";btn.classList.add("armed");btn.textContent=label;
+  setTimeout(()=>{if(btn.dataset.armed==="1"){btn.dataset.armed="";btn.classList.remove("armed");btn.textContent=btn.dataset.label;}},4000);
+}
+function fillSelect(sel,opts,keep){const v=sel.value;sel.innerHTML=opts.map(o=>`<option value="${esc(o.v)}">${esc(o.t)}</option>`).join("");
+  if(keep&&opts.some(o=>String(o.v)===v))sel.value=v;}
+function fillSettings(){$("#setStart").value=S.settings.start;$("#setInc").value=S.settings.inc;$("#setCap").value=S.settings.cap;$("#setOne").checked=!!S.settings.oneWin;}
+
+function updDesk(){
+  if(!$("#deskBody"))return;
+  const sc=S.screen.type;
+  $("#scrBtns").querySelectorAll("[data-scr]").forEach(b=>{const on=b.dataset.scr===sc||(b.dataset.scr==="auction"&&(sc==="sold"||sc==="passed"));b.classList.toggle("on",on);});
+  fillSelect($("#spSel"),LOTS.map((l,i)=>({v:i,t:`${i+1}. ${l.name}`})),false);$("#spSel").value=String(S.screen.spot|0);
+  const open=LOTS.filter(l=>lotSt(l.id).status!=="sold");
+  fillSelect($("#lotSel"),open.map(l=>({v:l.id,t:`${l.name}${lotSt(l.id).status==="passed"?" (passed)":""}`})),true);
+  // follow the open business only when it changes, so a choice made in the dropdown is never undone by a refresh
+  if(S.auction.lotId!==lastOpenLot){lastOpenLot=S.auction.lotId;if(S.auction.lotId&&open.some(l=>l.id===S.auction.lotId))$("#lotSel").value=String(S.auction.lotId);}
+  // now box
+  const l=LOT[S.auction.lotId];const b=lead();
+  $("#nowBox").innerHTML=l?`<span class="ln">${esc(l.name)}</span><span class="bd">${b?money(b.a):"No bids"}</span>
+     <span class="sub">Started at $0M · ${S.auction.bids.length} bid${S.auction.bids.length===1?"":"s"}</span><span class="sub" style="text-align:right">${b?"Leading: "+esc(P(b.p)?.name||""):"Next bid: "+money(nextAmt())}</span>`
+    :`<span class="ln">No business open</span><span class="bd"></span><span class="sub">Pick a business above and open bidding.</span>`;
+  // paddles
+  const padHTML=S.paddles.map((p,i)=>{const amt=nextAmt();const why=l?bidProblem(p.id,amt):"Open a business first";const isLead=b&&b.p===p.id;
+    return `<button class="pbtn ${isLead?"lead":""}" type="button" data-pad="${p.id}" ${why||!canWrite?"disabled":""} aria-label="Raise for ${esc(p.name)}">
+      <span class="k">${i+1} · ${esc(p.code)} · purse ${money(purse(p.id))}</span><span class="nm">${esc(p.name)}</span>
+      ${why?`<span class="why">${esc(why)}</span>`:`<span class="act">+ $${+S.settings.inc||1}M<small>bid becomes ${money(amt)}</small></span>`}</button>`;}).join("");
+  {const pg=$("#padGrid");if(pg._h!==padHTML){pg.innerHTML=padHTML;pg._h=padHTML;}} // redraw only when something on the buttons changed
+  const padOpts=S.paddles.map(p=>({v:p.id,t:`${p.code} · ${p.name}`}));
+  fillSelect($("#manPad"),padOpts,true);
+  fillSelect($("#jmpPad"),padOpts,true);
+  fillSelect($("#manLot"),open.map(l=>({v:l.id,t:l.name})),true);
+  $("#soldBtn").disabled=!l||!canWrite;$("#soldBtn").textContent=b?`SOLD to ${P(b.p)?.name||""} for ${money(b.a)}`:"SOLD";$("#passBtn").disabled=!l||!!b||!canWrite;$("#undoBid").disabled=!b||!canWrite;
+  {const c=S.auction.call|0;$("#go1Btn").disabled=!b||!canWrite||c>=1;$("#go2Btn").disabled=!b||!canWrite||c>=2;
+   $("#go1Btn").classList.toggle("on",c===1);$("#go2Btn").classList.toggle("on",c===2);}$("#openLot").disabled=!open.length||!canWrite;
+  // purse table
+  if(!$("#purseBody").contains(document.activeElement)){
+    $("#purseBody").innerHTML=S.paddles.map(p=>{const o=owned(p.id);const st=o?lotSt(o.id):null;
+      return `<tr><td><input type="text" data-name="${p.id}" value="${esc(p.name)}" aria-label="Name for team ${esc(p.code)}" maxlength="28"></td>
+        <td>${o?esc(o.name):"—"}</td><td class="r mono">${st?money(st.price):""}</td><td class="r mono"><b>${money(purse(p.id))}</b></td>
+        <td>${o?`<button class="btn danger" type="button" data-undo="${o.id}" style="padding:.2rem .5rem;font-size:.78rem">Undo sale</button>`:""}</td></tr>`;}).join("");
+  }
+  $("#logList").innerHTML=S.log.slice(0,40).map(e=>{const d=new Date(e.t);return `<li><time>${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}:${String(d.getSeconds()).padStart(2,"0")}</time><span>${esc(e.x)}</span></li>`;}).join("")||"<li><time></time><span>Nothing yet.</span></li>";
+  drawStage($("#prevStage"),false);
+  const pw=$("#prevWrap");if(pw)fitStage($("#prevStage"),pw.clientWidth,pw.clientHeight);
+}
+
+/* ================= actions ================= */
+function minNext(){const b=lead();const inc=(+S.settings.inc||1);return b?b.a+inc:inc;}
+function nextAmt(){return LOT[S.auction.lotId]?minNext():0;}
+function bidProblem(pid,amt){
+  const l=LOT[S.auction.lotId];if(!l)return "Open a business first";
+  const b=lead();
+  if(S.settings.oneWin&&owned(pid))return "Already owns "+owned(pid).name;
+  if(b&&b.p===pid)return "Already leading";
+  if(!(amt>0))return "Enter an amount";
+  if(amt<minNext())return "Must be at least "+money(minNext());
+  if(amt>S.settings.cap)return "Over the "+money(S.settings.cap)+" cap";
+  if(amt>purse(pid))return "Purse is only "+money(purse(pid));
+  return "";
+}
+function setScreen(t){
+  if(t==="auction"){S.screen={type:"auction",spot:S.screen.spot|0,lotId:S.auction.lotId};}
+  else S.screen={type:t,spot:S.screen.spot|0,lotId:null};
+  commit();say("");
+}
+function spot(d){const i=((S.screen.type==="spotlight"?(S.screen.spot|0)+d:(S.screen.spot|0)))%LOTS.length;S.screen={type:"spotlight",spot:(i+LOTS.length)%LOTS.length,lotId:null};commit();}
+function openLot(id,btn){
+  const l=LOT[id];if(!l)return;
+  if(lotSt(id).status==="sold"){say(l.name+" is already sold.","err");return;}
+  const cur=LOT[S.auction.lotId];
+  if(cur&&cur.id===id){ // already open: never restart it and lose its bids
+    if(S.screen.type!=="auction"){S.screen={type:"auction",spot:S.screen.spot|0,lotId:id};commit();}
+    say("Bidding is already open on "+l.name+". Its bids are kept.","ok");return;}
+  if(cur&&S.auction.bids.length&&btn&&btn.dataset.armed!=="1"){arm(btn,"Click again: drop the bids on "+cur.name,()=>openLot(id,null));return;}
+  S.auction={lotId:id,bids:[]};S.screen={type:"auction",spot:S.screen.spot|0,lotId:id};
+  commit("Bidding opened on "+l.name+" at $0M");say("Bidding is open on "+l.name+".","ok");
+}
+function bid(pid,amount){
+  const amt=amount>0?amount:nextAmt();const p=P(pid);if(!p)return;
+  const why=bidProblem(pid,amt);if(why){say(p.name+": "+why,"err");return;}
+  S.auction.bids.push({p:pid,a:amt});S.auction.call=0;
+  if(S.screen.type!=="auction")S.screen={type:"auction",spot:S.screen.spot|0,lotId:S.auction.lotId};
+  commit(p.name+" bids "+money(amt)+" on "+LOT[S.auction.lotId].name);
+  if(amount>0){const j=$("#jmpAmt");if(j)j.value="";}say(p.name+" leads at "+money(amt)+".","ok");
+}
+function undoBid(exp){if(exp&&changed(exp)){say("The bids changed on the other desk. Check the latest bid before undoing.","err");return;}
+  const b=S.auction.bids.pop();if(!b)return;S.auction.call=0;commit("Bid removed: "+(P(b.p)?.name||"")+" "+money(b.a));say("Last bid removed.","ok");}
+function going(n){
+  const l=LOT[S.auction.lotId];const b=lead();
+  if(!l||!b){say("Going once and going twice need a leading bid first.","err");return;}
+  const cur=S.auction.call|0;const next=n||Math.min(2,cur+1);
+  if(next===cur){say("Already at going "+(cur===1?"once":"twice")+". Press SOLD or wait for a new bid.","err");return;}
+  S.auction.call=next;
+  commit(`Going ${next===1?"once":"twice"}: ${P(b.p)?.name||""} at ${money(b.a)}`);say(`Going ${next===1?"once":"twice"} is on screen.`,"ok");
+}
+/* What the organiser saw when they clicked, so a bid from the other desk is never sold or undone by surprise. */
+function seen(){const b=S&&LOT[S.auction.lotId]?lead():null;return b?{lot:S.auction.lotId,p:b.p,a:b.a,n:S.auction.bids.length}:null;}
+function changed(exp){const now=seen();return !!exp&&(!now||now.lot!==exp.lot||now.p!==exp.p||now.a!==exp.a||now.n!==exp.n);}
+function sold(exp){
+  const l=LOT[S.auction.lotId];const b=lead();
+  if(exp&&changed(exp)){say(b&&l?`A new bid came in from the other desk: ${P(b.p)?.name||""} ${money(b.a)}. Check it and press SOLD again.`:"The other desk already closed this business. Nothing was sold.","err");return;}
+  if(!l){say("Open bidding on a business first.","err");return;}
+  if(!b){say("No one has bid yet. Click + $2M on the team that bid, then press SOLD.","err");return;}
+  S.lots[l.id]={status:"sold",soldTo:b.p,price:b.a,method:"open"};
+  S.auction={lotId:null,bids:[]};S.screen={type:"sold",spot:S.screen.spot|0,lotId:l.id};
+  commit(`SOLD: ${P(b.p).name} bought ${l.name} for ${money(b.a)}. Purse left ${money(purse(b.p))}`);
+  say(`Sold to ${P(b.p).name} for ${money(b.a)}. Their purse is now ${money(purse(b.p))}.`,"ok");
+}
+function pass(btn){
+  const l=LOT[S.auction.lotId];if(!l||lead())return;
+  if(btn&&btn.dataset.armed!=="1"){arm(btn,"Click again to pass",()=>pass(null));return;}
+  S.lots[l.id]={status:"passed"};S.auction={lotId:null,bids:[]};S.screen={type:"passed",spot:S.screen.spot|0,lotId:l.id};
+  commit("PASSED: no bid on "+l.name);say(l.name+" passed. It can be sold in the sealed round.","ok");
+}
+function readManual(){return{pid:+$("#manPad").value,id:+$("#manLot").value,raw:$("#manAmt").value,amt:+$("#manAmt").value,sealed:$("#manSealed").checked};}
+function manualSale(a){
+  const {pid,id,amt,sealed}=a;
+  const p=P(pid),l=LOT[id],m=$("#manMsg");
+  const err=t=>{if(m){m.textContent=t;m.className="msg err";}};
+  if(!p||!l)return err("Pick a team and a business.");
+  if(lotSt(id).status==="sold")return err(l.name+" is already sold.");
+  if(a.raw===""||!(amt>=0))return err("Enter the price in $M.");
+  if(amt>S.settings.cap)return err("That is over the "+money(S.settings.cap)+" cap.");
+  if(amt>purse(pid))return err(p.name+" only has "+money(purse(pid))+".");
+  if(S.settings.oneWin&&owned(pid))return err(p.name+" already owns "+owned(pid).name+".");
+  S.lots[id]={status:"sold",soldTo:pid,price:amt,method:sealed?"sealed":"manual"};
+  if(S.auction.lotId===id)S.auction={lotId:null,bids:[]};
+  S.screen={type:"sold",spot:S.screen.spot|0,lotId:id};
+  commit(`${sealed?"Sealed award":"Recorded sale"}: ${p.name} bought ${l.name} for ${money(amt)}. Purse left ${money(purse(pid))}`);
+  if(m){m.textContent=`Recorded. ${p.name} now has ${money(purse(pid))}.`;m.className="msg ok";}$("#manAmt").value="";
+}
+function undoSale(id,btn){
+  const l=LOT[id];const st=lotSt(id);if(st.status!=="sold")return;
+  if(btn&&btn.dataset.armed!=="1"){arm(btn,"Confirm undo",()=>undoSale(id,null));return;}
+  const p=P(st.soldTo);delete S.lots[id];
+  if((S.screen.type==="sold")&&S.screen.lotId===id)S.screen={type:"board",spot:S.screen.spot|0,lotId:null};
+  commit(`Sale undone: ${l.name} (was ${p?.name||""} for ${money(st.price)})`);say("Sale undone. "+l.name+" is back on the list.","ok");
+}
+function rename(pid,name){const p=P(pid);const n=String(name||"").trim().slice(0,28);if(!p||!n||n===p.name)return;const old=p.name;p.name=n;commit(`${old} renamed to ${n}`);}
+function readSettings(){return{start:+$("#setStart").value,inc:+$("#setInc").value,cap:+$("#setCap").value,oneWin:$("#setOne").checked};}
+function saveSettings(v){
+  if(!(v.start>0&&v.inc>0&&v.cap>0)){say("Settings need positive numbers.","err");return;}
+  S.settings={start:v.start,inc:v.inc,cap:v.cap,oneWin:!!v.oneWin};commit("Settings changed");say("Settings saved.","ok");
+}
+function resetAll(btn){
+  if(btn&&btn.dataset.armed!=="1"){arm(btn,"Click again: erase every bid and sale",()=>resetAll(null));return;}
+  const names=S.paddles.map(p=>p.name);S=fresh();S.paddles.forEach((p,i)=>{if(names[i])p.name=names[i];});
+  commit("Auction reset");fillSettings();say("Auction reset. Team names were kept.","ok");
+}
+
+/* keyboard (desk only) */
+document.addEventListener("keydown",e=>{
+  if(view()!=="desk"||!S||!canWrite||!kbdOn)return;
+  const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="SELECT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(/^[1-8]$/.test(k)){const p=S.paddles[+k-1];if(p&&S.auction.lotId){e.preventDefault();const pid=p.id;act(()=>bid(pid));}}
+  else if(k==="g"||k==="G"){if(S.auction.lotId&&lead()){e.preventDefault();act(()=>going(0));}}
+  else if(k==="s"||k==="S"){if(S.auction.lotId&&lead()){e.preventDefault();const x=seen();act(()=>sold(x));}}
+  else if(k==="u"||k==="U"){if(lead()){e.preventDefault();const x=seen();act(()=>undoBid(x));}}
+  else if(k==="ArrowRight"&&S.screen.type==="spotlight"){e.preventDefault();act(()=>spot(1));}
+  else if(k==="ArrowLeft"&&S.screen.type==="spotlight"){e.preventDefault();act(()=>spot(-1));}
+});
+
+renderAll();
+connect();
+})();
+</script>
+</body>
+</html>
