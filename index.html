@@ -683,7 +683,7 @@ function vSpot(l){
   const it=(lb,tx,warn)=>`<div class="it ${warn?"warnbox":""}"><div class="lb">${lb}</div><div class="tx">${esc(tx)}</div></div>`;
   return `<div class="v-spot"><div class="left"><div><div class="count">Business ${LOTS.indexOf(l)+1} of ${LOTS.length}</div><div class="nm">${esc(l.name)}</div><div class="tg">${esc(l.tagline)}</div></div>
     <div class="reserve">Bidding starts at<b>${money(l.reserve||0)}</b></div></div>
-    <div class="items">${it("1 · The service or product",l.sells)}${it("2 · Target market",l.market)}${it("3 · Revenue model",l.revenue)}${it("4 · One attractive statistic",l.stat)}${it("5 · One market warning",l.warning,true)}</div></div>`;
+    <div class="items">${it("1 · The product",l.sells)}${it("2 · Target market",l.market)}${it("3 · Revenue model",l.revenue)}${it("4 · One attractive statistic",l.stat)}${it("5 · One market warning",l.warning,true)}</div></div>`;
 }
 function vAuction(l){
   const b=lead();const bids=S.auction.bids;
