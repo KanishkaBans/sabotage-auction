@@ -5,23 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sabotage Auction Live</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Audiowide&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: three hash views. #screen = 1920x1080 audience stage scaled to the window; #desk = organiser control desk with a live preview; no hash = a chooser. */
 :root{
-  --bg:#EEF1F5; --card:#FFFFFF; --ink:#141C2A; --muted:#5B6778; --line:#CCD4DE; --accent:#2346C8; --accent-soft:#E3E8FB;
+  --bg:#F1F4FC; --card:#FFFFFF; --ink:#0B1A3F; --muted:#56638A; --line:#CBD5EE; --accent:#1332B5; --accent-soft:#E4EAFF;
   --amber:#F2B705; --amber-ink:#17191C; --ok:#1F7A4D; --bad:#B42D24; --warn-soft:#FBF0DC;
+  --f-brand:"Audiowide","Archivo",sans-serif;
+  --navy-grad:linear-gradient(118deg,#1838C4 0%,#0C2A86 24%,#071A4E 44%,#020B1D 66%,#01060E 100%);
+  --leader:linear-gradient(90deg,#F3EDB5 0%,#FFFFFF 48%,#E6B3F5 100%);
   --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   /* audience stage: one deliberate dark look in every theme */
-  --s-bg:#0C1320; --s-panel:#142033; --s-line:#27364D; --s-ink:#F4F6FA; --s-muted:#8F9CB2; --s-amber:#F2B705; --s-blue:#7F99FF; --s-green:#3DD598; --s-red:#FF7A70;
+  --s-bg:#020B1D; --s-panel:rgba(9,26,74,.72); --s-line:#26407F; --s-ink:#F5F7FF; --s-muted:#A6B4DC; --s-amber:#F3E3A0; --s-lav:#E6B3F5; --s-blue:#86A6FF; --s-green:#5BE0A8; --s-red:#FF7D8C;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0F151D; --card:#18212C; --ink:#E6EBF1; --muted:#97A4B4; --line:#2D3947; --accent:#8CA4FF; --accent-soft:#1E2947;
+  --bg:#050D22; --card:#0C1A3E; --ink:#E9EEFF; --muted:#9DABD3; --line:#22356E; --accent:#86A6FF; --accent-soft:#16275C;
   --ok:#5FCF96; --bad:#FF8A7E; --warn-soft:#352A16; color-scheme:dark }}
 :root[data-theme="dark"]{
-  --bg:#0F151D; --card:#18212C; --ink:#E6EBF1; --muted:#97A4B4; --line:#2D3947; --accent:#8CA4FF; --accent-soft:#1E2947;
+  --bg:#050D22; --card:#0C1A3E; --ink:#E9EEFF; --muted:#9DABD3; --line:#22356E; --accent:#86A6FF; --accent-soft:#16275C;
   --ok:#5FCF96; --bad:#FF8A7E; --warn-soft:#352A16; color-scheme:dark }
 
 *{box-sizing:border-box}
@@ -36,86 +39,112 @@ button:disabled{cursor:not-allowed}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
+/* ---------- brand bar (landing and desk) ---------- */
+.brandbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--navy-grad);color:#fff;
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px))) calc(-1*max(16px,env(safe-area-inset-right,0px)));padding:.8rem max(16px,2vw);border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,#86A6FF,#F3EDB5,#E6B3F5) 1}
+.brandbar .ath{height:42px;filter:brightness(0) invert(1);display:block}
+.brandbar .ybl{display:grid;justify-items:center;line-height:1;font-family:var(--f-brand)}
+.brandbar .ybl span{font-size:.8rem;letter-spacing:.24em;margin-right:-.24em}
+.brandbar .ybl b{font-weight:400;font-size:1.7rem;letter-spacing:.08em;background:var(--leader);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brandbar .plate{display:flex;align-items:center;gap:.9rem;background:#fff;border-radius:10px;padding:.45rem .8rem}
+.brandbar .plate img{height:30px;display:block}
+.brandbar .plate i{width:1px;height:26px;background:#D5DCEB}
+@media (max-width:900px){.brandbar .ybl{display:none}.brandbar .plate img{height:22px}}
+@media (max-width:560px){.brandbar .plate img.amba,.brandbar .plate img.prme{display:none}}
+
 /* ---------- landing ---------- */
 .landing{max-width:860px;margin:0 auto;padding-block:3rem;display:grid;gap:1.5rem}
-.landing h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+.landing h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+:root[data-theme="dark"] .landing h1{color:var(--ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .landing h1{color:var(--ink)}}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.choice{display:grid;gap:.4rem;text-align:left;background:var(--card);border:1.5px solid var(--ink);padding:1.25rem;color:var(--ink)}
+.choice{display:grid;gap:.4rem;text-align:left;background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--accent);border-radius:12px;padding:1.25rem;color:var(--ink);box-shadow:0 6px 20px rgba(11,26,63,.07)}
 .choice b{font-family:var(--f-display);font-size:1.4rem}
 .choice span{color:var(--muted);font-size:.92rem}
-.choice:hover{background:var(--accent-soft)}
-.how{background:var(--card);border:1px solid var(--line);padding:1rem 1.25rem}
+.choice:hover{background:var(--accent-soft);border-color:var(--accent)}
+.how{background:var(--card);border:1px solid var(--line);padding:1rem 1.25rem;border-radius:12px}
 .how ol{margin:.5rem 0 0;padding-left:1.2rem;display:grid;gap:.35rem}
 .status-line{font-size:.85rem;color:var(--muted)}
 
 /* ---------- audience stage ---------- */
-.screen-wrap{position:fixed;inset:0;background:var(--s-bg);overflow:hidden;z-index:5}
-.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--s-bg);color:var(--s-ink);
+.screen-wrap{position:fixed;inset:0;background:#01060E;overflow:hidden;z-index:5}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--navy-grad);color:var(--s-ink);
   font-family:var(--f-body);overflow:hidden}
-.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(-45deg,var(--s-amber) 0 22px,#17191C 22px 44px)}
-.st-top{position:absolute;left:80px;right:80px;top:48px;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:24px;letter-spacing:.14em;text-transform:uppercase}
-.st-top .brand{color:var(--s-amber);font-weight:600}
-.st-top .where{color:var(--s-muted)}
-.st-body{position:absolute;left:80px;right:80px;top:120px;bottom:64px}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 520px at 50% 108%,rgba(70,110,255,.22),transparent 70%)}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;z-index:3;background:linear-gradient(90deg,#1838C4,#86A6FF 25%,#F3EDB5 50%,#FFFFFF 62%,#E6B3F5 80%,#1838C4);background-size:200% 100%}
+.st-chrome{position:absolute;left:0;right:0;top:0;height:120px;z-index:2;pointer-events:none}
+.lg-ath{position:absolute;left:72px;top:30px;height:70px;filter:brightness(0) invert(1)}
+.lg-plate{position:absolute;right:64px;top:26px;height:78px;display:flex;align-items:center;gap:26px;padding:0 24px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.lg-plate img{height:48px;display:block}
+.lg-plate img.prme{height:52px}
+.lg-plate i{width:2px;height:44px;background:#D5DCEB}
+.st-top{position:absolute;left:350px;top:50px;font-family:var(--f-brand);font-size:24px;letter-spacing:.16em;text-transform:uppercase;z-index:2;
+  padding-left:26px;border-left:2px solid rgba(255,255,255,.35);line-height:34px}
+.st-top .where{color:var(--s-ink)}
+.st-body{position:absolute;left:80px;right:80px;top:140px;bottom:56px;z-index:1}
+.grad{background:var(--leader);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fade{animation:fade .45s ease}
 @keyframes fade{from{transform:translateY(18px)}to{transform:none}}
 @media (prefers-reduced-motion: reduce){.fade{animation:none}.bump{animation:none!important}}
 
-.v-title{display:grid;place-content:center;justify-items:center;text-align:center;height:100%;gap:36px}
-.v-title h1{font-size:136px;font-weight:800;letter-spacing:-.025em;color:var(--s-ink);max-width:1600px}
-.v-title .tag{font-size:52px;color:var(--s-amber);font-family:var(--f-display);font-weight:600}
+.v-title{display:grid;place-content:center;justify-items:center;text-align:center;height:100%;gap:30px}
+.v-title .yb{font-family:var(--f-brand);font-size:60px;letter-spacing:.2em;line-height:1;margin-right:-.2em}
+.v-title .ld{font-family:var(--f-brand);font-size:156px;letter-spacing:.06em;line-height:1;margin-top:-6px}
+.v-title .ev{font-family:var(--f-brand);font-size:26px;letter-spacing:.24em;color:var(--s-muted);text-transform:uppercase}
+.v-title h1{font-size:78px;font-weight:800;letter-spacing:-.015em;color:var(--s-ink);max-width:1600px;margin-top:10px}
 .v-title .facts{display:flex;gap:56px;font-size:32px;color:var(--s-muted)}
 .v-title .facts b{display:block;color:var(--s-ink);font-family:var(--f-mono);font-size:56px}
 .v-title .teams{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:1500px}
-.chip{font-family:var(--f-mono);font-size:26px;padding:8px 18px;border:2px solid var(--s-line);color:var(--s-ink)}
+.chip{font-family:var(--f-mono);font-size:26px;padding:8px 18px;border:2px solid var(--s-line);color:var(--s-ink);border-radius:999px}
 
 .v-over h2{font-size:72px;font-weight:800;margin-bottom:36px}
 .grid10{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
-.lcard{background:var(--s-panel);border:2px solid var(--s-line);padding:26px 26px 22px;min-height:330px;display:grid;grid-template-rows:auto auto 1fr auto;gap:12px;position:relative}
+.lcard{background:var(--s-panel);border:2px solid var(--s-line);border-radius:14px;padding:26px 26px 22px;min-height:330px;display:grid;grid-template-rows:auto auto 1fr auto;gap:12px;position:relative}
 .lcard .n{font-family:var(--f-mono);font-size:24px;color:var(--s-amber);font-weight:600}
 .lcard .nm{font-family:var(--f-display);font-size:44px;font-weight:800;line-height:1.02}
 .lcard .ol{font-size:25px;color:var(--s-muted);line-height:1.3}
 .lcard .rs{font-family:var(--f-mono);font-size:22px;color:var(--s-ink)}
-.lcard.sold{border-color:var(--s-green)} .lcard.passed{opacity:.55} .lcard.live{border-color:var(--s-amber);box-shadow:0 0 0 4px rgba(242,183,5,.25)}
+.lcard.sold{border-color:var(--s-green)} .lcard.passed{opacity:.55} .lcard.live{border-color:var(--s-amber);box-shadow:0 0 0 4px rgba(243,227,160,.25)}
 .badge{position:absolute;top:22px;right:22px;font-family:var(--f-mono);font-size:19px;font-weight:600;padding:4px 10px;letter-spacing:.06em}
 .badge.sold{background:var(--s-green);color:#08140E} .badge.live{background:var(--s-amber);color:#17191C} .badge.passed{background:var(--s-line);color:var(--s-ink)}
 
 .v-spot{display:grid;grid-template-columns:720px 1fr;gap:80px;height:100%}
 .v-spot .left{display:grid;align-content:space-between;padding-top:20px}
-.v-spot .count{font-family:var(--f-mono);font-size:28px;color:var(--s-amber);letter-spacing:.1em;text-transform:uppercase}
+.v-spot .count{font-family:var(--f-brand);font-size:28px;color:var(--s-amber);letter-spacing:.14em;text-transform:uppercase}
 .v-spot .nm{font-family:var(--f-display);font-size:130px;font-weight:800;line-height:.98;letter-spacing:-.02em;margin-top:24px}
 .v-spot .tg{font-size:44px;color:var(--s-muted);margin-top:28px;line-height:1.25}
 .reserve{font-family:var(--f-mono);font-size:36px;color:var(--s-muted)}
 .reserve b{display:block;font-size:96px;color:var(--s-ink);font-weight:600}
-.items{display:grid;gap:22px;align-content:start;padding-top:20px}
-.it{border-bottom:2px solid var(--s-line);padding-bottom:18px}
+.items{display:grid;gap:16px;align-content:start;padding-top:10px}
+.it{border-bottom:2px solid rgba(134,166,255,.28);padding-bottom:14px}
 .it .lb{font-family:var(--f-mono);font-size:22px;color:var(--s-blue);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-.it .tx{font-size:34px;line-height:1.3;margin-top:8px}
-.warnbox{background:rgba(242,183,5,.12);border-left:10px solid var(--s-amber);padding:22px 28px}
-.warnbox .lb{color:var(--s-amber)}
+.it .tx{font-size:32px;line-height:1.3;margin-top:6px}
+.warnbox{background:linear-gradient(90deg,rgba(230,179,245,.16),rgba(230,179,245,.04));border-left:10px solid var(--s-lav);padding:22px 28px;border-radius:0 12px 12px 0}
+.warnbox .lb{color:var(--s-lav)}
 
 .v-auc{display:grid;grid-template-columns:1fr 640px;gap:56px;height:100%}
-.v-auc .lot .k{font-family:var(--f-mono);font-size:28px;color:var(--s-amber);letter-spacing:.12em;text-transform:uppercase}
+.v-auc .lot .k{font-family:var(--f-brand);font-size:28px;color:var(--s-amber);letter-spacing:.14em;text-transform:uppercase}
 .v-auc .lot .nm{font-family:var(--f-display);font-size:120px;font-weight:800;line-height:1;margin-top:14px;letter-spacing:-.02em}
 .v-auc .lot .tg{font-size:38px;color:var(--s-muted);margin-top:16px}
-.bidbox{margin-top:48px;background:var(--s-panel);border:2px solid var(--s-line);padding:36px 44px}
+.bidbox{margin-top:48px;background:var(--s-panel);border:2px solid var(--s-line);padding:36px 44px;border-radius:18px}
 .bidbox .lb{font-family:var(--f-mono);font-size:26px;color:var(--s-muted);letter-spacing:.12em;text-transform:uppercase}
-.bidbox .amt{font-family:var(--f-mono);font-size:250px;font-weight:600;line-height:1;color:var(--s-amber);margin-top:6px;display:inline-block}
-.bidbox .amt.idle{color:var(--s-muted)}
+.bidbox .amt{font-family:var(--f-mono);font-size:250px;font-weight:600;line-height:1;margin-top:6px;display:inline-block;background:var(--leader);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bidbox .amt.idle{background:none;color:var(--s-muted)}
 .bidbox .who{font-family:var(--f-display);font-size:68px;font-weight:700;margin-top:10px}
 .bidbox .who.idle{color:var(--s-muted);font-size:44px;font-weight:600}
 .hist{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hist span{font-family:var(--f-mono);font-size:24px;color:var(--s-muted);border:2px solid var(--s-line);padding:6px 14px}
+.hist span{font-family:var(--f-mono);font-size:24px;color:var(--s-muted);border:2px solid var(--s-line);padding:6px 14px;border-radius:999px}
 /* live bidding animations */
-.stage.live::before{animation:tape 1.1s linear infinite}
-@keyframes tape{to{background-position:62.2px 0}}
+.stage.live::before{animation:tape 2.4s linear infinite}
+@keyframes tape{to{background-position:-200% 0}}
 .dot{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--s-red);margin-right:14px;vertical-align:1px;animation:blink 1.2s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
 .bidbox{position:relative;overflow:hidden}
 .bidbox .sweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%);transform:translateX(-110%)}
 .bidbox.newbid{animation:flash 1s ease-out}
 .bidbox.newbid .sweep{animation:sweep .9s ease-out}
-@keyframes flash{0%{border-color:var(--s-amber);box-shadow:0 0 0 0 rgba(242,183,5,.6),inset 0 0 160px rgba(242,183,5,.28)}100%{border-color:var(--s-line);box-shadow:0 0 0 48px rgba(242,183,5,0),inset 0 0 0 rgba(242,183,5,0)}}
+@keyframes flash{0%{border-color:var(--s-amber);box-shadow:0 0 0 0 rgba(243,227,160,.6),inset 0 0 160px rgba(243,227,160,.28)}100%{border-color:var(--s-line);box-shadow:0 0 0 48px rgba(243,227,160,0),inset 0 0 0 rgba(243,227,160,0)}}
 @keyframes sweep{to{transform:translateX(110%)}}
 .amt.grow{animation:grow .5s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes grow{0%{transform:scale(.86)}60%{transform:scale(1.07)}100%{transform:none}}
@@ -124,10 +153,10 @@ button:disabled{cursor:not-allowed}
 .hist span.pop{animation:pop .45s ease-out}
 @keyframes pop{from{transform:translateX(-46px) scale(.8)}to{transform:none}}
 .prow.lead{animation:leadpulse 1.6s ease-in-out infinite}
-@keyframes leadpulse{0%,100%{box-shadow:0 0 0 3px rgba(242,183,5,.3)}50%{box-shadow:0 0 0 11px rgba(242,183,5,.06)}}
+@keyframes leadpulse{0%,100%{box-shadow:0 0 0 3px rgba(243,227,160,.3)}50%{box-shadow:0 0 0 11px rgba(243,227,160,.06)}}
 .prow.lead.jump{animation:rowjump .6s ease-out,leadpulse 1.6s ease-in-out .6s infinite}
 @keyframes rowjump{from{transform:translateX(-30px) scale(1.03)}to{transform:none}}
-.callban{position:absolute;right:30px;top:22px;font-family:var(--f-display);font-weight:800;font-size:50px;letter-spacing:.04em;padding:6px 28px;transform:rotate(3deg);background:var(--s-amber);color:#17191C;z-index:2}
+.callban{position:absolute;right:30px;top:22px;font-family:var(--f-brand);font-weight:800;font-size:50px;letter-spacing:.04em;padding:6px 28px;transform:rotate(3deg);background:var(--s-amber);color:#17191C;z-index:2}
 .callban.c2{background:var(--s-red);color:#1A0B0B;animation:throb .9s ease-in-out infinite}
 .callban.in{animation:callin .55s cubic-bezier(.2,.9,.3,1.3)}
 .callban.c2.in{animation:callin .55s cubic-bezier(.2,.9,.3,1.3),throb .9s ease-in-out .55s infinite}
@@ -146,30 +175,30 @@ button:disabled{cursor:not-allowed}
   .stage.live::before,.dot,.bidbox.newbid,.bidbox.newbid .sweep,.amt.grow,.who.swap,.hist span.pop,.prow.lead,.prow.lead.jump,
   .callban,.callban.in,.callban.c2,.stampx.slam,.st-body.shake,.st-body.fade.shake,.rise{animation:none!important}}
 .board h3{font-family:var(--f-mono);font-size:24px;color:var(--s-muted);letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:16px}
-.prow{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:9px 18px;border:2px solid var(--s-line);margin-bottom:8px;background:var(--s-panel);line-height:1.2}
+.prow{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:9px 18px;border:2px solid var(--s-line);margin-bottom:8px;background:var(--s-panel);line-height:1.2;border-radius:10px}
 .prow .pn{font-size:30px;font-weight:600}
 .prow .pp{font-family:var(--f-mono);font-size:34px;font-weight:600;text-align:right}
 .prow .ps{font-size:21px;color:var(--s-muted);grid-column:1 / -1;display:flex;align-items:center;gap:14px}
-.prow .bar{flex:1;height:8px;background:var(--s-line)}
-.prow .bar i{display:block;height:100%;background:var(--s-blue)}
-.prow.lead{border-color:var(--s-amber);box-shadow:0 0 0 3px rgba(242,183,5,.25)}
+.prow .bar{flex:1;height:8px;background:var(--s-line);border-radius:4px;overflow:hidden}
+.prow .bar i{display:block;height:100%;background:linear-gradient(90deg,#86A6FF,#E6B3F5)}
+.prow.lead{border-color:var(--s-amber);box-shadow:0 0 0 3px rgba(243,227,160,.25)}
 .prow.lead .pn::after{content:"  LEADING";font-family:var(--f-mono);font-size:18px;color:var(--s-amber);letter-spacing:.1em}
 .prow.out{opacity:.5}
 
 .v-sold{display:grid;place-content:center;justify-items:center;text-align:center;height:100%;gap:20px}
-.stampx{font-family:var(--f-display);font-weight:800;font-size:210px;color:var(--s-amber);border:14px solid var(--s-amber);padding:0 60px;transform:rotate(-4deg);line-height:1.12;letter-spacing:.04em}
+.stampx{font-family:var(--f-brand);font-weight:400;font-size:190px;color:var(--s-amber);border:14px solid var(--s-amber);padding:0 60px;transform:rotate(-4deg);line-height:1.12;letter-spacing:.04em}
 .stampx.pass{color:var(--s-muted);border-color:var(--s-muted)}
 .v-sold .l1{font-size:64px;margin-top:40px}
 .v-sold .l1 b{font-weight:700}
-.v-sold .l2{font-family:var(--f-mono);font-size:110px;font-weight:600;color:var(--s-amber)}
+.v-sold .l2{font-family:var(--f-mono);font-size:110px;font-weight:600;background:var(--leader);-webkit-background-clip:text;background-clip:text;color:transparent}
 .v-sold .l3{font-size:44px;color:var(--s-muted)}
 .v-sold .l3 b{color:var(--s-ink);font-family:var(--f-mono)}
-.v-sold .meth{font-family:var(--f-mono);font-size:26px;color:var(--s-blue);letter-spacing:.12em;text-transform:uppercase}
+.v-sold .meth{font-family:var(--f-brand);font-size:26px;color:var(--s-blue);letter-spacing:.12em;text-transform:uppercase}
 
 .v-board{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;height:100%}
 .v-board h2{font-size:56px;font-weight:800;margin-bottom:24px}
 .stbl{width:100%;border-collapse:collapse;font-size:28px}
-.stbl td{padding:12px 10px;border-bottom:2px solid var(--s-line)}
+.stbl td{padding:12px 10px;border-bottom:2px solid rgba(134,166,255,.28)}
 .stbl td.r{text-align:right;font-family:var(--f-mono)}
 .stbl .mut{color:var(--s-muted)}
 .stbl .gr{color:var(--s-green);font-weight:600}
@@ -178,13 +207,13 @@ button:disabled{cursor:not-allowed}
 .wait h2{font-size:96px;font-weight:800}
 .wait p{font-size:36px;color:var(--s-muted)}
 .fsbtn{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9;font-family:var(--f-mono);font-size:12px;
-  background:rgba(20,32,51,.85);color:#F4F6FA;border:1px solid #27364D;padding:6px 10px;opacity:.25;transition:opacity .2s}
+  background:rgba(9,26,74,.85);color:#F5F7FF;border:1px solid #26407F;padding:6px 10px;opacity:.25;transition:opacity .2s}
 .fsbtn:hover,.fsbtn:focus-visible{opacity:1}
 .conn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9;font-family:var(--f-mono);font-size:12px;color:#8F9CB2;opacity:.6}
 
 /* ---------- desk ---------- */
 .desk{max-width:1400px;margin:0 auto;padding-block:1rem 3rem;display:grid;gap:1rem}
-.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:.75rem}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;justify-content:space-between;border-bottom:2px solid var(--accent);padding-bottom:.75rem}
 .dhead h1{font-size:1.5rem;font-weight:800}
 .pill{font-family:var(--f-mono);font-size:.75rem;padding:.2rem .55rem;border:1px solid currentColor}
 /* fixed sizes so the desk never moves under the mouse while it saves */
@@ -193,35 +222,35 @@ button:disabled{cursor:not-allowed}
 #soldBtn{min-width:16.5rem}
 .pill.ok{color:var(--ok)} .pill.bad{color:var(--bad)} .pill.wait{color:var(--muted)}
 .dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:start}
-.box{background:var(--card);border:1px solid var(--line);padding:1rem;display:grid;gap:.75rem;min-width:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.75rem;min-width:0}
 .box h2{font-size:1.05rem;display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
 .box h2 small{font-family:var(--f-mono);font-size:.68rem;font-weight:500;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .seg{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
-.btn{border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:.45rem .8rem;font-weight:500;font-size:.9rem}
+.btn{border:1.5px solid var(--accent);background:var(--card);color:var(--ink);padding:.45rem .8rem;font-weight:500;font-size:.9rem;border-radius:8px}
 .btn:hover:not(:disabled){background:var(--accent-soft)}
-.btn.on{background:var(--ink);color:var(--bg)}
+.btn.on{background:var(--accent);color:#fff}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.sold{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700;letter-spacing:.04em}
 .btn.danger{border-color:var(--bad);color:var(--bad)}
 .btn.armed{background:var(--bad);border-color:var(--bad);color:#fff}
 .btn:disabled{opacity:.45}
-select,input[type=number],input[type=text]{font:inherit;padding:.4rem .5rem;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
+select,input[type=number],input[type=text]{font:inherit;padding:.4rem .5rem;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:0}
 input[type=number]{width:6.5rem}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem 1rem;background:var(--accent-soft);padding:.75rem 1rem;align-items:baseline;min-height:4.9rem;align-content:start}
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem 1rem;background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:10px;padding:.75rem 1rem;align-items:baseline;min-height:4.9rem;align-content:start}
 .now .ln{font-family:var(--f-display);font-weight:700;font-size:1.35rem}
 .now .bd{font-family:var(--f-mono);font-size:1.6rem;font-weight:600;text-align:right}
 .now .sub{color:var(--muted);font-size:.85rem}
 .paddles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
-.pbtn{display:grid;gap:.1rem;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:.55rem .6rem;min-width:0;height:8.6rem;align-content:start;overflow:hidden}
+.pbtn{display:grid;gap:.1rem;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:.55rem .6rem;min-width:0;height:8.6rem;align-content:start;overflow:hidden}
 .pbtn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
 .pbtn .k{font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
 .pbtn .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pbtn .act{font-family:var(--f-mono);font-size:1.25rem;color:#fff;background:var(--accent);font-weight:700;padding:.25rem .5rem;margin-top:.25rem;text-align:center}
+.pbtn .act{font-family:var(--f-mono);font-size:1.25rem;color:#fff;background:var(--accent);font-weight:700;padding:.25rem .5rem;margin-top:.25rem;text-align:center;border-radius:6px}
 .pbtn .act small{display:block;font-size:.72rem;font-weight:500;opacity:.9}
 .pbtn .why{font-size:.75rem;color:var(--muted)}
 .pbtn.lead{border-color:var(--amber);background:var(--warn-soft)}
-.stepper{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem .75rem;border:1.5px dashed var(--line)}
+.stepper{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem .75rem;border:1.5px dashed var(--line);border-radius:10px}
 .stepper .lbl{font-weight:600}
 #stAmt{width:7.5rem;font-family:var(--f-mono);font-size:1.5rem;font-weight:600;text-align:center;padding:.3rem .4rem}
 .btn.step{font-size:1.1rem;font-weight:700;padding:.5rem 1rem}
@@ -229,7 +258,7 @@ input[type=number]{width:6.5rem}
 .btn.plus:hover:not(:disabled){background:var(--accent);filter:brightness(1.1)}
 .msg{font-size:.88rem;min-height:1.3em}
 .msg.err{color:var(--bad)} .msg.ok{color:var(--ok)}
-.preview{position:relative;width:100%;aspect-ratio:16/9;background:#0C1320;overflow:hidden;border:1px solid var(--line)}
+.preview{position:relative;width:100%;aspect-ratio:16/9;background:#020B1D;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .tbl{width:100%;border-collapse:collapse;font-size:.88rem}
 .tbl th{font-family:var(--f-mono);font-size:.66rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.35rem .4rem;border-bottom:1px solid var(--line)}
 .tbl td{padding:.35rem .4rem;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -243,8 +272,17 @@ input[type=number]{width:6.5rem}
 .readonly{background:var(--warn-soft);padding:.75rem 1rem;font-size:.9rem}
 details summary{cursor:pointer;font-weight:600}
 .setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.6rem}
+[hidden]{display:none!important}
+.btn.mini{font-family:var(--f-body);font-size:.8rem;font-weight:600;padding:.3rem .65rem}
+.names-ed{display:grid;gap:.65rem;padding:.8rem;border:1.5px dashed var(--accent);border-radius:10px;background:var(--accent-soft)}
+.namegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.namegrid label{display:grid;gap:.2rem;font-family:var(--f-mono);font-size:.7rem;color:var(--muted);letter-spacing:.04em}
+.namegrid input{width:100%;font-family:var(--f-body);font-size:.95rem}
+.namegrid input.bad{border-color:var(--bad)}
+.tbl input[type=text]{border-color:transparent;background:transparent}
+.tbl input[type=text]:hover,.tbl input[type=text]:focus{border-color:var(--accent);background:var(--card)}
 .setgrid label{display:grid;gap:.2rem;font-size:.85rem;color:var(--muted)}
-@media (max-width:1000px){ .dgrid{grid-template-columns:minmax(0,1fr)} .paddles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:1000px){ .dgrid{grid-template-columns:minmax(0,1fr)} .paddles{grid-template-columns:repeat(2,minmax(0,1fr))} .namegrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:560px){ .choices{grid-template-columns:minmax(0,1fr)} .setgrid{grid-template-columns:minmax(0,1fr)} }
 </style>
 </head>
@@ -295,59 +333,66 @@ const LOTS=[
   market:"Premium bars, hotels and restaurants across eight cities, plus affluent households who entertain at home.",
   revenue:"Crates of cubes sold to the trade, bespoke pieces for events, and a monthly home subscription box. About ₹90 a cube on average.",
   stat:"Supplies more than 120 premium venues. Revenue grew from ₹9.5 crore to ₹16.2 crore in two years.",
-  warning:"Gross margins have fallen by two-thirds in two years.",reserve:0},
+  warning:"Gross margins have fallen by two-thirds in two years.",reserve:18},
  {id:2,name:"Snug Can Covers",tagline:"A lid of your own.",ol:"Colourful silicone lids that snap onto drinks cans.",
-  sells:"Soft, food-safe silicone covers that snap onto a standard 330 ml can, so you can mark your drink, keep insects out and seal it between sips.",
+  sells:"Soft, food-grade silicone covers that press onto the top of a standard 330 ml can, so every guest at a party knows which drink is theirs.",
   market:"Party hosts and young drinkers who buy online, and companies that order covers printed with their logo for events.",
-  revenue:"Online sales to consumers, plus bulk orders of logo-printed covers for companies.",
-  stat:"More than 23 lakh covers shipped since 2022. Revenue grew from ₹3.2 crore to ₹4.6 crore in a year.",
-  warning:"Revenue slipped in FY2026 and the company posted its first loss.",reserve:0},
+  revenue:"Covers sold online and through gift shops, plus bulk orders of logo-printed covers for companies.",
+  stat:"More than 15 lakh covers sold since 2022. Revenue grew from ₹3.2 crore to ₹4.6 crore in a year.",
+  warning:"Revenue slipped in FY2026 and the loss grew more than twentyfold.",reserve:12},
  {id:3,name:"Planthouse",tagline:"Tiny houses your plants live in.",ol:"Miniature houses that a living houseplant grows through.",
   sells:"Finely made miniature cottages, cabins and lighthouses that a small houseplant grows into, so its leaves become the building's garden and climbing vines.",
-  market:"Gift buyers and home-décor lovers who shop online and on marketplaces.",
-  revenue:"One-off sales at ₹900 to ₹1,800 a house, through its own website and online marketplaces.",
+  market:"Gift buyers and home-décor lovers, plus gift shops and companies building festive hampers.",
+  revenue:"One-off sales at ₹900 to ₹1,800 a house, through its own website, online marketplaces, gift shops and corporate hampers.",
   stat:"One of India's most-shared home brands online. Revenue grew from ₹5.5 crore to ₹7.8 crore in a year.",
-  warning:"The share of orders being returned has been rising.",reserve:0},
+  warning:"The share of orders being returned has been rising.",reserve:16},
  {id:4,name:"RangeMate",tagline:"Never stranded.",ol:"A portable power bank that rescues electric cars on the road.",
   sells:"A large portable battery in a wheeled case that adds enough charge to an electric car to reach the next charging point.",
   market:"Electric-car owners, especially first-time buyers worried about running out of charge.",
   revenue:"A one-off sale of ₹85,000 per unit.",
   stat:"Unit sales have risen every year, and the loss on each unit has nearly halved in two years.",
-  warning:"Each unit still costs more to make than its selling price.",reserve:0},
+  warning:"Each unit still costs more to make than its selling price.",reserve:12},
  {id:5,name:"Golden Goblet",tagline:"Luxury without the logistics.",ol:"Single-use cups plated in real 24-karat gold, for luxury weddings.",
   sells:"180 ml single-serve cups plated in real 24-karat gold with an embossed crest: the look of gold glassware with no hiring, washing or breakage.",
   market:"Premium wedding planners, luxury hotels and high-end event hosts.",
-  revenue:"Sold per cup, mostly in bulk to event partners at agreed prices. About ₹139 a cup on average.",
+  revenue:"Sold per cup, mostly in bulk to event partners at agreed prices. About ₹130 a cup on average.",
   stat:"Carried by 77 premium wedding planners and hotels. Revenue grew from ₹11.1 crore to ₹17.3 crore in two years.",
-  warning:"The price of gold rose about 35% in the last year.",reserve:0},
+  warning:"The price of gold rose about 35% in the last year.",reserve:14},
  {id:6,name:"Swapticals",tagline:"Make them your own.",ol:"Glasses with magnetic arms you swap to change the look.",
   sells:"Spectacles whose side-arms click on and off by magnet, so one frame can be restyled with new colours and patterns.",
   market:"Young, style-conscious spectacle wearers who treat glasses as fashion.",
-  revenue:"The frame sells near cost at ₹2,499. Profit is meant to come from extra pairs of arms at ₹699 each.",
-  stat:"70,000 customers so far and ₹10 crore in annual revenue.",
-  warning:"Losses have widened every year even as sales rose.",reserve:0},
+  revenue:"The frame sells near cost at ₹2,499. Profit is meant to come from extra pairs of arms at about ₹699 a pair.",
+  stat:"72,000 customers so far and ₹10 crore in annual revenue.",
+  warning:"Losses have widened every year even as sales rose.",reserve:16},
  {id:7,name:"Pet Rock Club",tagline:"Fifty thousand friends.",ol:"Collectible rocks, each with a name, a personality and a certificate.",
   sells:"Polished stones, each given a name, a personality card with its backstory, a numbered certificate and a keepsake box.",
   market:"Novelty collectors, gift buyers and children across India.",
-  revenue:"Single collectibles at ₹1,500 to ₹3,500, limited-edition sets, and a monthly membership box.",
-  stat:"50,000 rocks adopted since 2022, after a launch video watched millions of times.",
-  warning:"Unsold stock has been building up in the warehouse.",reserve:0},
+  revenue:"Single collectibles at ₹1,800 to ₹4,500, limited-edition sets, and a monthly membership box.",
+  stat:"52,000 rocks adopted since 2022, after a launch video watched millions of times.",
+  warning:"Unsold stock has been building up in the warehouse.",reserve:14},
  {id:8,name:"Tomato Pop",tagline:"The flavour everyone is talking about.",ol:"A ketchup-flavoured soda that went viral.",
   sells:"A soda that tastes of tomato ketchup: sweet, tangy and faintly savoury, made to be filmed and shared.",
   market:"Young, social-media-savvy drinkers, reached through grocery chains, local stores and quick-commerce apps.",
   revenue:"Bottles sold through distributors and retailers, earning the company about ₹38 a bottle.",
   stat:"Stocked in 6,500 stores at its peak. Revenue grew from ₹6.1 crore to ₹9.6 crore, with a profit in both years.",
-  warning:"Retailers have been sending back expired stock.",reserve:0},
- {id:9,name:"PhoneNap",tagline:"Put your phone to bed.",ol:"Tiny luxury beds that your phone sleeps in overnight while it charges.",
-  sells:"Velvet-lined mini beds with a wireless charger hidden under the mattress, plus matching quilts and pillows in seasonal designs.",
-  market:"Young professionals who want to stop scrolling in bed, and gift buyers.",
-  revenue:"₹2,999 per bed, plus quilt and pillow sets at ₹599.",
-  stat:"Sold out three launches in a row. 1.5 lakh beds sold, rated 4.7 stars.",
-  warning:"The average selling price has fallen for three quarters in a row.",reserve:0},
- {id:10,name:"TBD (Business 10)",tagline:"Case study coming soon.",ol:"To be announced.",
-  sells:"To be announced.",market:"To be announced.",revenue:"To be announced.",stat:"To be announced.",warning:"To be announced.",reserve:0}
+  warning:"Retailers have been sending back expired stock.",reserve:10},
+ {id:9,name:"PhoneNap",tagline:"Tucked in for the night.",ol:"Handmade miniature beds that your phone sleeps in while it charges.",
+  sells:"Book-sized sheesham-wood beds, handmade in Channapatna, with a mattress, pillow and quilt. A charging cable runs through the headboard so the phone charges while tucked in.",
+  market:"Gift buyers, companies ordering festive gifts, and hotels that put the beds in their premium rooms.",
+  revenue:"The Classic at about ₹2,800 and the four-poster Velvet Royale at about ₹4,600, sold online, plus a Hotel Edition at about ₹1,700.",
+  stat:"Close to one lakh beds sold in three years, now in 58 hotels. Revenue grew from ₹3.93 crore to ₹13.42 crore in two years.",
+  warning:"More beds have been coming back from customers since last year.",reserve:20},
+ {id:10,name:"Solar Torch",tagline:"Made for Daylight.",ol:"SunBeam, a solar torch with no battery, made by Suryakiran Products.",
+  sells:"A torch wrapped in a solar panel that powers the bulb directly. There is no battery inside, so it never needs charging.",
+  market:"Electricians, mechanics, households and gift buyers, reached through electrical, hardware and general stores.",
+  revenue:"Sold through distributors, who buy each torch at ₹350 against a printed price of ₹699. A second business makes solar modules for a garden-light brand.",
+  stat:"Revenue rose 53% to ₹16.05 crore, with a profit for the third year in a row. Stocked in more than 9,000 shops.",
+  warning:"The value of torches sent back by distributors has risen every year.",reserve:12}
 ];
 const LOT=Object.fromEntries(LOTS.map(l=>[l.id,l]));
+const PLATE=`<img src="assets/tapmi.png" alt="TAPMI, a constituent unit of MAHE, Manipal"><i></i><img src="assets/aacsb.png" alt="AACSB Accredited"><i></i><img class="amba" src="assets/amba.png" alt="Association of MBAs"><i></i><img class="prme" src="assets/prme.png" alt="PRME Champion">`;
+const BRANDBAR=`<header class="brandbar"><img class="ath" src="assets/atharva.png" alt="Atharva, TAPMI"><div class="ybl" aria-label="Young Business Leader"><span>YOUNG BUSINESS</span><b>LEADER</b></div><div class="plate">${PLATE}</div></header>`;
+const CHROME=`<div class="st-chrome"><img class="lg-ath" src="assets/atharva.png" alt="Atharva, TAPMI"><div class="lg-plate">${PLATE}</div></div>`;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
 const SID=Math.random().toString(36).slice(2,10);
@@ -512,7 +557,7 @@ function renderAll(){
 /* ================= home ================= */
 function buildHome(){
   if(built!=="home"){built="home";
-    $("#app").innerHTML=`<div class="landing">
+    $("#app").innerHTML=BRANDBAR+`<div class="landing">
       <div class="eyebrow">Young Business Leader · Day 1, Round 2</div>
       <h1>Sabotage Auction Live</h1>
       <p style="color:var(--muted);max-width:62ch">One page, two views. Organisers run the auction from the desk on one computer; the projector shows the audience screen on another. Both stay in sync over the internet.</p>
@@ -561,13 +606,14 @@ function drawStage(el,isMain){
   }
   const prev=el._p||{};
   const fadeIn=prev.key!==key;
-  const html=`<div class="st-top"><span class="brand"></span><span class="where">${esc(top)}</span></div><div class="st-body">${body}</div>`;
+  const html=`${top?`<div class="st-top"><span class="where">${esc(top)}</span></div>`:""}<div class="st-body">${body}</div>`;
   const isAuc=!!S&&!!loaded&&S.screen.type==="auction"&&!!LOT[S.auction.lotId];
   const b=isAuc?lead():null;const nb=isAuc?S.auction.bids.length:0;const call=isAuc?(S.auction.call|0):0;
   const state={key,nb,amt:b?b.a:0,leader:b?b.p:null,call,html};
   el.classList.toggle("live",isAuc);
   if(html===prev.html){el._p=state;return;} // nothing changed: let running animations finish
-  el.innerHTML=html;
+  if(!el.querySelector(".st-main")){el.innerHTML=CHROME+`<div class="st-main"></div>`;}
+  el.querySelector(".st-main").innerHTML=html;
   const bodyEl=el.querySelector(".st-body");
   if(fadeIn)bodyEl.classList.add("fade");
   if(isAuc&&!fadeIn){
@@ -606,7 +652,7 @@ function countUp(node,from,to,ms){
 function confetti(stage){
   if(REDUCE)return;
   const cv=document.createElement("canvas");cv.className="confetti";cv.width=1920;cv.height=1080;stage.appendChild(cv);
-  const ctx=cv.getContext("2d");const cols=["#F2B705","#7F99FF","#3DD598","#F4F6FA","#FF7A70"];const ps=[];
+  const ctx=cv.getContext("2d");const cols=["#F3E3A0","#86A6FF","#E6B3F5","#F5F7FF","#1838C4"];const ps=[];
   for(let i=0;i<220;i++){const burst=i<120;
     ps.push({x:burst?960+(Math.random()-.5)*200:Math.random()*1920,y:burst?560:-40-Math.random()*500,
       vx:burst?(Math.random()-.5)*26:(Math.random()-.5)*4,vy:burst?-14-Math.random()*20:2+Math.random()*4,
@@ -620,7 +666,7 @@ function confetti(stage){
   setTimeout(()=>cv.remove(),5000);
 }
 function vTitle(){
-  return `<div class="v-title"><h1>Bid blind. Build smart. Survive.</h1>
+  return `<div class="v-title"><div class="yb">YOUNG BUSINESS</div><div class="ld grad">LEADER</div><div class="ev">Sabotage Auction · Day 1, Round 2</div><h1>Bid blind. Build smart. Survive.</h1>
    <div class="facts"><div><b>${S.paddles.length}</b>teams</div><div><b>${money(S.settings.start)}</b>each to spend</div><div><b>${LOTS.length}</b>businesses up for auction</div></div></div>`;
 }
 function vOverview(){
@@ -636,12 +682,12 @@ function vOverview(){
 function vSpot(l){
   const it=(lb,tx,warn)=>`<div class="it ${warn?"warnbox":""}"><div class="lb">${lb}</div><div class="tx">${esc(tx)}</div></div>`;
   return `<div class="v-spot"><div class="left"><div><div class="count">Business ${LOTS.indexOf(l)+1} of ${LOTS.length}</div><div class="nm">${esc(l.name)}</div><div class="tg">${esc(l.tagline)}</div></div>
-    <div class="reserve">Bidding starts at<b>$0M</b></div></div>
+    <div class="reserve">Bidding starts at<b>${money(l.reserve||0)}</b></div></div>
     <div class="items">${it("1 · The service or product",l.sells)}${it("2 · Target market",l.market)}${it("3 · Revenue model",l.revenue)}${it("4 · One attractive statistic",l.stat)}${it("5 · One market warning",l.warning,true)}</div></div>`;
 }
 function vAuction(l){
   const b=lead();const bids=S.auction.bids;
-  const amt=b?money(b.a):"$0M";
+  const amt=b?money(b.a):money(l.reserve||0);
   const who=b?esc(P(b.p)?.name||""):"Waiting for the first bid";
   const hist=bids.slice(-7,-1).reverse().map(x=>`<span>${esc(P(x.p)?.name||"")} ${money(x.a)}</span>`).join("");
   const call=S.auction.call|0;
@@ -676,7 +722,7 @@ function vBoard(){
   const rows=LOTS.map(l=>{const st=lotSt(l.id);
     const s=st.status==="sold"?`<span class="gr">${esc(P(st.soldTo)?.name||"")}</span>`:st.status==="passed"?`<span class="mut">Passed</span>`:`<span class="mut">Not yet sold</span>`;
     return `<tr><td>${esc(l.name)}</td><td>${s}</td><td class="r">${st.status==="sold"?money(st.price):""}</td></tr>`;}).join("");
-  const prow=S.paddles.map(p=>{const o=owned(p.id);return `<tr><td>${esc(p.name)}</td><td class="mut">${o?esc(o.name):"—"}</td><td class="r">${money(purse(p.id))}</td></tr>`;}).join("");
+  const prow=S.paddles.map(p=>{const o=owned(p.id);return `<tr><td>${esc(p.name)}</td><td class="mut">${o?esc(o.name):"-"}</td><td class="r">${money(purse(p.id))}</td></tr>`;}).join("");
   return `<div class="v-board"><div><h2>Businesses</h2><table class="stbl">${rows}</table></div><div><h2>Purses</h2><table class="stbl">${prow}</table></div></div>`;
 }
 
@@ -687,7 +733,7 @@ let kbdOn=ls("sabotage-kbd")==="1";
 function say(t,k){if(SILENT)return;msgText=t;msgKind=k||"";const m=$("#msg");if(m){m.textContent=t;m.className="msg "+(k||"");}}
 function buildDesk(){
   if(built==="desk")return;built="desk";
-  $("#app").innerHTML=`<div class="desk">
+  $("#app").innerHTML=BRANDBAR+`<div class="desk">
    <div class="dhead"><div><div class="eyebrow">Sabotage Auction · Organiser desk</div><h1>Run the auction</h1></div>
      <div class="row"><label class="row" style="gap:.4rem" for="deskName"><span class="keys">Your name in the log</span>
        <input type="text" id="deskName" maxlength="24" placeholder="Desk ${DESK_ID}" style="width:9rem"></label>
@@ -781,7 +827,12 @@ function deskSkeleton(){
    </div>
    <div style="display:grid;gap:1rem;min-width:0">
     <section class="box"><h2>Audience sees <small>live preview</small></h2><div class="preview" id="prevWrap"><div class="stage" id="prevStage"></div></div></section>
-    <section class="box"><h2>Teams and purses <small>click a name to rename</small></h2>
+    <section class="box"><h2>Teams and purses <button class="btn mini" type="button" id="editNames" aria-expanded="false" aria-controls="namesEd">Edit team names</button></h2>
+      <div class="names-ed" id="namesEd" hidden><p class="keys">Type a name for each paddle, then save. The new names show on the desk and the audience screen straight away.</p>
+        <div class="namegrid" id="nameGrid"></div>
+        <div class="row"><button class="btn primary" type="button" id="saveNames">Save team names</button><button class="btn" type="button" id="cancelNames">Cancel</button></div>
+        <p class="msg" id="namesMsg"></p></div>
+      <p class="keys">You can also click any name in the table to change just that one.</p>
      <table class="tbl"><thead><tr><th>Team</th><th>Business</th><th class="r">Paid</th><th class="r">Purse</th><th></th></tr></thead><tbody id="purseBody"></tbody></table></section>
     <section class="box"><details><summary>Settings and reset</summary>
      <div class="setgrid">
@@ -814,6 +865,23 @@ function wireDeskOnce(){
   $("#saveSet").addEventListener("click",()=>{const v=readSettings();act(()=>saveSettings(v));});
   $("#resetAll").addEventListener("click",e=>{const btn=e.currentTarget;act(()=>resetAll(btn),()=>resetAll(null));});
   $("#padGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pad]");if(b){const pid=+b.dataset.pad;act(()=>bid(pid));}});
+  {const ed=$("#namesEd"),eb=$("#editNames"),nm=$("#namesMsg");
+   const close=()=>{const back=ed.contains(document.activeElement);ed.hidden=true;eb.setAttribute("aria-expanded","false");eb.textContent="Edit team names";nm.textContent="";if(back)eb.focus();};
+   const read=()=>{const o={};ed.querySelectorAll("[data-nm]").forEach(i=>{o[+i.dataset.nm]=i.value;});return o;};
+   eb.addEventListener("click",()=>{
+     if(!ed.hidden){close();return;}
+     if(!S){say("Set up the auction first.","err");return;}
+     $("#nameGrid").innerHTML=S.paddles.map(p=>`<label>Paddle ${esc(p.code)}<input type="text" data-nm="${p.id}" value="${esc(p.name)}" maxlength="28" autocomplete="off"></label>`).join("");
+     ed.hidden=false;eb.setAttribute("aria-expanded","true");eb.textContent="Close";nm.textContent="";
+     ed.querySelector("input")?.focus();});
+   $("#cancelNames").addEventListener("click",close);
+   ed.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-nm]")){e.preventDefault();$("#saveNames").click();}if(e.key==="Escape")close();});
+   $("#saveNames").addEventListener("click",()=>{
+     const names=read();const why=nameProblem(names);
+     ed.querySelectorAll("[data-nm]").forEach(i=>i.classList.toggle("bad",!i.value.trim()));
+     if(why){nm.textContent=why;nm.className="msg err";return;}
+     act(()=>renameAll(names));
+     if(committed||msgKind==="ok"||msgText==="No names changed.")close();});}
   $("#purseBody").addEventListener("change",e=>{const i=e.target.closest("[data-name]");if(i){const pid=+i.dataset.name,v=i.value;act(()=>rename(pid,v));}});
   $("#purseBody").addEventListener("click",e=>{const b=e.target.closest("[data-undo]");if(b){const id=+b.dataset.undo;act(()=>undoSale(id,b),()=>undoSale(id,null));}});
   const pw=$("#prevWrap");const fitP=()=>fitStage($("#prevStage"),pw.clientWidth,pw.clientHeight);
@@ -872,7 +940,7 @@ function updDesk(){
   if(!$("#purseBody").contains(document.activeElement)){
     $("#purseBody").innerHTML=S.paddles.map(p=>{const o=owned(p.id);const st=o?lotSt(o.id):null;
       return `<tr><td><input type="text" data-name="${p.id}" value="${esc(p.name)}" aria-label="Name for team ${esc(p.code)}" maxlength="28"></td>
-        <td>${o?esc(o.name):"—"}</td><td class="r mono">${st?money(st.price):""}</td><td class="r mono"><b>${money(purse(p.id))}</b></td>
+        <td>${o?esc(o.name):"-"}</td><td class="r mono">${st?money(st.price):""}</td><td class="r mono"><b>${money(purse(p.id))}</b></td>
         <td>${o?`<button class="btn danger" type="button" data-undo="${o.id}" style="padding:.2rem .5rem;font-size:.78rem">Undo sale</button>`:""}</td></tr>`;}).join("");
   }
   $("#logList").innerHTML=S.log.slice(0,40).map(e=>{const d=new Date(e.t);return `<li><time>${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}:${String(d.getSeconds()).padStart(2,"0")}</time><span>${esc(e.x)}</span></li>`;}).join("")||"<li><time></time><span>Nothing yet.</span></li>";
@@ -881,7 +949,7 @@ function updDesk(){
 }
 
 /* ================= actions ================= */
-function minNext(){const b=lead();const inc=(+S.settings.inc||1);return b?b.a+inc:inc;}
+function minNext(){const b=lead();const inc=(+S.settings.inc||1);const l=LOT[S.auction.lotId];return b?b.a+inc:Math.max(inc,+(l&&l.reserve)||0);}
 function nextAmt(){return LOT[S.auction.lotId]?minNext():0;}
 function bidProblem(pid,amt){
   const l=LOT[S.auction.lotId];if(!l)return "Open a business first";
@@ -909,7 +977,7 @@ function openLot(id,btn){
     say("Bidding is already open on "+l.name+". Its bids are kept.","ok");return;}
   if(cur&&S.auction.bids.length&&btn&&btn.dataset.armed!=="1"){arm(btn,"Click again: drop the bids on "+cur.name,()=>openLot(id,null));return;}
   S.auction={lotId:id,bids:[]};S.screen={type:"auction",spot:S.screen.spot|0,lotId:id};
-  commit("Bidding opened on "+l.name+" at $0M");say("Bidding is open on "+l.name+".","ok");
+  commit("Bidding opened on "+l.name+" at "+money(l.reserve||0));say("Bidding is open on "+l.name+".","ok");
 }
 function bid(pid,amount){
   const amt=amount>0?amount:nextAmt();const p=P(pid);if(!p)return;
@@ -972,7 +1040,23 @@ function undoSale(id,btn){
   if((S.screen.type==="sold")&&S.screen.lotId===id)S.screen={type:"board",spot:S.screen.spot|0,lotId:null};
   commit(`Sale undone: ${l.name} (was ${p?.name||""} for ${money(st.price)})`);say("Sale undone. "+l.name+" is back on the list.","ok");
 }
-function rename(pid,name){const p=P(pid);const n=String(name||"").trim().slice(0,28);if(!p||!n||n===p.name)return;const old=p.name;p.name=n;commit(`${old} renamed to ${n}`);}
+function rename(pid,name){const p=P(pid);const n=String(name||"").trim().slice(0,28);if(!p)return;
+  if(!n){say("A team name can't be blank.","err");renderAll();return;}
+  if(n===p.name)return;
+  const twin=S.paddles.find(q=>q.id!==pid&&q.name.toLowerCase()===n.toLowerCase());if(twin){say("Paddle "+twin.code+" is already called "+twin.name+".","err");renderAll();return;}
+  const old=p.name;p.name=n;commit(`${old} renamed to ${n}`);say(`${old} is now ${n}.`,"ok");}
+function nameProblem(names){ // names: {paddleId: name}
+  const seen={};
+  for(const p of S.paddles){const n=String(names[p.id]??p.name).trim();
+    if(!n)return "Paddle "+p.code+" needs a name.";
+    const k=n.toLowerCase();if(seen[k])return "Paddles "+seen[k]+" and "+p.code+" have the same name.";seen[k]=p.code;}
+  return "";}
+function renameAll(names){
+  const why=nameProblem(names);if(why)throw new Error(why);
+  const ch=[];
+  for(const p of S.paddles){const n=String(names[p.id]??p.name).trim().slice(0,28);if(n!==p.name){ch.push(`${p.name} → ${n}`);p.name=n;}}
+  if(!ch.length){say("No names changed.","");return;}
+  commit("Team names updated: "+ch.join(", "));say(ch.length===1?"1 team renamed.":ch.length+" teams renamed.","ok");}
 function readSettings(){return{start:+$("#setStart").value,inc:+$("#setInc").value,cap:+$("#setCap").value,oneWin:$("#setOne").checked};}
 function saveSettings(v){
   if(!(v.start>0&&v.inc>0&&v.cap>0)){say("Settings need positive numbers.","err");return;}
