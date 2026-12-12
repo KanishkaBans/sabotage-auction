@@ -246,8 +246,8 @@ input[type=number]{width:6.5rem}
 .pbtn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
 .pbtn .k{font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
 .pbtn .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pbtn .act{font-family:var(--f-mono);font-size:1.25rem;color:#fff;background:var(--accent);font-weight:700;padding:.25rem .5rem;margin-top:.25rem;text-align:center;border-radius:6px}
-.pbtn .act small{display:block;font-size:.72rem;font-weight:500;opacity:.9}
+.pbtn .act{font-family:var(--f-mono);font-size:1.05rem;white-space:nowrap;color:#fff;background:var(--accent);font-weight:700;padding:.25rem .5rem;margin-top:.25rem;text-align:center;border-radius:6px}
+.pbtn .act small{display:block;font-size:.72rem;font-weight:500;opacity:.9;white-space:normal}
 .pbtn .why{font-size:.75rem;color:var(--muted)}
 .pbtn.lead{border-color:var(--amber);background:var(--warn-soft)}
 .stepper{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem .75rem;border:1.5px dashed var(--line);border-radius:10px}
@@ -333,61 +333,61 @@ const LOTS=[
   market:"Premium bars, hotels and restaurants across eight cities, plus affluent households who entertain at home.",
   revenue:"Crates of cubes sold to the trade, bespoke pieces for events, and a monthly home subscription box. About ₹90 a cube on average.",
   stat:"Supplies more than 120 premium venues. Revenue grew from ₹9.5 crore to ₹16.2 crore in two years.",
-  warning:"Gross margins have fallen by two-thirds in two years.",reserve:18},
+  warning:"Gross margins have fallen by two-thirds in two years.",reserve:3.5},
  {id:2,name:"Snug Can Covers",tagline:"A lid of your own.",ol:"Colourful silicone lids that snap onto drinks cans.",
   sells:"Soft, food-grade silicone covers that press onto the top of a standard 330 ml can, so every guest at a party knows which drink is theirs.",
   market:"Party hosts and young drinkers who buy online, and companies that order covers printed with their logo for events.",
   revenue:"Covers sold online and through gift shops, plus bulk orders of logo-printed covers for companies.",
   stat:"More than 15 lakh covers sold since 2022. Revenue grew from ₹3.2 crore to ₹4.6 crore in a year.",
-  warning:"Revenue slipped in FY2026 and the loss grew more than twentyfold.",reserve:12},
+  warning:"Revenue slipped in FY2026 and the loss grew more than twentyfold.",reserve:2.5},
  {id:3,name:"Planthouse",tagline:"Tiny houses your plants live in.",ol:"Miniature houses that a living houseplant grows through.",
   sells:"Finely made miniature cottages, cabins and lighthouses that a small houseplant grows into, so its leaves become the building's garden and climbing vines.",
   market:"Gift buyers and home-décor lovers, plus gift shops and companies building festive hampers.",
   revenue:"One-off sales at ₹900 to ₹1,800 a house, through its own website, online marketplaces, gift shops and corporate hampers.",
   stat:"One of India's most-shared home brands online. Revenue grew from ₹5.5 crore to ₹7.8 crore in a year.",
-  warning:"The share of orders being returned has been rising.",reserve:16},
+  warning:"The share of orders being returned has been rising.",reserve:3},
  {id:4,name:"RangeMate",tagline:"Never stranded.",ol:"A portable power bank that rescues electric cars on the road.",
   sells:"A large portable battery in a wheeled case that adds enough charge to an electric car to reach the next charging point.",
   market:"Electric-car owners, especially first-time buyers worried about running out of charge.",
   revenue:"A one-off sale of ₹85,000 per unit.",
   stat:"Unit sales have risen every year, and the loss on each unit has nearly halved in two years.",
-  warning:"Each unit still costs more to make than its selling price.",reserve:12},
+  warning:"Each unit still costs more to make than its selling price.",reserve:2.5},
  {id:5,name:"Golden Goblet",tagline:"Luxury without the logistics.",ol:"Single-use cups plated in real 24-karat gold, for luxury weddings.",
   sells:"180 ml single-serve cups plated in real 24-karat gold with an embossed crest: the look of gold glassware with no hiring, washing or breakage.",
   market:"Premium wedding planners, luxury hotels and high-end event hosts.",
   revenue:"Sold per cup, mostly in bulk to event partners at agreed prices. About ₹130 a cup on average.",
   stat:"Carried by 77 premium wedding planners and hotels. Revenue grew from ₹11.1 crore to ₹17.3 crore in two years.",
-  warning:"The price of gold rose about 35% in the last year.",reserve:14},
+  warning:"The price of gold rose about 35% in the last year.",reserve:3},
  {id:6,name:"Swapticals",tagline:"Make them your own.",ol:"Glasses with magnetic arms you swap to change the look.",
   sells:"Spectacles whose side-arms click on and off by magnet, so one frame can be restyled with new colours and patterns.",
   market:"Young, style-conscious spectacle wearers who treat glasses as fashion.",
   revenue:"The frame sells near cost at ₹2,499. Profit is meant to come from extra pairs of arms at about ₹699 a pair.",
   stat:"72,000 customers so far and ₹10 crore in annual revenue.",
-  warning:"Losses have widened every year even as sales rose.",reserve:16},
+  warning:"Losses have widened every year even as sales rose.",reserve:3},
  {id:7,name:"Pet Rock Club",tagline:"Fifty thousand friends.",ol:"Collectible rocks, each with a name, a personality and a certificate.",
   sells:"Polished stones, each given a name, a personality card with its backstory, a numbered certificate and a keepsake box.",
   market:"Novelty collectors, gift buyers and children across India.",
   revenue:"Single collectibles at ₹1,800 to ₹4,500, limited-edition sets, and a monthly membership box.",
   stat:"52,000 rocks adopted since 2022, after a launch video watched millions of times.",
-  warning:"Unsold stock has been building up in the warehouse.",reserve:14},
+  warning:"Unsold stock has been building up in the warehouse.",reserve:3},
  {id:8,name:"Tomato Pop",tagline:"The flavour everyone is talking about.",ol:"A ketchup-flavoured soda that went viral.",
   sells:"A soda that tastes of tomato ketchup: sweet, tangy and faintly savoury, made to be filmed and shared.",
   market:"Young, social-media-savvy drinkers, reached through grocery chains, local stores and quick-commerce apps.",
   revenue:"Bottles sold through distributors and retailers, earning the company about ₹38 a bottle.",
   stat:"Stocked in 6,500 stores at its peak. Revenue grew from ₹6.1 crore to ₹9.6 crore, with a profit in both years.",
-  warning:"Retailers have been sending back expired stock.",reserve:10},
+  warning:"Retailers have been sending back expired stock.",reserve:2},
  {id:9,name:"PhoneNap",tagline:"Tucked in for the night.",ol:"Handmade miniature beds that your phone sleeps in while it charges.",
   sells:"Book-sized sheesham-wood beds, handmade in Channapatna, with a mattress, pillow and quilt. A charging cable runs through the headboard so the phone charges while tucked in.",
   market:"Gift buyers, companies ordering festive gifts, and hotels that put the beds in their premium rooms.",
   revenue:"The Classic at about ₹2,800 and the four-poster Velvet Royale at about ₹4,600, sold online, plus a Hotel Edition at about ₹1,700.",
   stat:"Close to one lakh beds sold in three years, now in 58 hotels. Revenue grew from ₹3.93 crore to ₹13.42 crore in two years.",
-  warning:"More beds have been coming back from customers since last year.",reserve:20},
+  warning:"More beds have been coming back from customers since last year.",reserve:4},
  {id:10,name:"Solar Torch",tagline:"Made for Daylight.",ol:"SunBeam, a solar torch with no battery, made by Suryakiran Products.",
   sells:"A torch wrapped in a solar panel that powers the bulb directly. There is no battery inside, so it never needs charging.",
   market:"Electricians, mechanics, households and gift buyers, reached through electrical, hardware and general stores.",
   revenue:"Sold through distributors, who buy each torch at ₹350 against a printed price of ₹699. A second business makes solar modules for a garden-light brand.",
   stat:"Revenue rose 53% to ₹16.05 crore, with a profit for the third year in a row. Stocked in more than 9,000 shops.",
-  warning:"The value of torches sent back by distributors has risen every year.",reserve:12}
+  warning:"The value of torches sent back by distributors has risen every year.",reserve:2.5}
 ];
 const LOT=Object.fromEntries(LOTS.map(l=>[l.id,l]));
 const PLATE=`<img src="assets/tapmi.png" alt="TAPMI, a constituent unit of MAHE, Manipal"><i></i><img src="assets/aacsb.png" alt="AACSB Accredited"><i></i><img class="amba" src="assets/amba.png" alt="Association of MBAs"><i></i><img class="prme" src="assets/prme.png" alt="PRME Champion">`;
@@ -398,7 +398,7 @@ const $=s=>document.querySelector(s);
 const SID=Math.random().toString(36).slice(2,10);
 const LOCAL_KEY="sabotage-auction-live-v1";
 
-function fresh(){return{v:1,rev:0,by:"",settings:{start:100,inc:2,cap:80,oneWin:true},
+function fresh(){return{v:1,rev:0,by:"",settings:{start:20,inc:0.5,cap:16,oneWin:true},
   paddles:"ABCDEFGH".split("").map((c,i)=>({id:i+1,code:c,name:"Team "+c})),
   lots:{},screen:{type:"title",spot:0,lotId:null},auction:{lotId:null,bids:[]},log:[]};}
 function norm(d){const f=fresh();if(!d||typeof d!=="object")return f;
@@ -426,7 +426,7 @@ const spent=pid=>Object.values(S.lots).reduce((a,l)=>a+(l.status==="sold"&&l.sol
 const purse=pid=>S.settings.start-spent(pid);
 const owned=pid=>{const e=Object.entries(S.lots).find(([,l])=>l.status==="sold"&&l.soldTo===pid);return e?LOT[e[0]]:null;};
 const lead=()=>S.auction.bids.length?S.auction.bids[S.auction.bids.length-1]:null;
-const money=n=>"₹"+(Math.round(n*10)/10)+" crore";
+const money=n=>{const r=Math.round(n*100)/100;return r!==0&&Math.abs(r)<1?"₹"+Math.round(r*100)+" lakh":"₹"+(Math.round(n*10)/10)+" crore";};
 const moneyS=n=>"₹"+(Math.round(n*10)/10);
 
 /* ================= sync: Firebase Realtime Database =================
@@ -779,7 +779,7 @@ function renderDesk(){
   }else note.innerHTML=localNote?`<div class="readonly">${esc(localNote)}</div>`:"";
   if(!loaded){main.innerHTML=`<div class="box"><p>Connecting to the auction data…</p></div>`;return;}
   if(!S){
-    main.innerHTML=`<div class="box"><h2>No auction set up yet</h2><p>Start a new auction with 8 teams (Team A to Team H), ₹100 crore each, and the 10 businesses. You can rename teams and change the settings afterwards.</p>
+    main.innerHTML=`<div class="box"><h2>No auction set up yet</h2><p>Start a new auction with 8 teams (Team A to Team H), ₹20 crore each, and the 10 businesses. You can rename teams and change the settings afterwards.</p>
       <div class="row"><button class="btn primary" type="button" id="setup" ${canWrite?"":"disabled"}>Set up the auction</button></div></div>`;
     $("#setup").addEventListener("click",()=>act(()=>{if(S){say("The auction is already set up.","ok");return;}S=fresh();commit("Auction set up");},null,true));
     return;
@@ -806,9 +806,9 @@ function deskSkeleton(){
     <section class="box"><h2>Auction <small>open bidding</small></h2>
      <div class="row"><select id="lotSel" aria-label="Business to auction"></select><button class="btn primary" type="button" id="openLot">Open bidding on screen</button></div>
      <div class="now" id="nowBox"></div>
-     <p class="keys" style="margin:0">Click <b>+ ₹2 crore</b> on the team that raised its paddle. The bid goes up on screen straight away.</p>
+     <p class="keys" style="margin:0">Click <b>+ ${money(+S.settings.inc||0.5)}</b> on the team that raised its paddle. The bid goes up on screen straight away.</p>
      <div class="paddles" id="padGrid"></div>
-     <div class="row"><span class="keys">Jump bid:</span><input type="number" id="jmpAmt" min="1" step="1" placeholder="₹ crore" aria-label="Jump bid in crore">
+     <div class="row"><span class="keys">Jump bid:</span><input type="number" id="jmpAmt" min="0.5" step="0.5" placeholder="₹ crore" aria-label="Jump bid in crore">
       <select id="jmpPad" aria-label="Team making the jump bid"></select><button class="btn" type="button" id="jmpBid">Enter jump bid</button></div>
      <div class="row"><button class="btn" type="button" id="undoBid">Undo last bid</button>
       <button class="btn" type="button" id="go1Btn">Going once</button>
@@ -817,11 +817,11 @@ function deskSkeleton(){
       <button class="btn" type="button" id="passBtn">Pass: no bid</button></div>
      <p class="msg" id="msg" role="status"></p>
      <p class="keys"><label style="display:inline-flex;gap:.35rem;align-items:center;color:var(--ink)"><input type="checkbox" id="kbdOn"> Use keyboard shortcuts</label>
-      (off unless ticked): <kbd>1</kbd> to <kbd>8</kbd> + ₹2 crore for teams A to H · <kbd>G</kbd> going once, then twice · <kbd>S</kbd> sold · <kbd>U</kbd> undo bid</p></section>
+      (off unless ticked): <kbd>1</kbd> to <kbd>8</kbd> + ${money(+S.settings.inc||0.5)} for teams A to H · <kbd>G</kbd> going once, then twice · <kbd>S</kbd> sold · <kbd>U</kbd> undo bid</p></section>
 
     <section class="box"><h2>Sealed round or correction <small>record a sale directly</small></h2>
      <div class="row"><select id="manPad" aria-label="Team"></select><select id="manLot" aria-label="Business"></select>
-      <input type="number" id="manAmt" min="1" step="1" placeholder="₹ crore" aria-label="Price in crore">
+      <input type="number" id="manAmt" min="0.5" step="0.5" placeholder="₹ crore" aria-label="Price in crore">
       <label class="row" style="gap:.3rem"><input type="checkbox" id="manSealed" checked> Sealed round</label>
       <button class="btn primary" type="button" id="manRec">Record sale</button></div>
      <p class="msg" id="manMsg"></p></section>
@@ -837,9 +837,9 @@ function deskSkeleton(){
      <table class="tbl"><thead><tr><th>Team</th><th>Business</th><th class="r">Paid</th><th class="r">Purse</th><th></th></tr></thead><tbody id="purseBody"></tbody></table></section>
     <section class="box"><details><summary>Settings and reset</summary>
      <div class="setgrid">
-      <label>Starting purse (₹ crore)<input type="number" id="setStart" min="1" step="1"></label>
-      <label>Minimum raise (₹ crore)<input type="number" id="setInc" min="1" step="1"></label>
-      <label>Bid cap (₹ crore)<input type="number" id="setCap" min="1" step="1"></label>
+      <label>Starting purse (₹ crore)<input type="number" id="setStart" min="0.5" step="0.5"></label>
+      <label>Minimum raise (₹ crore)<input type="number" id="setInc" min="0.5" step="0.5"></label>
+      <label>Bid cap (₹ crore)<input type="number" id="setCap" min="0.5" step="0.5"></label>
       <label class="row" style="gap:.4rem;color:var(--ink)"><input type="checkbox" id="setOne"> One business per team</label></div>
      <div class="row" style="margin-top:.75rem"><button class="btn" type="button" id="saveSet">Save settings</button>
       <button class="btn danger" type="button" id="resetAll">Reset the whole auction</button></div></details></section>
@@ -928,7 +928,7 @@ function updDesk(){
   const padHTML=S.paddles.map((p,i)=>{const amt=nextAmt();const why=l?bidProblem(p.id,amt):"Open a business first";const isLead=b&&b.p===p.id;
     return `<button class="pbtn ${isLead?"lead":""}" type="button" data-pad="${p.id}" ${why||!canWrite?"disabled":""} aria-label="Raise for ${esc(p.name)}">
       <span class="k">${i+1} · ${esc(p.code)} · purse ${money(purse(p.id))}</span><span class="nm">${esc(p.name)}</span>
-      ${why?`<span class="why">${esc(why)}</span>`:`<span class="act">+ ₹${+S.settings.inc||1} crore<small>bid becomes ${money(amt)}</small></span>`}</button>`;}).join("");
+      ${why?`<span class="why">${esc(why)}</span>`:`<span class="act">+ ${money(+S.settings.inc||0.5)}<small>bid becomes ${money(amt)}</small></span>`}</button>`;}).join("");
   {const pg=$("#padGrid");if(pg._h!==padHTML){pg.innerHTML=padHTML;pg._h=padHTML;}} // redraw only when something on the buttons changed
   const padOpts=S.paddles.map(p=>({v:p.id,t:`${p.code} · ${p.name}`}));
   fillSelect($("#manPad"),padOpts,true);
@@ -950,7 +950,7 @@ function updDesk(){
 }
 
 /* ================= actions ================= */
-function minNext(){const b=lead();const inc=(+S.settings.inc||1);const l=LOT[S.auction.lotId];return b?b.a+inc:Math.max(inc,+(l&&l.reserve)||0);}
+function minNext(){const b=lead();const inc=(+S.settings.inc||0.5);const l=LOT[S.auction.lotId];return b?b.a+inc:Math.max(inc,+(l&&l.reserve)||0);}
 function nextAmt(){return LOT[S.auction.lotId]?minNext():0;}
 function bidProblem(pid,amt){
   const l=LOT[S.auction.lotId];if(!l)return "Open a business first";
@@ -1005,7 +1005,7 @@ function sold(exp){
   const l=LOT[S.auction.lotId];const b=lead();
   if(exp&&changed(exp)){say(b&&l?`A new bid came in from the other desk: ${P(b.p)?.name||""} ${money(b.a)}. Check it and press SOLD again.`:"The other desk already closed this business. Nothing was sold.","err");return;}
   if(!l){say("Open bidding on a business first.","err");return;}
-  if(!b){say("No one has bid yet. Click + ₹2 crore on the team that bid, then press SOLD.","err");return;}
+  if(!b){say("No one has bid yet. Click + "+money(+S.settings.inc||0.5)+" on the team that bid, then press SOLD.","err");return;}
   S.lots[l.id]={status:"sold",soldTo:b.p,price:b.a,method:"open"};
   S.auction={lotId:null,bids:[]};S.screen={type:"sold",spot:S.screen.spot|0,lotId:l.id};
   commit(`SOLD: ${P(b.p).name} bought ${l.name} for ${money(b.a)}. Purse left ${money(purse(b.p))}`);
