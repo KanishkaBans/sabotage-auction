@@ -209,8 +209,6 @@ button:disabled{cursor:not-allowed}
 .fsbtn{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9;font-family:var(--f-mono);font-size:12px;
   background:rgba(9,26,74,.85);color:#F5F7FF;border:1px solid #26407F;padding:6px 10px;opacity:.25;transition:opacity .2s}
 .fsbtn:hover,.fsbtn:focus-visible{opacity:1}
-.sndbtn{right:calc(max(14px,env(safe-area-inset-right,0px)) + 112px)}
-.sndbtn.need{opacity:1;background:#B42D24;border-color:#F2B705}
 .conn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9;font-family:var(--f-mono);font-size:12px;color:#8F9CB2;opacity:.6}
 
 /* ---------- desk ---------- */
@@ -400,7 +398,7 @@ const $=s=>document.querySelector(s);
 const SID=Math.random().toString(36).slice(2,10);
 const LOCAL_KEY="sabotage-auction-live-v1";
 
-function fresh(){return{v:1,rev:0,by:"",settings:{start:20,inc:0.5,cap:16,oneWin:true},
+function fresh(){return{v:1,rev:0,by:"",settings:{start:20,inc:0.5,cap:16,oneWin:true,sound:true,sndTest:0},
   paddles:"ABCDEFGH".split("").map((c,i)=>({id:i+1,code:c,name:"Team "+c})),
   lots:{},screen:{type:"title",spot:0,lotId:null},auction:{lotId:null,bids:[]},log:[]};}
 function norm(d){const f=fresh();if(!d||typeof d!=="object")return f;
@@ -570,7 +568,7 @@ function buildHome(){
       </div>
       <div class="how"><b>How to run it</b><ol>
         <li>On each organiser laptop, open this site, choose <b>Organiser desk</b> and enter the desk PIN.</li>
-        <li>On the projector computer, open the same site, choose <b>Audience screen</b>, then click <b>Full screen</b> in the bottom-right corner. No PIN needed. That click also turns on the sound effects (the <b>Sound</b> button beside it switches them on or off).</li>
+        <li>On the projector computer, open the same site, choose <b>Audience screen</b>, then click <b>Full screen</b> in the bottom-right corner. No PIN needed. That click also lets the sound effects play; switch them on or off, or test them, from the desk.</li>
         <li>Everything you do on the desk appears on the audience screen within a second or two.</li></ol></div>
       <p class="status-line" id="homeStatus"></p></div>`;
     $("#app").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{location.hash=b.dataset.go;}));
@@ -583,32 +581,27 @@ function buildHome(){
 function buildScreen(){
   if(built==="screen")return;built="screen";
   $("#app").innerHTML=`<div class="screen-wrap" id="screenWrap"><div class="stage" id="mainStage"></div></div>
-    <button class="fsbtn sndbtn" id="sndBtn" type="button">Sound</button><button class="fsbtn" id="fsBtn" type="button">Full screen</button><div class="conn" id="conn"></div>`;
-  $("#sndBtn").addEventListener("click",()=>{if(sndOn&&audioReady())setSound(false);else{setSound(true);ac();setTimeout(()=>play("bid",true),120);}});
-  document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("#sndBtn"))return;if(sndOn)ac();setTimeout(sndLabel,150);});
-  sndLabel();
+    <button class="fsbtn" id="fsBtn" type="button">Full screen</button><div class="conn" id="conn"></div>`;
+  document.addEventListener("pointerdown",()=>ac());
   const fit=()=>fitStage($("#mainStage"),window.innerWidth,window.innerHeight);
   window.addEventListener("resize",fit);fit();
-  $("#fsBtn").addEventListener("click",async()=>{if(sndOn)ac();try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){$("#fsBtn").textContent="Full screen not available: use the browser's View menu";}});
+  $("#fsBtn").addEventListener("click",async()=>{ac();try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){$("#fsBtn").textContent="Full screen not available: use the browser's View menu";}});
 }
 function fitStage(el,w,h){if(!el)return;const s=Math.min(w/1920,h/1080);el.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`;}
 
 /* ================= sound effects (audience screen only) =================
-   Made in the browser with Web Audio, so there are no sound files. Browsers allow sound only after a click on the
-   page, so the first click (Full screen or Sound) switches it on. */
-const SND_KEY="sabotage-sound";
-let sndOn=ls(SND_KEY)!=="0", actx=null, mgain=null, sndSnap=null;
+   Made in the browser with Web Audio, so there are no sound files. The organiser desk switches them on or off
+   (S.settings.sound) and can send a test ping (S.settings.sndTest). Browsers allow sound only after a click on the
+   page, so the projector's Full screen click (or any click on it) lets the sound through. */
+let actx=null, mgain=null, sndSnap=null;
+const soundOn=()=>!(S&&S.settings&&S.settings.sound===false);
 window.__sfx=[];   // names of the sounds triggered, for testing
 window.__audio=()=>actx?actx.state:"none";
 function ac(){
-  if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=new C();actx.onstatechange=sndLabel;setTimeout(sndLabel,50);}
-  if(actx.state==="suspended")actx.resume().then(sndLabel).catch(()=>{});
+  if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=new C();}
+  if(actx.state==="suspended")actx.resume().catch(()=>{});
   return actx;
 }
-function audioReady(){return !!actx&&actx.state==="running";}
-function setSound(on){sndOn=on;ls(SND_KEY,on?"1":"0");sndLabel();}
-function sndLabel(){const b=$("#sndBtn");if(!b)return;const need=sndOn&&!audioReady();
-  b.textContent=!sndOn?"Sound off":need?"Click for sound":"Sound on";b.classList.toggle("need",need);}
 function master(){if(!mgain){mgain=actx.createGain();mgain.gain.value=.9;const comp=actx.createDynamicsCompressor();mgain.connect(comp);comp.connect(actx.destination);}return mgain;}
 function tone(f,t0,dur,o={}){const c=actx,osc=c.createOscillator(),g=c.createGain();osc.type=o.type||"sine";
   osc.frequency.setValueAtTime(f,t0);if(o.to)osc.frequency.exponentialRampToValueAtTime(o.to,t0+dur);
@@ -630,17 +623,20 @@ const SFX={
   passed:t=>{tone(392,t,.32,{type:"triangle",vol:.18});tone(311.13,t+.26,.6,{type:"triangle",vol:.18});},
   spot:t=>tone(260,t,.4,{vol:.07,to:880}),
 };
-function play(name,force){
-  if(!force)window.__sfx.push(name);
-  if(!sndOn)return;const c=ac();if(!c||c.state!=="running")return;
+function play(name){
+  window.__sfx.push(soundOn()?name:name+" (muted)");
+  if(!soundOn())return;const c=ac();if(!c||c.state!=="running")return;
   try{SFX[name](c.currentTime+.02);}catch(e){}
 }
 /* Compare with the last state the screen showed and play what changed (one sound per change). */
 function soundEvents(){
   const a=(S&&S.auction)||{},sc=(S&&S.screen)||{};
-  const now={lot:a.lotId??null,n:(a.bids||[]).length,call:a.call|0,type:sc.type||"",slot:sc.lotId??null,spot:sc.spot??null};
+  const st=(S&&S.settings)||{};
+  const now={lot:a.lotId??null,n:(a.bids||[]).length,call:a.call|0,type:sc.type||"",slot:sc.lotId??null,spot:sc.spot??null,
+    on:st.sound!==false,test:st.sndTest|0};
   const was=sndSnap;sndSnap=now;
   if(!was||!S)return;   // the first picture after loading is silent
+  if(now.on&&(!was.on||now.test!==was.test))return play("bid");   // switched on, or Test sound on the desk
   if(now.type==="sold"&&(was.type!=="sold"||was.slot!==now.slot))return play("sold");
   if(now.type==="passed"&&(was.type!=="passed"||was.slot!==now.slot))return play("passed");
   if(now.lot!=null&&now.lot!==was.lot)return play("open");
@@ -879,7 +875,10 @@ function deskSkeleton(){
       <button class="btn" type="button" id="passBtn">Pass: no bid</button></div>
      <p class="msg" id="msg" role="status"></p>
      <p class="keys"><label style="display:inline-flex;gap:.35rem;align-items:center;color:var(--ink)"><input type="checkbox" id="kbdOn"> Use keyboard shortcuts</label>
-      (off unless ticked): <kbd>1</kbd> to <kbd>8</kbd> + ${money(+S.settings.inc||0.5)} for teams A to H · <kbd>G</kbd> going once, then twice · <kbd>S</kbd> sold · <kbd>U</kbd> undo bid</p></section>
+      (off unless ticked): <kbd>1</kbd> to <kbd>8</kbd> + ${money(+S.settings.inc||0.5)} for teams A to H · <kbd>G</kbd> going once, then twice · <kbd>S</kbd> sold · <kbd>U</kbd> undo bid</p>
+     <p class="keys" style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><label style="display:inline-flex;gap:.35rem;align-items:center;color:var(--ink)"><input type="checkbox" id="sndOn"> Sound effects on the projector</label>
+      <button class="btn" type="button" id="sndTest" style="padding:.3rem .7rem">Test sound</button>
+      <span>Plays on the audience screen after someone clicks <b>Full screen</b> there once.</span></p></section>
 
     <section class="box"><h2>Sealed round or correction <small>record a sale directly</small></h2>
      <div class="row"><select id="manPad" aria-label="Team"></select><select id="manLot" aria-label="Business"></select>
@@ -920,6 +919,8 @@ function wireDeskOnce(){
     if(!(v>0)){say("Type the jump bid in ₹ crore first.","err");return;}act(()=>bid(pid,v));});
   $("#undoBid").addEventListener("click",()=>{const x=seen();act(()=>undoBid(x));});
   $("#soldBtn").addEventListener("click",()=>{const x=seen();act(()=>sold(x));});
+  $("#sndOn").addEventListener("change",e=>{const on=e.target.checked;act(()=>{S.settings.sound=on;commit(on?"Sound effects on":"Sound effects off");});});
+  $("#sndTest").addEventListener("click",()=>act(()=>{S.settings.sound=true;S.settings.sndTest=(S.settings.sndTest|0)+1;commit();say("Test sound sent to the projector.","ok");}));
   {const ko=$("#kbdOn");ko.checked=kbdOn;ko.addEventListener("change",()=>{kbdOn=ko.checked;ls("sabotage-kbd",kbdOn?"1":"0");});}
   $("#go1Btn").addEventListener("click",()=>act(()=>going(1)));
   $("#go2Btn").addEventListener("click",()=>act(()=>going(2)));
@@ -974,6 +975,7 @@ function fillSettings(){$("#setStart").value=S.settings.start;$("#setInc").value
 
 function updDesk(){
   if(!$("#deskBody"))return;
+  {const so=$("#sndOn");if(so)so.checked=S.settings.sound!==false;}
   const sc=S.screen.type;
   $("#scrBtns").querySelectorAll("[data-scr]").forEach(b=>{const on=b.dataset.scr===sc||(b.dataset.scr==="auction"&&(sc==="sold"||sc==="passed"));b.classList.toggle("on",on);});
   fillSelect($("#spSel"),LOTS.map((l,i)=>({v:i,t:`${i+1}. ${l.name}`})),false);$("#spSel").value=String(S.screen.spot|0);
@@ -1123,7 +1125,7 @@ function renameAll(names){
 function readSettings(){return{start:+$("#setStart").value,inc:+$("#setInc").value,cap:+$("#setCap").value,oneWin:$("#setOne").checked};}
 function saveSettings(v){
   if(!(v.start>0&&v.inc>0&&v.cap>0)){say("Settings need positive numbers.","err");return;}
-  S.settings={start:v.start,inc:v.inc,cap:v.cap,oneWin:!!v.oneWin};commit("Settings changed");say("Settings saved.","ok");
+  S.settings=Object.assign({},S.settings,{start:v.start,inc:v.inc,cap:v.cap,oneWin:!!v.oneWin});commit("Settings changed");say("Settings saved.","ok");
 }
 function resetAll(btn){
   if(btn&&btn.dataset.armed!=="1"){arm(btn,"Click again: erase every bid and sale",()=>resetAll(null));return;}
