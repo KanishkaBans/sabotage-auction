@@ -426,7 +426,8 @@ const spent=pid=>Object.values(S.lots).reduce((a,l)=>a+(l.status==="sold"&&l.sol
 const purse=pid=>S.settings.start-spent(pid);
 const owned=pid=>{const e=Object.entries(S.lots).find(([,l])=>l.status==="sold"&&l.soldTo===pid);return e?LOT[e[0]]:null;};
 const lead=()=>S.auction.bids.length?S.auction.bids[S.auction.bids.length-1]:null;
-const money=n=>"$"+(Math.round(n*10)/10)+"M";
+const money=n=>"₹"+(Math.round(n*10)/10)+" crore";
+const moneyS=n=>"₹"+(Math.round(n*10)/10);
 
 /* ================= sync: Firebase Realtime Database =================
    The whole auction is one JSON string at auction/state. Every desk change runs as a
@@ -621,7 +622,7 @@ function drawStage(el,isMain){
     if(newBid&&b){
       el.querySelector(".bidbox")?.classList.add("newbid");
       const amt=el.querySelector(".amt");
-      if(amt){amt.classList.add("grow");countUp(amt,prev.amt||0,b.a,650);}
+      if(amt){amt.classList.add("grow");countUp(amt,prev.amt||0,b.a,650,moneyS);}
       if(prev.leader!==b.p)el.querySelector(".who")?.classList.add("swap");
       el.querySelector(".hist span")?.classList.add("pop");
       el.querySelector(".prow.lead")?.classList.add("jump");
@@ -641,13 +642,13 @@ function drawStage(el,isMain){
   el._p=state;
 }
 const REDUCE=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
-function countUp(node,from,to,ms){
-  if(REDUCE||from===to){node.textContent=money(to);return;}
+function countUp(node,from,to,ms,fmt=money){
+  if(REDUCE||from===to){node.textContent=fmt(to);return;}
   const t0=performance.now();let done=false;
   const step=now=>{if(done||!node.isConnected)return;const u=Math.min(1,(now-t0)/ms);const e=1-Math.pow(1-u,3);
-    node.textContent="$"+Math.round(from+(to-from)*e)+"M";if(u<1)requestAnimationFrame(step);else{done=true;node.textContent=money(to);}};
+    node.textContent=fmt(Math.round(from+(to-from)*e));if(u<1)requestAnimationFrame(step);else{done=true;node.textContent=fmt(to);}};
   requestAnimationFrame(step);
-  setTimeout(()=>{if(!done&&node.isConnected){done=true;node.textContent=money(to);}},ms+400);
+  setTimeout(()=>{if(!done&&node.isConnected){done=true;node.textContent=fmt(to);}},ms+400);
 }
 function confetti(stage){
   if(REDUCE)return;
@@ -687,13 +688,13 @@ function vSpot(l){
 }
 function vAuction(l){
   const b=lead();const bids=S.auction.bids;
-  const amt=b?money(b.a):money(l.reserve||0);
+  const amt=b?moneyS(b.a):moneyS(l.reserve||0);
   const who=b?esc(P(b.p)?.name||""):"Waiting for the first bid";
   const hist=bids.slice(-7,-1).reverse().map(x=>`<span>${esc(P(x.p)?.name||"")} ${money(x.a)}</span>`).join("");
   const call=S.auction.call|0;
   const ban=b&&call?`<div class="callban c${call}">${call===1?"GOING ONCE…":"GOING TWICE…"}</div>`:"";
   return `<div class="v-auc"><div class="lot"><div class="k"><span class="dot"></span>Now bidding · business ${LOTS.indexOf(l)+1} of ${LOTS.length}</div><div class="nm">${esc(l.name)}</div><div class="tg">${esc(l.tagline)}</div>
-    <div class="bidbox"><div class="sweep"></div>${ban}<div class="lb">${b?"Current bid":"Bidding starts at"}</div><div class="amt ${b?"":"idle"}">${amt}</div><div class="who ${b?"":"idle"}">${who}</div>
+    <div class="bidbox"><div class="sweep"></div>${ban}<div class="lb">${b?"Current bid":"Bidding starts at"} (₹ crore)</div><div class="amt ${b?"":"idle"}">${amt}</div><div class="who ${b?"":"idle"}">${who}</div>
     ${hist?`<div class="hist">${hist}</div>`:""}</div></div>
     <div class="board">${purseBoard(b?b.p:null)}</div></div>`;
 }
@@ -778,7 +779,7 @@ function renderDesk(){
   }else note.innerHTML=localNote?`<div class="readonly">${esc(localNote)}</div>`:"";
   if(!loaded){main.innerHTML=`<div class="box"><p>Connecting to the auction data…</p></div>`;return;}
   if(!S){
-    main.innerHTML=`<div class="box"><h2>No auction set up yet</h2><p>Start a new auction with 8 teams (Team A to Team H), $100M each, and the 10 businesses. You can rename teams and change the settings afterwards.</p>
+    main.innerHTML=`<div class="box"><h2>No auction set up yet</h2><p>Start a new auction with 8 teams (Team A to Team H), ₹100 crore each, and the 10 businesses. You can rename teams and change the settings afterwards.</p>
       <div class="row"><button class="btn primary" type="button" id="setup" ${canWrite?"":"disabled"}>Set up the auction</button></div></div>`;
     $("#setup").addEventListener("click",()=>act(()=>{if(S){say("The auction is already set up.","ok");return;}S=fresh();commit("Auction set up");},null,true));
     return;
@@ -805,9 +806,9 @@ function deskSkeleton(){
     <section class="box"><h2>Auction <small>open bidding</small></h2>
      <div class="row"><select id="lotSel" aria-label="Business to auction"></select><button class="btn primary" type="button" id="openLot">Open bidding on screen</button></div>
      <div class="now" id="nowBox"></div>
-     <p class="keys" style="margin:0">Click <b>+ $2M</b> on the team that raised its paddle. The bid goes up on screen straight away.</p>
+     <p class="keys" style="margin:0">Click <b>+ ₹2 crore</b> on the team that raised its paddle. The bid goes up on screen straight away.</p>
      <div class="paddles" id="padGrid"></div>
-     <div class="row"><span class="keys">Jump bid:</span><input type="number" id="jmpAmt" min="1" step="1" placeholder="$M" aria-label="Jump bid in millions">
+     <div class="row"><span class="keys">Jump bid:</span><input type="number" id="jmpAmt" min="1" step="1" placeholder="₹ crore" aria-label="Jump bid in crore">
       <select id="jmpPad" aria-label="Team making the jump bid"></select><button class="btn" type="button" id="jmpBid">Enter jump bid</button></div>
      <div class="row"><button class="btn" type="button" id="undoBid">Undo last bid</button>
       <button class="btn" type="button" id="go1Btn">Going once</button>
@@ -816,11 +817,11 @@ function deskSkeleton(){
       <button class="btn" type="button" id="passBtn">Pass: no bid</button></div>
      <p class="msg" id="msg" role="status"></p>
      <p class="keys"><label style="display:inline-flex;gap:.35rem;align-items:center;color:var(--ink)"><input type="checkbox" id="kbdOn"> Use keyboard shortcuts</label>
-      (off unless ticked): <kbd>1</kbd>–<kbd>8</kbd> + $2M for team A–H · <kbd>G</kbd> going once, then twice · <kbd>S</kbd> sold · <kbd>U</kbd> undo bid</p></section>
+      (off unless ticked): <kbd>1</kbd> to <kbd>8</kbd> + ₹2 crore for teams A to H · <kbd>G</kbd> going once, then twice · <kbd>S</kbd> sold · <kbd>U</kbd> undo bid</p></section>
 
     <section class="box"><h2>Sealed round or correction <small>record a sale directly</small></h2>
      <div class="row"><select id="manPad" aria-label="Team"></select><select id="manLot" aria-label="Business"></select>
-      <input type="number" id="manAmt" min="1" step="1" placeholder="$M" aria-label="Price in millions">
+      <input type="number" id="manAmt" min="1" step="1" placeholder="₹ crore" aria-label="Price in crore">
       <label class="row" style="gap:.3rem"><input type="checkbox" id="manSealed" checked> Sealed round</label>
       <button class="btn primary" type="button" id="manRec">Record sale</button></div>
      <p class="msg" id="manMsg"></p></section>
@@ -836,9 +837,9 @@ function deskSkeleton(){
      <table class="tbl"><thead><tr><th>Team</th><th>Business</th><th class="r">Paid</th><th class="r">Purse</th><th></th></tr></thead><tbody id="purseBody"></tbody></table></section>
     <section class="box"><details><summary>Settings and reset</summary>
      <div class="setgrid">
-      <label>Starting purse ($M)<input type="number" id="setStart" min="1" step="1"></label>
-      <label>Minimum raise ($M)<input type="number" id="setInc" min="1" step="1"></label>
-      <label>Bid cap ($M)<input type="number" id="setCap" min="1" step="1"></label>
+      <label>Starting purse (₹ crore)<input type="number" id="setStart" min="1" step="1"></label>
+      <label>Minimum raise (₹ crore)<input type="number" id="setInc" min="1" step="1"></label>
+      <label>Bid cap (₹ crore)<input type="number" id="setCap" min="1" step="1"></label>
       <label class="row" style="gap:.4rem;color:var(--ink)"><input type="checkbox" id="setOne"> One business per team</label></div>
      <div class="row" style="margin-top:.75rem"><button class="btn" type="button" id="saveSet">Save settings</button>
       <button class="btn danger" type="button" id="resetAll">Reset the whole auction</button></div></details></section>
@@ -854,7 +855,7 @@ function wireDeskOnce(){
   $("#spSel").addEventListener("change",e=>{const v=+e.target.value;act(()=>{S.screen={type:"spotlight",spot:v,lotId:null};commit();});});
   $("#openLot").addEventListener("click",e=>{const id=+$("#lotSel").value,btn=e.currentTarget;act(()=>openLot(id,btn),()=>openLot(id,null));});
   $("#jmpBid").addEventListener("click",()=>{const v=+$("#jmpAmt").value,pid=+$("#jmpPad").value;
-    if(!(v>0)){say("Type the jump bid in $M first.","err");return;}act(()=>bid(pid,v));});
+    if(!(v>0)){say("Type the jump bid in ₹ crore first.","err");return;}act(()=>bid(pid,v));});
   $("#undoBid").addEventListener("click",()=>{const x=seen();act(()=>undoBid(x));});
   $("#soldBtn").addEventListener("click",()=>{const x=seen();act(()=>sold(x));});
   {const ko=$("#kbdOn");ko.checked=kbdOn;ko.addEventListener("change",()=>{kbdOn=ko.checked;ls("sabotage-kbd",kbdOn?"1":"0");});}
@@ -921,13 +922,13 @@ function updDesk(){
   // now box
   const l=LOT[S.auction.lotId];const b=lead();
   $("#nowBox").innerHTML=l?`<span class="ln">${esc(l.name)}</span><span class="bd">${b?money(b.a):"No bids"}</span>
-     <span class="sub">Started at $0M · ${S.auction.bids.length} bid${S.auction.bids.length===1?"":"s"}</span><span class="sub" style="text-align:right">${b?"Leading: "+esc(P(b.p)?.name||""):"Next bid: "+money(nextAmt())}</span>`
+     <span class="sub">Started at ${money(l.reserve||0)} · ${S.auction.bids.length} bid${S.auction.bids.length===1?"":"s"}</span><span class="sub" style="text-align:right">${b?"Leading: "+esc(P(b.p)?.name||""):"Next bid: "+money(nextAmt())}</span>`
     :`<span class="ln">No business open</span><span class="bd"></span><span class="sub">Pick a business above and open bidding.</span>`;
   // paddles
   const padHTML=S.paddles.map((p,i)=>{const amt=nextAmt();const why=l?bidProblem(p.id,amt):"Open a business first";const isLead=b&&b.p===p.id;
     return `<button class="pbtn ${isLead?"lead":""}" type="button" data-pad="${p.id}" ${why||!canWrite?"disabled":""} aria-label="Raise for ${esc(p.name)}">
       <span class="k">${i+1} · ${esc(p.code)} · purse ${money(purse(p.id))}</span><span class="nm">${esc(p.name)}</span>
-      ${why?`<span class="why">${esc(why)}</span>`:`<span class="act">+ $${+S.settings.inc||1}M<small>bid becomes ${money(amt)}</small></span>`}</button>`;}).join("");
+      ${why?`<span class="why">${esc(why)}</span>`:`<span class="act">+ ₹${+S.settings.inc||1} crore<small>bid becomes ${money(amt)}</small></span>`}</button>`;}).join("");
   {const pg=$("#padGrid");if(pg._h!==padHTML){pg.innerHTML=padHTML;pg._h=padHTML;}} // redraw only when something on the buttons changed
   const padOpts=S.paddles.map(p=>({v:p.id,t:`${p.code} · ${p.name}`}));
   fillSelect($("#manPad"),padOpts,true);
@@ -1004,7 +1005,7 @@ function sold(exp){
   const l=LOT[S.auction.lotId];const b=lead();
   if(exp&&changed(exp)){say(b&&l?`A new bid came in from the other desk: ${P(b.p)?.name||""} ${money(b.a)}. Check it and press SOLD again.`:"The other desk already closed this business. Nothing was sold.","err");return;}
   if(!l){say("Open bidding on a business first.","err");return;}
-  if(!b){say("No one has bid yet. Click + $2M on the team that bid, then press SOLD.","err");return;}
+  if(!b){say("No one has bid yet. Click + ₹2 crore on the team that bid, then press SOLD.","err");return;}
   S.lots[l.id]={status:"sold",soldTo:b.p,price:b.a,method:"open"};
   S.auction={lotId:null,bids:[]};S.screen={type:"sold",spot:S.screen.spot|0,lotId:l.id};
   commit(`SOLD: ${P(b.p).name} bought ${l.name} for ${money(b.a)}. Purse left ${money(purse(b.p))}`);
@@ -1023,7 +1024,7 @@ function manualSale(a){
   const err=t=>{if(m){m.textContent=t;m.className="msg err";}};
   if(!p||!l)return err("Pick a team and a business.");
   if(lotSt(id).status==="sold")return err(l.name+" is already sold.");
-  if(a.raw===""||!(amt>=0))return err("Enter the price in $M.");
+  if(a.raw===""||!(amt>=0))return err("Enter the price in ₹ crore.");
   if(amt>S.settings.cap)return err("That is over the "+money(S.settings.cap)+" cap.");
   if(amt>purse(pid))return err(p.name+" only has "+money(purse(pid))+".");
   if(S.settings.oneWin&&owned(pid))return err(p.name+" already owns "+owned(pid).name+".");
