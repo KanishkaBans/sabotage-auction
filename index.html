@@ -109,19 +109,80 @@ button:disabled{cursor:not-allowed}
 .badge{position:absolute;top:22px;right:22px;font-family:var(--f-mono);font-size:19px;font-weight:600;padding:4px 10px;letter-spacing:.06em}
 .badge.sold{background:var(--s-green);color:#08140E} .badge.live{background:var(--s-amber);color:#17191C} .badge.passed{background:var(--s-line);color:var(--s-ink)}
 
-.v-spot{display:grid;grid-template-columns:720px 1fr;gap:80px;height:100%}
-.v-spot .left{display:grid;align-content:space-between;padding-top:20px}
-.v-spot .count{font-family:var(--f-brand);font-size:28px;color:var(--s-amber);letter-spacing:.14em;text-transform:uppercase}
-.v-spot .nm{font-family:var(--f-display);font-size:130px;font-weight:800;line-height:.98;letter-spacing:-.02em;margin-top:24px}
-.v-spot .tg{font-size:44px;color:var(--s-muted);margin-top:28px;line-height:1.25}
-.reserve{font-family:var(--f-mono);font-size:36px;color:var(--s-muted)}
-.reserve b{display:block;font-size:96px;color:var(--s-ink);font-weight:600}
-.items{display:grid;gap:16px;align-content:start;padding-top:10px}
-.it{border-bottom:2px solid rgba(134,166,255,.28);padding-bottom:14px}
-.it .lb{font-family:var(--f-mono);font-size:22px;color:var(--s-blue);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-.it .tx{font-size:32px;line-height:1.3;margin-top:6px}
-.warnbox{background:linear-gradient(90deg,rgba(230,179,245,.16),rgba(230,179,245,.04));border-left:10px solid var(--s-lav);padding:22px 28px;border-radius:0 12px 12px 0}
+.v-spot{display:grid;grid-template-rows:auto auto 1fr;height:100%}
+.sp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.v-spot .nm{font-family:var(--f-display);font-size:100px;font-weight:800;line-height:.98;letter-spacing:-.02em}
+.v-spot .tg{font-size:42px;color:var(--s-muted);margin-top:12px;line-height:1.2}
+.sp-side{display:flex;gap:56px;align-items:flex-end;text-align:right;flex:none}
+.reserve{font-family:var(--f-mono);font-size:28px;color:var(--s-muted)}
+.reserve b{display:block;font-size:72px;color:var(--s-ink);font-weight:600;line-height:1.05}
+.sp-tm{font-family:var(--f-mono);font-size:28px;color:var(--s-amber)}
+.sp-tm b{display:block;font-size:72px;font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+.sp-tm.paused b{opacity:.45}
+.sp-bar{height:8px;border-radius:8px;background:rgba(134,166,255,.18);margin:18px 0 2px;overflow:hidden}
+.sp-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#86A6FF,#F3EDB5,#E6B3F5);transition:width .25s linear}
+.sp-bar.off{visibility:hidden}
+.items{display:grid;gap:0;align-content:start}
+.it{display:grid;grid-template-columns:270px 1fr;gap:30px;border-bottom:2px solid rgba(134,166,255,.28);padding:11px 0}
+.it .lb{font-family:var(--f-mono);font-size:25px;color:var(--s-blue);letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding-top:8px;line-height:1.3}
+.it .tx{font-size:40px;line-height:1.26}
+.warnbox{background:linear-gradient(90deg,rgba(230,179,245,.16),rgba(230,179,245,.04));border-left:10px solid var(--s-lav);padding:14px 24px;border-radius:0 12px 12px 0;border-bottom:0;margin-top:12px}
 .warnbox .lb{color:var(--s-lav)}
+
+/* case study reading timer */
+.v-read{height:100%;display:grid;align-content:center;justify-items:center;text-align:center;position:relative}
+.rd-k{font-family:var(--f-brand);font-size:28px;color:var(--s-amber);letter-spacing:.16em;text-transform:uppercase}
+.v-read h2{font-size:72px;font-weight:800;margin-top:16px}
+.rd-t{font-family:var(--f-mono);font-size:290px;font-weight:600;line-height:1;margin:30px 0 6px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#FFFFFF 10%,#C9D6FF 60%,#86A6FF);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 40px rgba(134,166,255,.35))}
+.rd-line{width:1640px;margin-top:40px}
+.rd-track{position:relative;height:16px;border-radius:16px;background:rgba(134,166,255,.16);box-shadow:inset 0 0 0 2px rgba(134,166,255,.22)}
+.rd-fill{position:absolute;left:0;top:0;bottom:0;border-radius:16px;overflow:hidden;
+  background:linear-gradient(90deg,#1838C4,#86A6FF 35%,#F3EDB5 70%,#E6B3F5);transition:width .3s linear}
+.rd-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  background-size:240px 100%;background-repeat:no-repeat;animation:rdshine 2.4s linear infinite}
+@keyframes rdshine{from{background-position:-240px 0}to{background-position:calc(100% + 240px) 0}}
+.rd-dot{position:absolute;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;transition:left .3s linear;
+  box-shadow:0 0 0 8px rgba(243,237,181,.35),0 0 40px 12px rgba(134,166,255,.7);animation:rdpulse 1.6s ease-in-out infinite}
+@keyframes rdpulse{50%{box-shadow:0 0 0 16px rgba(243,237,181,.12),0 0 60px 20px rgba(134,166,255,.5)}}
+.rd-ticks{position:relative;height:56px;margin-top:14px;font-family:var(--f-mono);font-size:24px;color:var(--s-muted)}
+.rd-ticks span{position:absolute;top:0;transform:translateX(-50%);padding-top:16px;transition:color .3s}
+.rd-ticks span::before{content:"";position:absolute;left:50%;top:0;width:2px;height:10px;background:rgba(166,180,220,.5)}
+.rd-ticks span.past{color:rgba(166,180,220,.35)}
+.rd-cap{font-family:var(--f-mono);font-size:22px;color:var(--s-muted);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.rd-sub{font-family:var(--f-mono);font-size:34px;color:var(--s-ink);margin-top:28px;letter-spacing:.04em;min-height:44px}
+.v-read.paused .rd-t{opacity:.5} .v-read.paused .rd-dot,.v-read.paused .rd-fill::after{animation:none}
+.v-read.warn .rd-t{background:linear-gradient(180deg,#FFF8DA 10%,#F3E3A0 70%,#E0B400);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 40px rgba(243,227,160,.35))}
+.v-read.danger .rd-t{background:linear-gradient(180deg,#FFE3E7 10%,#FF7D8C);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 50px rgba(255,125,140,.5));animation:rdbeat 1s ease-in-out infinite}
+.v-read.danger .rd-fill{background:linear-gradient(90deg,#1838C4,#86A6FF 30%,#F3E3A0 60%,#FF7D8C)}
+@keyframes rdbeat{50%{transform:scale(1.03)}}
+.v-read.done .rd-sub{color:var(--s-red);font-size:48px;font-weight:600}
+.v-read.done .rd-t{background:linear-gradient(180deg,#FFE3E7 10%,#FF7D8C);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 50px rgba(255,125,140,.5))}
+.v-read.done .rd-dot,.v-read.done .rd-fill::after{animation:none}
+@media (prefers-reduced-motion: reduce){.rd-fill::after,.rd-dot,.v-read.danger .rd-t{animation:none}}
+
+/* challenge stations */
+.v-ch{height:100%;display:grid;align-content:center}
+.ch-k{font-family:var(--f-brand);font-size:28px;letter-spacing:.16em;text-transform:uppercase;color:var(--s-amber)}
+.ch-k b{font-weight:400;padding:4px 16px;margin-left:14px;border-radius:8px;background:var(--s-amber);color:#17191C}
+.ch-k b.opt{background:transparent;color:var(--s-lav);border:2px solid var(--s-lav)}
+.v-ch h2{font-size:112px;font-weight:800;letter-spacing:-.02em;margin-top:14px}
+.ch-lead{font-size:42px;color:var(--s-muted);margin-top:16px;max-width:1650px;line-height:1.25}
+.ch-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.ch-tile{background:var(--s-panel);border:2px solid var(--s-line);border-radius:16px;padding:26px 32px}
+.ch-tile .lb{font-family:var(--f-mono);font-size:24px;color:var(--s-blue);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.ch-tile .v{font-family:var(--f-display);font-size:50px;font-weight:800;margin-top:10px;line-height:1.1}
+.ch-tile .s{font-size:30px;color:var(--s-muted);margin-top:10px;line-height:1.3}
+.ch-steps{margin:32px 0 0;padding:0;list-style:none;counter-reset:st;display:grid;gap:16px}
+.ch-steps li{counter-increment:st;font-size:36px;line-height:1.3;display:grid;grid-template-columns:70px 1fr;align-items:start}
+.ch-steps li::before{content:counter(st);font-family:var(--f-mono);font-weight:600;font-size:28px;width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(134,166,255,.22);color:var(--s-ink)}
+.ch-foot{font-family:var(--f-mono);font-size:26px;color:var(--s-muted);margin-top:30px;border-top:2px solid rgba(134,166,255,.28);padding-top:18px}
+/* desk: timers */
+.timerow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.6rem}
+.bigtime{font-family:var(--f-mono);font-size:2.2rem;font-weight:600;font-variant-numeric:tabular-nums;min-width:7rem}
+#jumpTo{width:6rem;font-family:var(--f-mono)} #readLen{width:4.5rem;font-family:var(--f-mono)}
 
 .v-auc{display:grid;grid-template-columns:1fr 640px;gap:56px;height:100%}
 .v-auc .lot .k{font-family:var(--f-brand);font-size:28px;color:var(--s-amber);letter-spacing:.14em;text-transform:uppercase}
@@ -398,15 +459,47 @@ const $=s=>document.querySelector(s);
 const SID=Math.random().toString(36).slice(2,10);
 const LOCAL_KEY="sabotage-auction-live-v1";
 
+/* ---- timers: kept in the shared state and measured on the server's clock, so every screen agrees ---- */
+const TOUR_SEC=60;   // "one business at a time": seconds per business on the automatic tour
+const READ_MIN=45;   // case study reading timer: default length in minutes (the desk can change it)
+/* Challenge stations: must match MATCH_*, QUIZ_*, FEE and TOWER_ODDS in business-files/_source/rulebook.py */
+const CH={
+ match:{name:"Customer Match",must:true,fee:1,lead:"Match three offers to the right customers in a mini case about another company.",
+  pass:"All three right",passS:"in 1 minute",win:"Marketing card",winS:"for your own business, worth ₹1 crore of free marketing",
+  steps:["Pay the fee. The runner gives you one mini case: five customer types and three offers.","Three customers each fit one offer best; the other two fit none.","Write a customer letter (A to E) under each offer within 1 minute.","All three right: you get the marketing card for your business. Two or fewer: no card."]},
+ quiz:{name:"Business Quiz",must:true,fee:0.5,lead:"One business situation, one question, a few options. Think fast.",
+  pass:"Right answer",passS:"within 30 seconds",win:"+ ₹1 crore",winS:"added to your money left",
+  steps:["Pay the fee. The runner reads the situation, the question and the options aloud, once.","The 30 seconds start when the runner finishes reading.","Answer with one option number. The first number your team says counts.","Right: + ₹1 crore. Wrong, or no answer in time: nothing."]},
+ tower:{name:"Supply Chain Tower",must:false,fee:0.5,lead:"Solve a riddle, then pull its block from the Jenga tower. What is under it may help or hurt.",
+  pass:"Right riddle answer",passS:"within 30 seconds",win:"A card",winS:"Advantage (7 in 10) or Disadvantage (3 in 10)",
+  steps:["Pay the fee. The runner reads one riddle aloud, once.","Give one number within 30 seconds. The first number your team says counts.","Right: pull that numbered block and turn it over. The sticker decides your card.","Advantage: a hint for your business. Disadvantage: a new problem to answer in your pitch."]}};
+let clockOff=0;   // server time minus this computer's time (from Firebase), so the timers agree across computers
+const now=()=>Date.now()+clockOff;
+function tourInfo(sc){
+  const t=sc&&sc.type==="spotlight"&&sc.tour;if(!t)return null;
+  const per=(t.sec||TOUR_SEC)*1000, el=t.paused!=null?t.paused:Math.max(0,now()-t.at);
+  let i=(t.from|0)+Math.floor(el/per);const done=i>=LOTS.length;if(done)i=LOTS.length-1;
+  return {i,per,done,paused:t.paused!=null,left:done?0:per-(el%per),next:done||i+1>=LOTS.length?null:LOTS[i+1]};
+}
+function curSpot(){const sc=(S&&S.screen)||{};const t=tourInfo(sc);return t?t.i:Math.max(0,Math.min(LOTS.length-1,sc.spot|0));}
+function readLeft(){const r=S&&S.read;if(!r)return 0;return Math.max(0,r.run?r.endAt-now():r.left);}
+const clock=ms=>{const t=Math.ceil(Math.max(0,ms)/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;
+  return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0");};
+const endClock=ms=>new Date(ms-clockOff).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+function parseClock(v){v=String(v||"").trim();if(!v)return NaN;
+  if(/^\d+(\.\d+)?$/.test(v))return Math.round(+v*60000);
+  const m=v.match(/^(?:(\d+):)?(\d{1,3}):(\d{1,2})$/);if(!m||+m[3]>59)return NaN;
+  return ((+(m[1]||0))*3600+(+m[2])*60+(+m[3]))*1000;}
 function fresh(){return{v:1,rev:0,by:"",settings:{start:20,inc:0.5,cap:16,oneWin:true,sound:true,sndTest:0},
   paddles:"ABCDEFGH".split("").map((c,i)=>({id:i+1,code:c,name:"Team "+c})),
-  lots:{},screen:{type:"title",spot:0,lotId:null},auction:{lotId:null,bids:[]},log:[]};}
+  lots:{},screen:{type:"title",spot:0,lotId:null},auction:{lotId:null,bids:[]},log:[],
+  read:{total:READ_MIN*60000,left:READ_MIN*60000,run:false,endAt:0}};}
 function norm(d){const f=fresh();if(!d||typeof d!=="object")return f;
   const s=Object.assign(f,d);s.settings=Object.assign(fresh().settings,d.settings||{});
   if(!Array.isArray(s.paddles)||!s.paddles.length)s.paddles=fresh().paddles;
   s.lots=s.lots&&typeof s.lots==="object"?s.lots:{};s.screen=Object.assign(fresh().screen,d.screen||{});
   s.auction=Object.assign({lotId:null,bids:[]},d.auction||{});if(!Array.isArray(s.auction.bids))s.auction.bids=[];
-  if(!Array.isArray(s.log))s.log=[];return s;}
+  if(!Array.isArray(s.log))s.log=[];s.read=Object.assign(fresh().read,d.read||{});return s;}
 
 /* ================= shared state ================= */
 let S=null;              // null = not set up yet
@@ -450,6 +543,7 @@ async function connect(){
   if(!fb){clearTimeout(slow);startLocal(window.FB_ERROR?"Firebase didn't load ("+window.FB_ERROR+"), so this copy runs on this computer only.":"");return;}
   mode="live";
   fb.onValue(fb.ref(fb.db,".info/connected"),snap=>{online=snap.val()===true;renderStatus();});
+  fb.onValue(fb.ref(fb.db,".info/serverTimeOffset"),snap=>{clockOff=+snap.val()||0;});
   stateRef=fb.ref(fb.db,"auction/state");
   fb.onValue(stateRef,snap=>{
     clearTimeout(slow);const v=parseState(snap.val());
@@ -622,6 +716,8 @@ const SFX={
     [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,t+.65+i*.07,1.2,{type:"triangle",vol:.16}));},
   passed:t=>{tone(392,t,.32,{type:"triangle",vol:.18});tone(311.13,t+.26,.6,{type:"triangle",vol:.18});},
   spot:t=>tone(260,t,.4,{vol:.07,to:880}),
+  warn:t=>{tone(880,t,.2,{type:"triangle",vol:.2});tone(880,t+.3,.2,{type:"triangle",vol:.2});tone(1174.7,t+.6,.5,{type:"triangle",vol:.22});},
+  timeup:t=>{gavel(t);bell(t+.05,196);bell(t+1,196);[392,493.88,587.33,783.99].forEach((f,i)=>tone(f,t+1.7+i*.1,1.4,{type:"triangle",vol:.15}));},
 };
 function play(name){
   window.__sfx.push(soundOn()?name:name+" (muted)");
@@ -632,7 +728,7 @@ function play(name){
 function soundEvents(){
   const a=(S&&S.auction)||{},sc=(S&&S.screen)||{};
   const st=(S&&S.settings)||{};
-  const now={lot:a.lotId??null,n:(a.bids||[]).length,call:a.call|0,type:sc.type||"",slot:sc.lotId??null,spot:sc.spot??null,
+  const now={lot:a.lotId??null,n:(a.bids||[]).length,call:a.call|0,type:sc.type||"",slot:sc.lotId??null,spot:sc.type==="spotlight"?curSpot():null,
     on:st.sound!==false,test:st.sndTest|0};
   const was=sndSnap;sndSnap=now;
   if(!was||!S)return;   // the first picture after loading is silent
@@ -655,9 +751,11 @@ function drawStage(el,isMain){
   if(!loaded){top="";body=`<div class="wait"><h2>Connecting…</h2><p>Waiting for the auction data.</p></div>`;key="wait";}
   else if(!S){body=`<div class="wait"><h2>Starting soon</h2><p>Waiting for the organisers to begin.</p></div>`;key="none";}
   else{
-    const sc=S.screen||{};key=sc.type+":"+(sc.spot??"")+":"+(sc.lotId??"");
+    const sc=S.screen||{};key=sc.type+":"+(sc.type==="spotlight"?curSpot():(sc.spot??""))+":"+(sc.lotId??"");
     if(sc.type==="overview"){top="All businesses";body=vOverview();}
-    else if(sc.type==="spotlight"){const i=Math.max(0,Math.min(LOTS.length-1,sc.spot|0));top=`Business ${i+1} of ${LOTS.length}`;body=vSpot(LOTS[i]);}
+    else if(sc.type==="spotlight"){const i=curSpot();top=`Business ${i+1} of ${LOTS.length}`;body=vSpot(LOTS[i],tourInfo(sc));}
+    else if(sc.type==="reading"){top="Case study reading";body=vRead();key+=":"+S.read.total;}
+    else if(CH[sc.type]){top=`Challenge ${Object.keys(CH).indexOf(sc.type)+1} of 3`;body=vChal(sc.type);}
     else if(sc.type==="auction"){const l=LOT[S.auction.lotId];top=l?"Live auction":"Auction";body=l?vAuction(l):vBoard();if(!l)key="board";}
     else if(sc.type==="sold"||sc.type==="passed"){const l=LOT[sc.lotId];top=sc.type==="sold"?"Sold":"Passed";body=l?(sc.type==="sold"?vSold(l):vPassed(l)):vBoard();}
     else if(sc.type==="board"){top="Results so far";body=vBoard();}
@@ -698,6 +796,7 @@ function drawStage(el,isMain){
     }
   }
   el._p=state;
+  fillTimers();
 }
 const REDUCE=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 function countUp(node,from,to,ms,fmt=money){
@@ -738,12 +837,72 @@ function vOverview(){
     const foot=st.status==="sold"?`${esc(P(st.soldTo)?.name||"")} · ${money(st.price)}`:"Up for auction";
     return `<div class="lcard ${cls}">${badge}<span class="n">${String(i+1).padStart(2,"0")}</span><span class="nm">${esc(l.name)}</span><span class="ol">${esc(l.ol)}</span><span class="rs">${foot}</span></div>`;}).join("")}</div></div>`;
 }
-function vSpot(l){
+function vSpot(l,t){
   const it=(lb,tx,warn)=>`<div class="it ${warn?"warnbox":""}"><div class="lb">${lb}</div><div class="tx">${esc(tx)}</div></div>`;
-  return `<div class="v-spot"><div class="left"><div><div class="count">Business ${LOTS.indexOf(l)+1} of ${LOTS.length}</div><div class="nm">${esc(l.name)}</div><div class="tg">${esc(l.tagline)}</div></div>
-    <div class="reserve">Bidding starts at<b>${money(l.reserve||0)}</b></div></div>
+  const tm=t?`<div class="sp-tm ${t.paused?"paused":""}">${t.done?"Tour finished":t.next?"Next business in":"Time left"}<b class="tm-tour-t">${clock(t.left)}</b></div>`:"";
+  const w=t&&!t.done?(t.left/t.per*100).toFixed(2):0;
+  return `<div class="v-spot"><div class="sp-head"><div><div class="nm">${esc(l.name)}</div><div class="tg">${esc(l.tagline)}</div></div>
+    <div class="sp-side"><div class="reserve">Bidding starts at<b>${money(l.reserve||0)}</b></div>${tm}</div></div>
+    <div class="sp-bar ${t&&!t.done?"":"off"}"><i class="tm-tour-bar" style="width:${w}%"></i></div>
     <div class="items">${it("1 · The product",l.sells)}${it("2 · Target market",l.market)}${it("3 · Revenue model",l.revenue)}${it("4 · One attractive statistic",l.stat)}${it("5 · One market warning",l.warning,true)}</div></div>`;
 }
+function vRead(){
+  const tot=S.read.total||1,mins=Math.round(tot/60000),step=mins>=30?5:mins>=12?2:1;
+  const el=Math.min(1,Math.max(0,1-readLeft()/tot)),pc=(el*100).toFixed(3);
+  let ticks="";for(let m=0;m<=mins;m+=step){const f=m/mins;ticks+=`<span data-p="${f}" style="left:${(f*100).toFixed(3)}%">${mins-m}</span>`;}
+  if(mins%step)ticks+=`<span data-p="1" style="left:100%">0</span>`;
+  return `<div class="v-read"><div class="rd-k">Stage 2 · Business reveal and planning</div><h2>Read your case study</h2>
+    <div class="rd-t tm-read-t">${clock(readLeft())}</div>
+    <div class="rd-line"><div class="rd-track"><div class="rd-fill tm-read-fill" style="width:${pc}%"></div><div class="rd-dot tm-read-dot" style="left:${pc}%"></div></div>
+    <div class="rd-ticks">${ticks}</div><div class="rd-cap">minutes left</div></div><div class="rd-sub tm-read-sub"></div></div>`;
+}
+function vChal(k){
+  const c=CH[k];
+  return `<div class="v-ch"><div class="ch-k">Challenge station<b class="${c.must?"":"opt"}">${c.must?"Compulsory":"Optional"}</b></div><h2>${esc(c.name)}</h2>
+    <div class="ch-lead">${esc(c.lead)}</div>
+    <div class="ch-tiles"><div class="ch-tile"><div class="lb">Fee</div><div class="v">${money(c.fee)}</div><div class="s">paid in auction money, pass or fail</div></div>
+     <div class="ch-tile"><div class="lb">To pass</div><div class="v">${esc(c.pass)}</div><div class="s">${esc(c.passS)}</div></div>
+     <div class="ch-tile"><div class="lb">If you pass</div><div class="v">${esc(c.win)}</div><div class="s">${esc(c.winS)}</div></div></div>
+    <ol class="ch-steps">${c.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <div class="ch-foot">${c.must?"Every team plays this station once.":"Play it only if the card is worth the fee and the time."} Station time comes out of your planning window.</div></div>`;
+}
+/* Live numbers on the timer screens (and the desk), updated in place several times a second. */
+function fillTimers(){
+  if(!S||!loaded)return;
+  const t=tourInfo(S.screen);
+  if(t){const w=(t.done?0:t.left/t.per*100).toFixed(2)+"%";
+    document.querySelectorAll(".tm-tour-t").forEach(n=>{n.textContent=clock(t.left);});
+    document.querySelectorAll(".tm-tour-bar").forEach(n=>{n.style.width=w;});}
+  const r=S.read,left=readLeft(),tot=r.total||1,el=Math.min(1,Math.max(0,1-left/tot)),pc=(el*100).toFixed(3)+"%";
+  const done=r.run&&left<=0||(!r.run&&left<=0), fresh0=!r.run&&left>=tot;
+  document.querySelectorAll(".v-read").forEach(v=>{
+    v.querySelector(".tm-read-t").textContent=clock(left);
+    v.querySelector(".tm-read-fill").style.width=pc;v.querySelector(".tm-read-dot").style.left=pc;
+    v.querySelectorAll(".rd-ticks span").forEach(sp=>sp.classList.toggle("past",+sp.dataset.p<el-1e-6));
+    v.classList.toggle("done",done);v.classList.toggle("paused",!r.run&&!done&&!fresh0);
+    v.classList.toggle("warn",!done&&left<=300000&&left>60000);v.classList.toggle("danger",!done&&left<=60000);
+    v.querySelector(".tm-read-sub").textContent=done?"Time's up · pens down":r.run?"Ends at "+endClock(r.endAt):fresh0?"Starting soon":"Paused";
+  });
+  const rl=$("#readLeft");if(rl)rl.textContent=clock(left);
+  const rg=$("#readGo");if(rg)rg.textContent=r.run&&left>0?"Pause":done?"Restart on screen":fresh0?"Start on screen":"Resume";
+  const ts=$("#tourStat");if(ts)ts.textContent=t?`Showing business ${t.i+1} of ${LOTS.length} · ${t.done?"tour finished":clock(t.left)+" left"}${t.paused?" · paused":""}`:"Tour off.";
+  const tp=$("#tourPause");if(tp)tp.textContent=t&&t.paused?"Resume":"Pause";
+}
+let tourSig="", readPrev=null;
+setInterval(()=>{
+  if(!S||!loaded)return;
+  const t=tourInfo(S.screen),sig=t?t.i+":"+t.done:"";
+  if(sig!==tourSig){const was=tourSig;tourSig=sig;if(was||sig){renderAll();}}
+  fillTimers();
+  if(view()==="screen"){   // warning chimes at 5 and 1 minute left, a gong at time up
+    const left=readLeft();
+    if(readPrev!=null&&S.read.run){
+      if(readPrev>0&&left<=0)play("timeup");
+      else if((readPrev>300000&&left<=300000)||(readPrev>60000&&left<=60000))play("warn");
+    }
+    readPrev=left;
+  }
+},250);
 function vAuction(l){
   const b=lead();const bids=S.auction.bids;
   const amt=b?moneyS(b.a):moneyS(l.reserve||0);
@@ -855,11 +1014,29 @@ function deskSkeleton(){
       <button class="btn" type="button" data-scr="overview">2. All businesses</button>
       <button class="btn" type="button" data-scr="spotlight">3. One business at a time</button>
       <button class="btn" type="button" data-scr="auction">4. Auction</button>
-      <button class="btn" type="button" data-scr="board">5. Results board</button></div>
+      <button class="btn" type="button" data-scr="board">5. Results board</button>
+      <button class="btn" type="button" data-scr="reading">6. Reading timer</button>
+      <button class="btn" type="button" data-scr="match">7. Customer Match</button>
+      <button class="btn" type="button" data-scr="quiz">8. Business Quiz</button>
+      <button class="btn" type="button" data-scr="tower">9. Supply Chain Tower</button></div>
      <div class="row"><button class="btn" type="button" id="spPrev" aria-label="Previous business">◀ Previous</button>
       <select id="spSel" aria-label="Business to show"></select>
       <button class="btn" type="button" id="spNext" aria-label="Next business">Next ▶</button>
-      <span class="keys">Arrow keys move through businesses.</span></div></section>
+      <span class="keys">Arrow keys move through businesses.</span></div>
+     <div class="timerow"><button class="btn primary" type="button" id="tourGo">Start 1-minute tour</button>
+      <button class="btn" type="button" id="tourPause">Pause</button><button class="btn" type="button" id="tourStop">Stop tour</button>
+      <span class="keys" id="tourStat">Tour off.</span></div>
+     <p class="keys" style="margin:.35rem 0 0">The tour starts from the business chosen above, shows each one for 1 minute, moves on by itself and stops after business ${LOTS.length}.</p></section>
+
+    <section class="box"><h2>Case study reading timer <small>on the audience screen</small></h2>
+     <div class="timerow" style="margin-top:0"><span class="bigtime" id="readLeft">45:00</span>
+      <button class="btn primary" type="button" id="readGo">Start on screen</button><button class="btn" type="button" id="readReset">Reset</button>
+      <button class="btn" type="button" id="readMinus">-1 min</button><button class="btn" type="button" id="readPlus">+1 min</button></div>
+     <div class="timerow"><label class="keys" for="jumpTo">Jump to time left</label><input id="jumpTo" placeholder="mm:ss" inputmode="numeric">
+      <button class="btn" type="button" id="readJump">Jump</button>
+      <label class="keys" for="readLen" style="margin-left:.6rem">Length</label><input type="number" id="readLen" min="1" max="300" step="1"><span class="keys">min</span>
+      <button class="btn" type="button" id="readSetLen">Set length</button></div>
+     <p class="keys" style="margin:.35rem 0 0">Start shows the timer on screen. The screen chimes at 5 minutes and 1 minute left, and gongs at time up. Jump takes minutes (12) or mm:ss (12:30).</p></section>
 
     <section class="box"><h2>Auction <small>open bidding</small></h2>
      <div class="row"><select id="lotSel" aria-label="Business to auction"></select><button class="btn primary" type="button" id="openLot">Open bidding on screen</button></div>
@@ -913,7 +1090,27 @@ function wireDeskOnce(){
   $("#scrBtns").querySelectorAll("[data-scr]").forEach(b=>b.addEventListener("click",()=>act(()=>setScreen(b.dataset.scr))));
   $("#spPrev").addEventListener("click",()=>act(()=>spot(-1)));
   $("#spNext").addEventListener("click",()=>act(()=>spot(1)));
-  $("#spSel").addEventListener("change",e=>{const v=+e.target.value;act(()=>{S.screen={type:"spotlight",spot:v,lotId:null};commit();});});
+  $("#spSel").addEventListener("change",e=>{const v=+e.target.value;act(()=>goSpot(v));});
+  $("#tourGo").addEventListener("click",()=>act(()=>{const i=curSpot();
+    S.screen={type:"spotlight",spot:i,lotId:null,tour:{from:i,at:now(),sec:TOUR_SEC,paused:null}};commit("1-minute tour started at "+LOTS[i].name);}));
+  $("#tourPause").addEventListener("click",()=>act(()=>{const t=S.screen.type==="spotlight"&&S.screen.tour;
+    if(!t){say("Start the tour first.","err");return;}
+    if(t.paused!=null){t.at=now()-t.paused;t.paused=null;commit("Tour resumed");}else{t.paused=Math.max(0,now()-t.at);commit("Tour paused");}}));
+  $("#tourStop").addEventListener("click",()=>act(()=>{if(!S.screen.tour)return;S.screen={type:"spotlight",spot:curSpot(),lotId:null};commit("Tour stopped");}));
+  $("#readGo").addEventListener("click",()=>act(()=>{const r=S.read,left=readLeft();
+    if(r.run&&left>0){r.left=left;r.run=false;commit("Reading timer paused at "+clock(left));return;}
+    const go=left>0?left:r.total;r.left=go;r.endAt=now()+go;r.run=true;
+    S.screen={type:"reading",spot:S.screen.spot|0,lotId:null};commit("Reading timer running ("+clock(go)+" left)");}));
+  $("#readReset").addEventListener("click",()=>act(()=>{const r=S.read;r.run=false;r.left=r.total;commit("Reading timer reset to "+clock(r.total));}));
+  const readSet=(ms,why)=>{const r=S.read;ms=Math.max(0,ms);if(ms>r.total)r.total=ms;if(r.run)r.endAt=now()+ms;else r.left=ms;commit(why+" ("+clock(ms)+" left)");};
+  $("#readMinus").addEventListener("click",()=>act(()=>readSet(readLeft()-60000,"Reading timer -1 min")));
+  $("#readPlus").addEventListener("click",()=>act(()=>readSet(readLeft()+60000,"Reading timer +1 min")));
+  $("#readJump").addEventListener("click",()=>act(()=>{const ms=parseClock($("#jumpTo").value);
+    if(!(ms>=0))throw new Error("type the time left as minutes (12) or mm:ss (12:30)");readSet(ms,"Reading timer jumped");$("#jumpTo").value="";}));
+  $("#jumpTo").addEventListener("keydown",e=>{if(e.key==="Enter")$("#readJump").click();});
+  $("#readSetLen").addEventListener("click",()=>act(()=>{const m=+$("#readLen").value;
+    if(!(m>=1&&m<=300))throw new Error("the length must be 1 to 300 minutes");const r=S.read;r.total=Math.round(m)*60000;
+    if(!r.run)r.left=r.total;else if(readLeft()>r.total)r.endAt=now()+r.total;commit("Reading timer length set to "+Math.round(m)+" minutes");}));
   $("#openLot").addEventListener("click",e=>{const id=+$("#lotSel").value,btn=e.currentTarget;act(()=>openLot(id,btn),()=>openLot(id,null));});
   $("#jmpBid").addEventListener("click",()=>{const v=+$("#jmpAmt").value,pid=+$("#jmpPad").value;
     if(!(v>0)){say("Type the jump bid in ₹ crore first.","err");return;}act(()=>bid(pid,v));});
@@ -978,7 +1175,8 @@ function updDesk(){
   {const so=$("#sndOn");if(so)so.checked=S.settings.sound!==false;}
   const sc=S.screen.type;
   $("#scrBtns").querySelectorAll("[data-scr]").forEach(b=>{const on=b.dataset.scr===sc||(b.dataset.scr==="auction"&&(sc==="sold"||sc==="passed"));b.classList.toggle("on",on);});
-  fillSelect($("#spSel"),LOTS.map((l,i)=>({v:i,t:`${i+1}. ${l.name}`})),false);$("#spSel").value=String(S.screen.spot|0);
+  fillSelect($("#spSel"),LOTS.map((l,i)=>({v:i,t:`${i+1}. ${l.name}`})),false);$("#spSel").value=String(curSpot());
+  {const rl=$("#readLen");if(rl&&document.activeElement!==rl)rl.value=Math.round(S.read.total/60000);}
   const open=LOTS.filter(l=>lotSt(l.id).status!=="sold");
   fillSelect($("#lotSel"),open.map(l=>({v:l.id,t:`${l.name}${lotSt(l.id).status==="passed"?" (passed)":""}`})),true);
   // follow the open business only when it changes, so a choice made in the dropdown is never undone by a refresh
@@ -1032,7 +1230,14 @@ function setScreen(t){
   else S.screen={type:t,spot:S.screen.spot|0,lotId:null};
   commit();say("");
 }
-function spot(d){const i=((S.screen.type==="spotlight"?(S.screen.spot|0)+d:(S.screen.spot|0)))%LOTS.length;S.screen={type:"spotlight",spot:(i+LOTS.length)%LOTS.length,lotId:null};commit();}
+function spot(d){const i=(S.screen.type==="spotlight"?curSpot()+d:curSpot())%LOTS.length;goSpot((i+LOTS.length)%LOTS.length);}
+/* Show one business. If the 1-minute tour is on, it carries on from this business with a fresh minute. */
+function goSpot(i){
+  const t=S.screen.type==="spotlight"&&S.screen.tour;
+  S.screen={type:"spotlight",spot:i,lotId:null};
+  if(t)S.screen.tour={from:i,at:now(),sec:t.sec||TOUR_SEC,paused:t.paused!=null?0:null};
+  commit();
+}
 function openLot(id,btn){
   const l=LOT[id];if(!l)return;
   if(lotSt(id).status==="sold"){say(l.name+" is already sold.","err");return;}
