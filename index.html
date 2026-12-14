@@ -469,10 +469,10 @@ const CH={
   steps:["Pay the fee. The runner gives you one mini case: five customer types and three offers.","Three customers each fit one offer best; the other two fit none.","Write a customer letter (A to E) under each offer within 1 minute.","All three right: you get the marketing card for your business. Two or fewer: no card."]},
  quiz:{name:"Business Quiz",must:true,fee:0.5,lead:"One business situation, one question, a few options. Think fast.",
   pass:"Right answer",passS:"within 30 seconds",win:"+ ₹1 crore",winS:"added to your money left",
-  steps:["Pay the fee. The runner reads the situation, the question and the options aloud, once.","The 30 seconds start when the runner finishes reading.","Answer with one option number. The first number your team says counts.","Right: + ₹1 crore. Wrong, or no answer in time: nothing."]},
+  steps:["Pay the fee. The runner reads the situation, the question and the options aloud, once.","The 30 seconds start when the runner finishes reading.","Answer with one option number. The first number you say counts.","Right: + ₹1 crore. Wrong, or no answer in time: nothing."]},
  tower:{name:"Supply Chain Tower",must:false,fee:0.5,lead:"Solve a riddle, then pull its block from the Jenga tower. What is under it may help or hurt.",
   pass:"Right riddle answer",passS:"within 30 seconds",win:"A card",winS:"Advantage (7 in 10) or Disadvantage (3 in 10)",
-  steps:["Pay the fee. The runner reads one riddle aloud, once.","Give one number within 30 seconds. The first number your team says counts.","Right: pull that numbered block and turn it over. The sticker decides your card.","Advantage: a hint for your business. Disadvantage: a new problem to answer in your pitch."]}};
+  steps:["Pay the fee. The runner reads one riddle aloud, once.","Give one number within 30 seconds. The first number you say counts.","Right: pull that numbered block and turn it over. The sticker decides your card.","Advantage: a hint for your business. Disadvantage: a new problem to answer in your pitch."]}};
 let clockOff=0;   // server time minus this computer's time (from Firebase), so the timers agree across computers
 const now=()=>Date.now()+clockOff;
 function tourInfo(sc){
@@ -491,7 +491,7 @@ function parseClock(v){v=String(v||"").trim();if(!v)return NaN;
   const m=v.match(/^(?:(\d+):)?(\d{1,3}):(\d{1,2})$/);if(!m||+m[3]>59)return NaN;
   return ((+(m[1]||0))*3600+(+m[2])*60+(+m[3]))*1000;}
 function fresh(){return{v:1,rev:0,by:"",settings:{start:20,inc:0.5,cap:16,oneWin:true,sound:true,sndTest:0},
-  paddles:"ABCDEFGH".split("").map((c,i)=>({id:i+1,code:c,name:"Team "+c})),
+  paddles:"ABCDEFGH".split("").map((c,i)=>({id:i+1,code:c,name:"Participant "+c})),
   lots:{},screen:{type:"title",spot:0,lotId:null},auction:{lotId:null,bids:[]},log:[],
   read:{total:READ_MIN*60000,left:READ_MIN*60000,run:false,endAt:0}};}
 function norm(d){const f=fresh();if(!d||typeof d!=="object")return f;
@@ -825,7 +825,7 @@ function confetti(stage){
 }
 function vTitle(){
   return `<div class="v-title"><div class="yb">YOUNG BUSINESS</div><div class="ld grad">LEADER</div><div class="ev">Sabotage Auction · Day 1, Round 2</div><h1>Bid blind. Build smart. Survive.</h1>
-   <div class="facts"><div><b>${S.paddles.length}</b>teams</div><div><b>${money(S.settings.start)}</b>each to spend</div><div><b>${LOTS.length}</b>businesses up for auction</div></div></div>`;
+   <div class="facts"><div><b>${S.paddles.length}</b>participants</div><div><b>${money(S.settings.start)}</b>each to spend</div><div><b>${LOTS.length}</b>businesses up for auction</div></div></div>`;
 }
 function vOverview(){
   return `<div class="v-over"><h2>Tonight's ${LOTS.length} businesses</h2><div class="grid10">${LOTS.map((l,i)=>{
@@ -864,7 +864,7 @@ function vChal(k){
      <div class="ch-tile"><div class="lb">To pass</div><div class="v">${esc(c.pass)}</div><div class="s">${esc(c.passS)}</div></div>
      <div class="ch-tile"><div class="lb">If you pass</div><div class="v">${esc(c.win)}</div><div class="s">${esc(c.winS)}</div></div></div>
     <ol class="ch-steps">${c.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
-    <div class="ch-foot">${c.must?"Every team plays this station once.":"Play it only if the card is worth the fee and the time."} Station time comes out of your planning window.</div></div>`;
+    <div class="ch-foot">${c.must?"Every participant plays this station once.":"Play it only if the card is worth the fee and the time."} Station time comes out of your planning window.</div></div>`;
 }
 /* Live numbers on the timer screens (and the desk), updated in place several times a second. */
 function fillTimers(){
@@ -930,7 +930,7 @@ function vSold(l){
     <div class="l1"><b>${esc(p?.name||"")}</b> bought <b>${esc(l.name)}</b></div>
     <div class="l2">for ${money(st.price)}</div>
     <div class="l3">Purse left: <b data-left="${left}" data-was="${left+(+st.price||0)}">${money(left)}</b> (was ${money(left+(+st.price||0))})</div>
-    <div class="l3" style="font-size:32px">${remaining} ${remaining===1?"team still has":"teams still have"} no business</div></div>`;
+    <div class="l3" style="font-size:32px">${remaining} ${remaining===1?"participant still has":"participants still have"} no business</div></div>`;
 }
 function vPassed(l){
   return `<div class="v-sold"><div class="stampx pass">PASSED</div><div class="l1">No bids on <b>${esc(l.name)}</b></div>
@@ -996,7 +996,7 @@ function renderDesk(){
   }else note.innerHTML=localNote?`<div class="readonly">${esc(localNote)}</div>`:"";
   if(!loaded){main.innerHTML=`<div class="box"><p>Connecting to the auction data…</p></div>`;return;}
   if(!S){
-    main.innerHTML=`<div class="box"><h2>No auction set up yet</h2><p>Start a new auction with 8 teams (Team A to Team H), ₹20 crore each, and the 10 businesses. You can rename teams and change the settings afterwards.</p>
+    main.innerHTML=`<div class="box"><h2>No auction set up yet</h2><p>Start a new auction with 8 participants (Participant A to Participant H), ₹20 crore each, and the 10 businesses. You can rename participants and change the settings afterwards.</p>
       <div class="row"><button class="btn primary" type="button" id="setup" ${canWrite?"":"disabled"}>Set up the auction</button></div></div>`;
     $("#setup").addEventListener("click",()=>act(()=>{if(S){say("The auction is already set up.","ok");return;}S=fresh();commit("Auction set up");},null,true));
     return;
@@ -1041,10 +1041,10 @@ function deskSkeleton(){
     <section class="box"><h2>Auction <small>open bidding</small></h2>
      <div class="row"><select id="lotSel" aria-label="Business to auction"></select><button class="btn primary" type="button" id="openLot">Open bidding on screen</button></div>
      <div class="now" id="nowBox"></div>
-     <p class="keys" style="margin:0">Click <b>+ ${money(+S.settings.inc||0.5)}</b> on the team that raised its paddle. The bid goes up on screen straight away.</p>
+     <p class="keys" style="margin:0">Click <b>+ ${money(+S.settings.inc||0.5)}</b> on the participant who raised their paddle. The bid goes up on screen straight away.</p>
      <div class="paddles" id="padGrid"></div>
      <div class="row"><span class="keys">Jump bid:</span><input type="number" id="jmpAmt" min="0.5" step="0.5" placeholder="₹ crore" aria-label="Jump bid in crore">
-      <select id="jmpPad" aria-label="Team making the jump bid"></select><button class="btn" type="button" id="jmpBid">Enter jump bid</button></div>
+      <select id="jmpPad" aria-label="Participant making the jump bid"></select><button class="btn" type="button" id="jmpBid">Enter jump bid</button></div>
      <div class="row"><button class="btn" type="button" id="undoBid">Undo last bid</button>
       <button class="btn" type="button" id="go1Btn">Going once</button>
       <button class="btn" type="button" id="go2Btn">Going twice</button>
@@ -1052,13 +1052,13 @@ function deskSkeleton(){
       <button class="btn" type="button" id="passBtn">Pass: no bid</button></div>
      <p class="msg" id="msg" role="status"></p>
      <p class="keys"><label style="display:inline-flex;gap:.35rem;align-items:center;color:var(--ink)"><input type="checkbox" id="kbdOn"> Use keyboard shortcuts</label>
-      (off unless ticked): <kbd>1</kbd> to <kbd>8</kbd> + ${money(+S.settings.inc||0.5)} for teams A to H · <kbd>G</kbd> going once, then twice · <kbd>S</kbd> sold · <kbd>U</kbd> undo bid</p>
+      (off unless ticked): <kbd>1</kbd> to <kbd>8</kbd> + ${money(+S.settings.inc||0.5)} for participants A to H · <kbd>G</kbd> going once, then twice · <kbd>S</kbd> sold · <kbd>U</kbd> undo bid</p>
      <p class="keys" style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><label style="display:inline-flex;gap:.35rem;align-items:center;color:var(--ink)"><input type="checkbox" id="sndOn"> Sound effects on the projector</label>
       <button class="btn" type="button" id="sndTest" style="padding:.3rem .7rem">Test sound</button>
       <span>Plays on the audience screen after someone clicks <b>Full screen</b> there once.</span></p></section>
 
     <section class="box"><h2>Sealed round or correction <small>record a sale directly</small></h2>
-     <div class="row"><select id="manPad" aria-label="Team"></select><select id="manLot" aria-label="Business"></select>
+     <div class="row"><select id="manPad" aria-label="Participant"></select><select id="manLot" aria-label="Business"></select>
       <input type="number" id="manAmt" min="0.5" step="0.5" placeholder="₹ crore" aria-label="Price in crore">
       <label class="row" style="gap:.3rem"><input type="checkbox" id="manSealed" checked> Sealed round</label>
       <button class="btn primary" type="button" id="manRec">Record sale</button></div>
@@ -1066,19 +1066,19 @@ function deskSkeleton(){
    </div>
    <div style="display:grid;gap:1rem;min-width:0">
     <section class="box"><h2>Audience sees <small>live preview</small></h2><div class="preview" id="prevWrap"><div class="stage" id="prevStage"></div></div></section>
-    <section class="box"><h2>Teams and purses <button class="btn mini" type="button" id="editNames" aria-expanded="false" aria-controls="namesEd">Edit team names</button></h2>
+    <section class="box"><h2>Participants and purses <button class="btn mini" type="button" id="editNames" aria-expanded="false" aria-controls="namesEd">Edit names</button></h2>
       <div class="names-ed" id="namesEd" hidden><p class="keys">Type a name for each paddle, then save. The new names show on the desk and the audience screen straight away.</p>
         <div class="namegrid" id="nameGrid"></div>
-        <div class="row"><button class="btn primary" type="button" id="saveNames">Save team names</button><button class="btn" type="button" id="cancelNames">Cancel</button></div>
+        <div class="row"><button class="btn primary" type="button" id="saveNames">Save names</button><button class="btn" type="button" id="cancelNames">Cancel</button></div>
         <p class="msg" id="namesMsg"></p></div>
       <p class="keys">You can also click any name in the table to change just that one.</p>
-     <table class="tbl"><thead><tr><th>Team</th><th>Business</th><th class="r">Paid</th><th class="r">Purse</th><th></th></tr></thead><tbody id="purseBody"></tbody></table></section>
+     <table class="tbl"><thead><tr><th>Participant</th><th>Business</th><th class="r">Paid</th><th class="r">Purse</th><th></th></tr></thead><tbody id="purseBody"></tbody></table></section>
     <section class="box"><details><summary>Settings and reset</summary>
      <div class="setgrid">
       <label>Starting purse (₹ crore)<input type="number" id="setStart" min="0.5" step="0.5"></label>
       <label>Minimum raise (₹ crore)<input type="number" id="setInc" min="0.5" step="0.5"></label>
       <label>Bid cap (₹ crore)<input type="number" id="setCap" min="0.5" step="0.5"></label>
-      <label class="row" style="gap:.4rem;color:var(--ink)"><input type="checkbox" id="setOne"> One business per team</label></div>
+      <label class="row" style="gap:.4rem;color:var(--ink)"><input type="checkbox" id="setOne"> One business per participant</label></div>
      <div class="row" style="margin-top:.75rem"><button class="btn" type="button" id="saveSet">Save settings</button>
       <button class="btn danger" type="button" id="resetAll">Reset the whole auction</button></div></details></section>
     <section class="box"><h2>Log</h2><ul class="log" id="logList"></ul></section>
@@ -1127,7 +1127,7 @@ function wireDeskOnce(){
   $("#resetAll").addEventListener("click",e=>{const btn=e.currentTarget;act(()=>resetAll(btn),()=>resetAll(null));});
   $("#padGrid").addEventListener("click",e=>{const b=e.target.closest("[data-pad]");if(b){const pid=+b.dataset.pad;act(()=>bid(pid));}});
   {const ed=$("#namesEd"),eb=$("#editNames"),nm=$("#namesMsg");
-   const close=()=>{const back=ed.contains(document.activeElement);ed.hidden=true;eb.setAttribute("aria-expanded","false");eb.textContent="Edit team names";nm.textContent="";if(back)eb.focus();};
+   const close=()=>{const back=ed.contains(document.activeElement);ed.hidden=true;eb.setAttribute("aria-expanded","false");eb.textContent="Edit names";nm.textContent="";if(back)eb.focus();};
    const read=()=>{const o={};ed.querySelectorAll("[data-nm]").forEach(i=>{o[+i.dataset.nm]=i.value;});return o;};
    eb.addEventListener("click",()=>{
      if(!ed.hidden){close();return;}
@@ -1202,7 +1202,7 @@ function updDesk(){
   // purse table
   if(!$("#purseBody").contains(document.activeElement)){
     $("#purseBody").innerHTML=S.paddles.map(p=>{const o=owned(p.id);const st=o?lotSt(o.id):null;
-      return `<tr><td><input type="text" data-name="${p.id}" value="${esc(p.name)}" aria-label="Name for team ${esc(p.code)}" maxlength="28"></td>
+      return `<tr><td><input type="text" data-name="${p.id}" value="${esc(p.name)}" aria-label="Name for participant ${esc(p.code)}" maxlength="28"></td>
         <td>${o?esc(o.name):"-"}</td><td class="r mono">${st?money(st.price):""}</td><td class="r mono"><b>${money(purse(p.id))}</b></td>
         <td>${o?`<button class="btn danger" type="button" data-undo="${o.id}" style="padding:.2rem .5rem;font-size:.78rem">Undo sale</button>`:""}</td></tr>`;}).join("");
   }
@@ -1274,7 +1274,7 @@ function sold(exp){
   const l=LOT[S.auction.lotId];const b=lead();
   if(exp&&changed(exp)){say(b&&l?`A new bid came in from the other desk: ${P(b.p)?.name||""} ${money(b.a)}. Check it and press SOLD again.`:"The other desk already closed this business. Nothing was sold.","err");return;}
   if(!l){say("Open bidding on a business first.","err");return;}
-  if(!b){say("No one has bid yet. Click + "+money(+S.settings.inc||0.5)+" on the team that bid, then press SOLD.","err");return;}
+  if(!b){say("No one has bid yet. Click + "+money(+S.settings.inc||0.5)+" on the participant who bid, then press SOLD.","err");return;}
   S.lots[l.id]={status:"sold",soldTo:b.p,price:b.a,method:"open"};
   S.auction={lotId:null,bids:[]};S.screen={type:"sold",spot:S.screen.spot|0,lotId:l.id};
   commit(`SOLD: ${P(b.p).name} bought ${l.name} for ${money(b.a)}. Purse left ${money(purse(b.p))}`);
@@ -1291,7 +1291,7 @@ function manualSale(a){
   const {pid,id,amt,sealed}=a;
   const p=P(pid),l=LOT[id],m=$("#manMsg");
   const err=t=>{if(m){m.textContent=t;m.className="msg err";}};
-  if(!p||!l)return err("Pick a team and a business.");
+  if(!p||!l)return err("Pick a participant and a business.");
   if(lotSt(id).status==="sold")return err(l.name+" is already sold.");
   if(a.raw===""||!(amt>=0))return err("Enter the price in ₹ crore.");
   if(amt>S.settings.cap)return err("That is over the "+money(S.settings.cap)+" cap.");
@@ -1311,7 +1311,7 @@ function undoSale(id,btn){
   commit(`Sale undone: ${l.name} (was ${p?.name||""} for ${money(st.price)})`);say("Sale undone. "+l.name+" is back on the list.","ok");
 }
 function rename(pid,name){const p=P(pid);const n=String(name||"").trim().slice(0,28);if(!p)return;
-  if(!n){say("A team name can't be blank.","err");renderAll();return;}
+  if(!n){say("A name can't be blank.","err");renderAll();return;}
   if(n===p.name)return;
   const twin=S.paddles.find(q=>q.id!==pid&&q.name.toLowerCase()===n.toLowerCase());if(twin){say("Paddle "+twin.code+" is already called "+twin.name+".","err");renderAll();return;}
   const old=p.name;p.name=n;commit(`${old} renamed to ${n}`);say(`${old} is now ${n}.`,"ok");}
@@ -1326,7 +1326,7 @@ function renameAll(names){
   const ch=[];
   for(const p of S.paddles){const n=String(names[p.id]??p.name).trim().slice(0,28);if(n!==p.name){ch.push(`${p.name} → ${n}`);p.name=n;}}
   if(!ch.length){say("No names changed.","");return;}
-  commit("Team names updated: "+ch.join(", "));say(ch.length===1?"1 team renamed.":ch.length+" teams renamed.","ok");}
+  commit("Participant names updated: "+ch.join(", "));say(ch.length===1?"1 participant renamed.":ch.length+" participants renamed.","ok");}
 function readSettings(){return{start:+$("#setStart").value,inc:+$("#setInc").value,cap:+$("#setCap").value,oneWin:$("#setOne").checked};}
 function saveSettings(v){
   if(!(v.start>0&&v.inc>0&&v.cap>0)){say("Settings need positive numbers.","err");return;}
@@ -1335,7 +1335,7 @@ function saveSettings(v){
 function resetAll(btn){
   if(btn&&btn.dataset.armed!=="1"){arm(btn,"Click again: erase every bid and sale",()=>resetAll(null));return;}
   const names=S.paddles.map(p=>p.name);S=fresh();S.paddles.forEach((p,i)=>{if(names[i])p.name=names[i];});
-  commit("Auction reset");fillSettings();say("Auction reset. Team names were kept.","ok");
+  commit("Auction reset");fillSettings();say("Auction reset. Participant names were kept.","ok");
 }
 
 /* keyboard (desk only) */
