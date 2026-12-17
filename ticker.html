@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Audiowide&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* Layout: three hash views. #screen = 1920x1080 projector stage scaled to the window; #desk = Trading Desk; no hash = a chooser.
-   The two views share state through this browser's localStorage, so open both on the same computer. */
+/* Views: #screen = 1920x1080 projector stage scaled to the window; #desk = Trading Desk (PIN); #play = a player's phone; no hash = a chooser.
+   All views share live data through Firebase (the Sabotage Auction project, under ticker/). */
 :root{
   --bg:#F1F4FC; --card:#FFFFFF; --ink:#0B1A3F; --muted:#56638A; --line:#CBD5EE; --accent:#1332B5; --accent-soft:#E4EAFF;
   --amber:#F2B705; --ok:#1F7A4D; --bad:#B42D24; --warn-soft:#FBF0DC;
@@ -44,6 +44,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .plate img{height:30px;display:block}
 .plate i{width:1px;height:26px;background:#D5DCEB}
 @media (max-width:900px){.brandbar .ybl{display:none}.brandbar .plate img{height:22px}}
+@media (max-width:600px){.brandbar{padding:.6rem 12px;gap:.6rem}.brandbar .ath{height:30px}.brandbar .plate{gap:.4rem;padding:.3rem .45rem;border-radius:8px}.brandbar .plate img{height:15px}.brandbar .plate i{height:14px}}
 
 /* ---------- chooser ---------- */
 .wrap{max-width:1180px;margin:0 auto;padding:1.6rem 16px 3rem}
@@ -235,273 +236,490 @@ body.screen{background:#000;overflow:hidden;padding:0}
 .bellflash b{font-family:var(--f-brand);font-size:170px;letter-spacing:.1em;color:var(--s-amber);text-shadow:0 0 50px rgba(243,227,160,.6)}
 @keyframes bell{0%{opacity:0;transform:scale(.8)}15%{opacity:1;transform:scale(1.04)}70%{opacity:1}100%{opacity:0;transform:scale(1.1)}}
 @media (prefers-reduced-motion:reduce){.qr.tick-up,.qr.tick-down,.q-last.flip,.bellflash,.x-tape .run,.x-top .mkt.open i{animation:none}}
+/* ---------- player phone view (#play) ---------- */
+body.play{background:#EEF2FB}
+.pwrap{max-width:560px;margin:0 auto;padding:1rem 14px 3rem}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.9rem}
+.pcard h2{font-size:1.25rem;margin-bottom:.5rem}
+.pme{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.pme .nm{font-family:var(--f-display);font-weight:800;font-size:1.25rem}
+.pme .nm small{display:block;font-family:var(--f-body);font-weight:500;font-size:.78rem;color:var(--muted)}
+.pme .cash{font-family:var(--f-mono);font-weight:600;font-size:1.35rem;text-align:right}
+.pme .cash small{display:block;font-size:.75rem;color:var(--muted);font-family:var(--f-body);font-weight:500}
+.pclock{font-family:var(--f-mono);font-size:3.2rem;font-weight:600;text-align:center;line-height:1;margin:.2rem 0 .5rem}
+.pclock.low{color:var(--bad)}
+.plabel{text-align:center;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.phead b{display:block;font-family:var(--f-display);font-size:1.25rem;margin-bottom:.4rem;line-height:1.2}
+.phead p{font-size:1rem;line-height:1.5}
+.pstep{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:.7rem 0 .3rem}
+.pbiz{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.pb{border:2px solid var(--line);background:#fff;border-radius:12px;padding:.55rem .7rem;text-align:left}
+.pb b{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:1.05rem}
+.pb span{display:block;font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb.on{border-color:var(--accent);background:var(--accent-soft)}
+.pside{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.psd{border:2px solid var(--line);background:#fff;border-radius:12px;padding:.75rem;font-family:var(--f-display);font-weight:800;font-size:1.2rem}
+.psd.up.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.psd.down.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.pamt input{font-size:1.4rem;padding:.55rem .7rem;font-family:var(--f-mono)}
+.pquick{display:flex;gap:.4rem;margin:.5rem 0 .9rem}
+.pquick button{flex:1}
+.pgo{display:block;width:100%;font-size:1.15rem;padding:.85rem;border-radius:12px;margin-top:.3rem}
+.pdone{background:#E7F6EE;border:1px solid #BFE5CF;border-radius:12px;padding:.7rem .8rem;font-weight:600;color:var(--ok);margin-top:.7rem}
+.pwarn{background:#FDF1EF;border:1px solid #F0C6C0;border-radius:12px;padding:.7rem .8rem;font-weight:600;color:var(--bad);margin-top:.7rem}
+.pres{font-family:var(--f-mono);font-size:1.7rem;font-weight:600;text-align:center;margin:.3rem 0}
+.plist{width:100%;border-collapse:collapse;font-size:.92rem}
+.plist td{padding:.3rem .2rem;border-bottom:1px solid var(--line)}
+.pfoot{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.8rem}
+.lockbox{max-width:460px}
+.codecell{font-family:var(--f-mono);font-weight:600;font-size:1.05rem;letter-spacing:.12em}
+.checks li{margin:.2rem 0}
+.checks .ok{color:var(--ok);font-weight:600} .checks .no{color:var(--bad);font-weight:600}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
+/* Same Firebase project as the Sabotage Auction (the ticker keeps its data under ticker/).
+   Leave PASTE_ values in place to run on one computer only (desk, screen and player tabs in one browser). */
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDVxHfnc647rUx29pOzzP_g3qvVNDz_mMw",
+  authDomain: "sabotage-auction.firebaseapp.com",
+  databaseURL: "https://sabotage-auction-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "sabotage-auction",
+  appId: "1:181839820418:web:d8d5d8a97cb9fd3c1ba69b"
+};
+</script>
+<script type="module">
+const cfg = window.FIREBASE_CONFIG || {};
+const ready = cfg.apiKey && !/PASTE/.test(cfg.apiKey) && cfg.databaseURL && !/PASTE/.test(cfg.databaseURL);
+if (ready) {
+  try {
+    const V = "10.12.2";
+    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const dbm = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`);
+    const am = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+    const app = initializeApp(cfg);
+    window.FB = { db: dbm.getDatabase(app), auth: am.getAuth(app),
+      ref: dbm.ref, onValue: dbm.onValue, off: dbm.off, get: dbm.get, set: dbm.set, remove: dbm.remove,
+      runTransaction: dbm.runTransaction, signInAnonymously: am.signInAnonymously,
+      onAuthStateChanged: am.onAuthStateChanged };
+  } catch (e) { window.FB_ERROR = String((e && e.message) || e); }
+}
+window.FB_READY = true;
+window.dispatchEvent(new Event("fb-ready"));
+</script>
+<script>
 (function(){
 "use strict";
-/* ================= fixed content from the event brief ================= */
-const KEY="heist-ticker-v1";
-const NH=6, NP=8, MIN_TRADE=10, CLOCK=120, START_CASH=50;
+/* =====================================================================
+   HEIST Stage 2: Insider Tip, the automated Ticker.
+   #desk   organiser laptop (PIN): runs the clock by itself, settles every trade, moves on to the next headline.
+   #screen projector: headline, countdown, prices, traders board.
+   #play   each player's phone: read the headline for 2 minutes, then 1 minute to pick one business, Up or Down, and an amount.
+   Public data: ticker/state (what has been revealed). Organisers only: ticker/script (headlines, new prices, flash lines),
+   ticker/codes (player codes), ticker/trades (the trades as they come in). The script is never in this page, so a player
+   who opens the page source cannot see a future price.
+   ===================================================================== */
+const NH=6, NP=8, READ_SEC=120, TRADE_SEC=60, STOCK_CASH=50, MIN_TRADE=1, GRACE=1500, HOLD_DEF=45;
 const DEF_BIZ=[
- {code:"A",sym:"ZIPY",name:"Zippy",what:"10 minute grocery store",subject:"Operations",basis:"sales",fig:50,mult:1},
- {code:"B",sym:"MAVS",name:"Manipal Mavericks",what:"T20 cricket team",subject:"Marketing and Finance",basis:"eps",fig:2,mult:40},
- {code:"C",sym:"SKYN",name:"SkyNova",what:"Airline",subject:"Statistics",basis:"eps",fig:5,mult:20},
- {code:"D",sym:"REEL",name:"Reel Studios",what:"Film studio",subject:"Financial Accounting",basis:"eps",fig:4,mult:15},
- {code:"E",sym:"BREW",name:"Brew and Co",what:"Coffee chain",subject:"Managerial Economics",basis:"eps",fig:3,mult:30},
- {code:"F",sym:"CODE",name:"CodeNest",what:"Tech startup",subject:"HR and OB",basis:"eps",fig:6,mult:25}];
+ {code:"A",sym:"ZIPY",name:"Zippy",what:"10 minute grocery store"},
+ {code:"B",sym:"MAVS",name:"Manipal Mavericks",what:"T20 cricket team"},
+ {code:"C",sym:"SKYN",name:"SkyNova",what:"Airline"},
+ {code:"D",sym:"REEL",name:"Reel Studios",what:"Film studio"},
+ {code:"E",sym:"BREW",name:"Brew and Co",what:"Coffee chain"},
+ {code:"F",sym:"CODE",name:"CodeNest",what:"Tech startup"}];
+const BC=DEF_BIZ.map(b=>b.code);
 
-/* The six headlines (organisers' revised set, December 2026). Each is industry news that never names a business and is
-   open to more than one reading, so players judge the move. Every headline moves two or more businesses by a different,
-   preset amount. flash = the line the host reads as the bell rings; it explains the moves and shows on the screen after the bell.
-   figs = the new per-share figure (earnings, or sales for Zippy), kept unrounded so every price matches the team guide.
-   Lock codes: A Zippy (quick delivery), B Mavericks (cricket), C SkyNova (airline), D Reel (film), E Brew (coffee), F CodeNest (tech). */
-const DEF_HEADS=[
- {title:"The 11:11 Experiment",
-  text:"India's largest cities are testing a new urban rhythm. Selected commercial zones will trial restricted operating windows, while designated 'always-on' corridors receive special access. Early footfall data from the pilot is reportedly contradicting conventional demand forecasts.",
-  flash:"FLASH: Orders through the always-on corridors are up sharply and delivery apps gain. Cafés in the restricted zones lose footfall, and fewer business trips are booked between the pilot cities.",
-  figs:{A:56,E:2.73,C:4.75},dbl:false},
- {title:"The Empty Seat Paradox",
-  text:"A new national entertainment and travel index has recorded a curious trend: live-event attendance is rising, but average spending per visitor is falling. Organisers are renegotiating venue contracts, while travel and broadcast partners are revisiting their existing commercial arrangements.",
-  flash:"FLASH: Stadiums sell out and sponsors pay more to reach the crowds. Airlines fill extra seats on match days, while cinemas lose the evening audience to live events.",
-  figs:{B:2.32,C:5.0825,D:3.56},dbl:false},
- {title:"Project Ghost Audience",
-  text:"Three major streaming platforms have begun testing AI-generated audience previews before approving entertainment releases. The pilot has reportedly reduced some production delays, while triggering questions about content ownership, audience measurement and the future value of traditional viewing data. Test screenings for the pilot are being held in neighbourhood cafés.",
-  flash:"FLASH: The platforms will license the preview tool from a home-grown tech startup. Film studios lose pricing power on new releases, and the café screenings bring in a steady extra crowd.",
-  figs:{F:7.08,D:3.0616,E:2.8392},dbl:false},
- {title:"The Reverse Monsoon",
-  text:"An unusual weather pattern has shifted seasonal consumption across several Indian markets. Certain coastal routes are reporting unexpected passenger demand, though airports on those routes are warning of storm closures. Inland, an unseasonal cold, wet spell is changing what people buy. Analysts remain divided on whether the shift will persist beyond the current quarter.",
-  flash:"FLASH: Storms close two coastal airports for a week and flights are cancelled. Inland, the cold spell lifts sales of hot drinks, and more households order in.",
-  figs:{C:4.421775,A:60.48,E:3.151512},dbl:false},
- {title:"The One-Receipt Protocol",
-  text:"A proposed national framework could bring loyalty points, digital payments and customer purchase histories under a common reporting standard. Several large platforms have welcomed the possibility of interoperability, while smaller operators are privately reviewing the cost of compliance. Delivery apps say they are ready to plug in on day one; café chains, whose loyalty schemes rely on owning that data, have not commented.",
-  flash:"FLASH: Delivery apps plug in first and win new customers. Café chains lose the edge their loyalty schemes gave them, and smaller tech firms face the bill for compliance.",
-  figs:{F:6.2304,A:69.552,E:2.9624213},dbl:false},
- {title:"The 72-Hour Reset",
-  text:"A surprise international scheduling announcement has triggered a chain reaction across India's entertainment calendar. Two major sporting events are being rescheduled, several film releases are reconsidering their launch windows, and travel operators are reporting an unusual booking pattern. A major digital platform has also announced that it will revise its commercial strategy before the next trading session.",
-  flash:"FLASH: The rescheduled final lands in prime time and the franchise's sponsorship value soars. Studios grab the freed release window. Cancelled bookings hit airlines, and the platform's new fees cost tech firms.",
-  figs:{B:2.9,C:3.6258555,D:3.67392,F:5.60736},dbl:true}];
-/* the earlier standard set: a browser still holding it (with trading not started) is moved to the set above */
-const OLD_TITLES=["Crude oil jumps 30% overnight","The rupee falls 10% against the dollar","GST on entertainment tickets and café bills cut from 18% to 5%",
- "Accounting regulator tightens the rules on capitalised costs","Delivery riders strike across the country over pay and safety","India win the T20 World Cup"];
-const stdHeads=()=>DEF_HEADS.map(h=>({title:h.title,text:h.text,flash:h.flash,figs:Object.assign({},h.figs),dbl:h.dbl}));
-
-function fresh(){return{v:1,
-  players:Array.from({length:NP},(_,i)=>({name:"Player "+(i+1),start:START_CASH})),
-  biz:DEF_BIZ.map(b=>Object.assign({},b)),
-  heads:stdHeads(),
-  cur:-1,step:"rung",timerEnd:null,
-  slips:Array.from({length:NH},()=>({})),
-  adj:[],updated:Date.now()};}
-function load(){
-  let s=null;try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){}
-  if(!s||s.v!==1)s=fresh();
-  s.heads.forEach(h=>{if(h.title==null)h.title="";if(h.flash==null)h.flash="";});
-  /* an older save with no headlines written, or with the earlier standard set: give it the current six */
-  if(s.cur<0&&(s.heads.every(h=>!h.title.trim()&&!h.text.trim()&&!Object.keys(h.figs).length)||s.heads.every((h,i)=>h.title===OLD_TITLES[i])))s.heads=stdHeads();
-  return s;}
-const headLine=h=>(h.title||"").trim()||(h.text||"").trim();
-let S=load();
-function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){say("Could not save in this browser: "+e.message,"err");}render();}
-function resetTrading(){S.cur=-1;S.step="rung";S.timerEnd=null;S.slips=Array.from({length:NH},()=>({}));S.adj=[];}
-
-/* ================= numbers ================= */
+/* ================= helpers ================= */
 const r2=x=>Math.round((+x||0)*100)/100;
 const num=v=>v!==""&&v!=null&&isFinite(+v);
 const fmt=x=>r2(x).toLocaleString("en-IN",{maximumFractionDigits:2});
 const money=x=>(r2(x)<0?"-":"")+"₹"+fmt(Math.abs(x))+" lakh";
 const signed=x=>(r2(x)>0?"+":r2(x)<0?"-":"")+"₹"+fmt(Math.abs(x))+" lakh";
-const pct=x=>(x>0?"+":x<0?"-":"")+fmt(Math.abs(x*100))+"%";
+const pct=x=>(x>1e-9?"+":x<-1e-9?"-":"")+(Math.round(Math.abs(x)*1000)/10).toLocaleString("en-IN",{maximumFractionDigits:1})+"%";
 const dir=x=>x>1e-9?"up":x<-1e-9?"down":"flat";
+const rs=x=>"₹"+Math.round(+x||0).toLocaleString("en-IN");
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SYMS={A:"ZIPY",B:"MAVS",C:"SKYN",D:"REEL",E:"BREW",F:"CODE"};
-const sym=b=>(b&&(b.sym||SYMS[b.code]))||"";
-const pname=i=>S.players[i].name||("Player "+(i+1));
-
-function figsAt(k){const f=S.biz.map(b=>+b.fig||0);
-  for(let j=0;j<=k&&j<NH;j++){const h=S.heads[j];S.biz.forEach((b,i)=>{const v=h.figs[b.code];if(num(v))f[i]=+v;});}
-  return f;}
-function pricesAt(k){const f=figsAt(k);return S.biz.map((b,i)=>r2(f[i]*(+b.mult||0)));}
-/* % change uses the unrounded prices, so a preset +20% move is exactly +20% (prices on screen are rounded to paise) */
-function changeAt(k,bi){if(k<0)return 0;const f0=figsAt(k-1)[bi],f1=figsAt(k)[bi];return f0?Math.round((f1-f0)/f0*1e6)/1e6:0;}
-const onBoard=()=>S.step==="rung"?S.cur:S.cur-1;          /* headline index whose prices are showing */
-const settled=j=>j<S.cur||(j===S.cur&&S.step==="rung");
-function pnl(pi,j){const s=S.slips[j][pi];if(!s||!s.biz||(s.side!=="buy"&&s.side!=="short")||!num(s.amt))return 0;
-  const bi=S.biz.findIndex(b=>b.code===s.biz);if(bi<0)return 0;
-  return r2(+s.amt*changeAt(j,bi)*(s.side==="short"?-1:1));}
-const adjStage=a=>a.st===3?3:2;          /* each cash adjustment belongs to Stage 2 or Stage 3 */
-const adjSum=(pi,stg)=>r2(S.adj.filter(a=>a.p===pi&&(!stg||adjStage(a)===stg)).reduce((t,a)=>t+(+a.amt||0),0));
-const s2Done=()=>S.cur===NH-1&&S.step==="rung";   /* final bell rung: Stage 2 is over */
-function tradeSum(pi){let c=0;for(let j=0;j<NH;j++)if(settled(j))c+=pnl(pi,j);return r2(c);}
-const cashAfterS2=pi=>r2((+S.players[pi].start||0)+tradeSum(pi)+adjSum(pi,2));
-function cashBefore(pi,k){let c=+S.players[pi].start||0;for(let j=0;j<k;j++)if(settled(j))c+=pnl(pi,j);return r2(c+adjSum(pi));}
-function cashNow(pi){return cashBefore(pi,NH);}
-const capOf=(pi,k)=>r2(Math.max(0,cashBefore(pi,k))*(S.heads[k].dbl?1:.5));
-function slipErr(pi,k){const s=S.slips[k][pi];if(!s||!s.biz)return "";
-  if(s.side!=="buy"&&s.side!=="short")return "Choose Buy or Short";
-  const a=+s.amt;if(!num(s.amt)||a<=0)return "Enter the amount";
-  if(a<MIN_TRADE)return "Minimum ₹"+MIN_TRADE+" lakh";
-  const c=capOf(pi,k);if(a>c+1e-9)return c<MIN_TRADE?"Cash too low to trade (max ₹"+fmt(c)+" lakh)":"Maximum ₹"+fmt(c)+" lakh ("+(S.heads[k].dbl?"100%":"50%")+" of cash)";
-  return "";}
-function standings(){return S.players.map((p,i)=>({i,name:pname(i),cash:cashNow(i)})).sort((a,b)=>b.cash-a.cash||a.name.localeCompare(b.name));}
-function lastPnl(pi){const j=onBoard();return j>=0&&settled(j)?pnl(pi,j):null;}
-
-/* ================= shell ================= */
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const clone=o=>JSON.parse(JSON.stringify(o));
 const $=s=>document.querySelector(s);
 const app=$("#app");
-const view=()=>(location.hash||"").replace("#","");
+const view=()=>{const v=(location.hash||"").replace("#","");return v==="p"?"play":v;};
+let clockOff=0;const now=()=>Date.now()+clockOff;
+const bizBy=c=>DEF_BIZ.find(b=>b.code===c);
+const headLine=h=>((h&&h.title)||"").trim()||((h&&h.text)||"").trim();
+const playUrl=()=>location.origin+location.pathname+"#play";
+
+/* ================= data store: Firebase, or this browser only ================= */
+const LKEY="heist-ticker-db-v2";
+let fb=null,mode="",online=false,authProblem="",organiser=false,ready=false;
+let ltree={},lsubs=[],lbc=null;
+function lload(){try{ltree=JSON.parse(localStorage.getItem(LKEY))||{};}catch(e){ltree={};}}
+function lat(path){return path.split("/").reduce((o,k)=>o==null?undefined:o[k],ltree);}
+function lfire(){lsubs.forEach(s=>{const v=lat(s.path),j=JSON.stringify(v===undefined?null:v);if(j!==s.last){s.last=j;s.cb(JSON.parse(j));}});}
+function deny(){const e=new Error("PERMISSION_DENIED");e.code="PERMISSION_DENIED";throw e;}
+function lrules(path,val){/* the same checks the database rules make, so local tests behave like the live site */
+  let m=path.match(/^ticker\/check\/(\d+)$/);
+  if(m&&String(val)!==String(lat("ticker/codes/"+m[1])))deny();
+  m=path.match(/^ticker\/trades\/(\d+)\/(\d+)$/);
+  if(m&&view()==="play"){const w=lat("ticker/window")||{},t=now();
+    if(!val||String(val.code)!==String(lat("ticker/codes/"+m[2]))||String(w.h)!==m[1]||t<w.openAt||t>w.closeAt)deny();}}
+function lput(path,val){lrules(path,val);const ks=path.split("/");let o=ltree;
+  for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null||typeof o[ks[i]]!=="object")o[ks[i]]={};o=o[ks[i]];}
+  if(val===null||val===undefined)delete o[ks[ks.length-1]];else o[ks[ks.length-1]]=clone(val);
+  localStorage.setItem(LKEY,JSON.stringify(ltree));try{lbc&&lbc.postMessage(1);}catch(e){}setTimeout(lfire,0);}
+const DB={
+  on(path,cb,err){if(mode==="live"){const r=fb.ref(fb.db,path);fb.onValue(r,s=>cb(s.val()),err||(()=>{}));return()=>fb.off(r);}
+    const s={path,cb,last:undefined};lsubs.push(s);setTimeout(lfire,0);return()=>{lsubs=lsubs.filter(x=>x!==s);};},
+  async get(path){if(mode==="live")return (await fb.get(fb.ref(fb.db,path))).val();const v=lat(path);return v===undefined?null:clone(v);},
+  async set(path,val){if(mode==="live")return fb.set(fb.ref(fb.db,path),val);lput(path,val);},
+  async remove(path){if(mode==="live")return fb.remove(fb.ref(fb.db,path));lput(path,null);},
+  async tx(path,fn){if(mode==="live"){const r=await fb.runTransaction(fb.ref(fb.db,path),fn,{applyLocally:false});return r.committed;}
+    const v=lat(path),out=fn(v===undefined?null:clone(v));if(out===undefined)return false;lput(path,out);return true;}};
+
+/* ================= the public state ================= */
+function freshState(){return{v:2,rev:0,
+  players:Array.from({length:NP},(_,i)=>({name:"Player "+(i+1),s1:0})),
+  open:{A:0,B:0,C:0,D:0,E:0,F:0},
+  shown:[],px:[],flash:[],trades:[],adj:[],
+  run:{h:-1,readAt:0,tradeAt:0,closeAt:0,resultAt:0,auto:true,hold:HOLD_DEF,nIn:0}};}
+function norm(s){const f=freshState();if(!s||s.v!==2)return f;
+  ["players","open","shown","px","flash","trades","adj"].forEach(k=>{if(s[k]==null)s[k]=f[k];});
+  s.run=Object.assign(f.run,s.run||{});
+  while(s.players.length<NP)s.players.push({name:"Player "+(s.players.length+1),s1:0});
+  return s;}
+let S=freshState(),lastS=null,SCRIPT=null,CODES=null,CHECK={},TR={},trH=null,trOff=null;
+const signedIn=p=>!!(CODES&&CODES[p]&&CHECK&&CHECK[p]!=null&&String(CHECK[p])===String(CODES[p]));
+const nSigned=()=>{let n=0;for(let p=0;p<NP;p++)if(signedIn(p))n++;return n;};
+const parse=v=>{if(typeof v!=="string")return null;try{return norm(JSON.parse(v));}catch(e){return null;}};
+async function stateTx(mut){
+  return DB.tx("ticker/state",cur=>{
+    let s=parse(cur);if(!s)s=(cur==null&&lastS)?norm(clone(lastS)):freshState();
+    if(mut(s)===false)return;s.rev=(s.rev||0)+1;return JSON.stringify(s);});}
+
+/* ================= numbers ================= */
+const pname=(i,s)=>((s||S).players[i]&&(s||S).players[i].name)||("Player "+(i+1));
+const startCash=(s,p)=>r2((+s.players[p].s1||0)+STOCK_CASH);
+const pmap=(s,k)=>k<0?s.open:(s.px[k]||s.open);
+function chg(s,k,c){if(k<0||!s.px[k])return 0;const a=+pmap(s,k-1)[c],b=+s.px[k][c];return a?(b-a)/a:0;}
+function pnl(s,p,j){const t=s.trades[j]&&s.trades[j][p];if(!t||!t.biz)return 0;const v=t.amt*chg(s,j,t.biz)*(t.side==="down"?-1:1);return (v<0?-1:1)*Math.round(Math.abs(v)+1e-9);} /* whole ₹ lakh, half rounds away from zero */
+const adjStage=a=>a.st===3?3:2;
+const adjSum=(s,p,stg)=>r2(s.adj.filter(a=>a.p===p&&(!stg||adjStage(a)===stg)).reduce((t,a)=>t+(+a.amt||0),0));
+function tradeSum(s,p){let c=0;for(let j=0;j<s.px.length;j++)c+=pnl(s,p,j);return r2(c);}
+function cashAt(s,p,k){let c=startCash(s,p);for(let j=0;j<Math.min(k,s.px.length);j++)c+=pnl(s,p,j);return r2(c+adjSum(s,p));}
+const cashNow=(s,p)=>cashAt(s,p,NH);
+const cashAfterS2=(s,p)=>r2(startCash(s,p)+tradeSum(s,p)+adjSum(s,p,2));
+const maxStake=(s,p,k)=>Math.max(0,Math.floor(cashAt(s,p,k)+1e-9));
+const s2Done=()=>S.px.length===NH;
+function standings(){return S.players.map((p,i)=>({i,name:pname(i),cash:cashNow(S,i)})).sort((a,b)=>b.cash-a.cash||a.name.localeCompare(b.name));}
+const onBoard=()=>S.px.length-1;
+function phase(s){s=s||S;const r=s.run;if(r.h<0)return "pre";
+  if(r.h<s.px.length)return r.h===NH-1?"closed":"result";
+  const t=now();if(t<r.tradeAt)return "read";if(t<r.closeAt)return "trade";return "settling";}
+const secsTo=t=>Math.max(0,Math.ceil((t-now())/1000));
+function tradeText(t){if(!t||!t.biz)return "";const b=bizBy(t.biz);return (t.side==="down"?"DOWN ":"UP ")+(b?b.sym:t.biz)+" ₹"+fmt(t.amt)+" lakh";}
+
+/* ================= connect ================= */
+let msg={t:"",k:""};
+function say(t,k){msg={t,k:k||"ok"};const m=$("#msg");if(m){m.textContent=t;m.className="msg "+msg.k;}}
+async function connect(){
+  if(!window.FB_READY)await new Promise(r=>{window.addEventListener("fb-ready",r,{once:true});setTimeout(r,12000);});
+  fb=window.FB||null;
+  if(fb){mode="live";
+    fb.onValue(fb.ref(fb.db,".info/connected"),s=>{online=s.val()===true;renderBar();});
+    fb.onValue(fb.ref(fb.db,".info/serverTimeOffset"),s=>{clockOff=+s.val()||0;});
+  }else{mode="local";online=true;lload();
+    try{lbc=new BroadcastChannel("heist-ticker-v2");lbc.onmessage=()=>{lload();lfire();};}catch(e){lbc=null;}
+    window.addEventListener("storage",e=>{if(e.key===LKEY){lload();lfire();}});}
+  DB.on("ticker/state",v=>{const s=parse(v);if(s&&lastS&&(s.rev||0)<(lastS.rev||0))return;lastS=s;S=s?norm(clone(s)):freshState();ready=true;render();},
+    e=>{ready=true;say("Can't read the ticker ("+((e&&e.code)||"error")+"). Check the database rules.","err");render();});
+  if(mode==="live"){
+    try{await new Promise(res=>{let done=false;fb.onAuthStateChanged(fb.auth,u=>{if(u&&!done){done=true;res();}});
+        fb.signInAnonymously(fb.auth).catch(e=>{authProblem=(e&&e.code)||"auth error";if(!done){done=true;res();}});});
+      const u=fb.auth.currentUser;
+      if(u){const mine=await fb.get(fb.ref(fb.db,"organisers/"+u.uid)).catch(()=>null);organiser=!!(mine&&mine.exists());}
+    }catch(e){authProblem=(e&&e.code)||"auth error";}
+  }else organiser=true;
+  if(organiser)deskFeeds();
+  render();}
+let deskFed=false;
+function deskFeeds(){if(deskFed)return;deskFed=true;
+  DB.on("ticker/script",v=>{SCRIPT=v&&v.heads?v:null;if(view()==="desk")render();},()=>{});
+  DB.on("ticker/codes",v=>{CODES=v||null;if(view()==="desk")render();},()=>{});
+  DB.on("ticker/check",v=>{CHECK=v||{};if(view()==="desk")render();},()=>{});}
+function watchTrades(){/* the desk follows the trades for the headline that is running */
+  const h=S.run.h;if(!organiser||h===trH)return;trH=h;if(trOff){trOff();trOff=null;}TR={};
+  if(h<0)return;trOff=DB.on("ticker/trades/"+h,v=>{TR=v||{};countIn();if(view()==="desk")render();},()=>{});}
+function countIn(){const h=S.run.h;if(h<0||S.px.length>h)return;let n=0;for(let p=0;p<NP;p++){const t=TR[p];if(t&&t.biz)n++;}
+  if(n!==S.run.nIn)stateTx(s=>{if(s.run.h!==h||s.run.nIn===n)return false;s.run.nIn=n;});}
+async function unlock(pin){
+  const u=fb&&fb.auth.currentUser;
+  if(!u)throw new Error(authProblem?"Firebase sign-in is off ("+authProblem+").":"Still connecting. Try again in a moment.");
+  await fb.set(fb.ref(fb.db,"organisers/"+u.uid),String(pin));organiser=true;deskFeeds();}
+
+/* ================= desk actions ================= */
+const winFrom=s=>({h:String(s.run.h),openAt:s.run.tradeAt,closeAt:s.run.closeAt});
+async function startHeadline(k,restart){
+  const hd=SCRIPT&&SCRIPT.heads&&SCRIPT.heads[k];
+  if(!hd||!headLine(hd)){say("Headline "+(k+1)+" is not in the script. Load the script under Setup.","err");return false;}
+  const t=now(),tradeAt=t+READ_SEC*1000,closeAt=tradeAt+TRADE_SEC*1000;let w=null;
+  const ok=await stateTx(s=>{
+    if(restart?(s.run.h!==k||s.px.length!==k):(s.run.h!==k-1||s.px.length!==k))return false;
+    if(k===0&&SCRIPT.open)s.open=Object.assign({},SCRIPT.open);
+    s.run.h=k;s.run.readAt=t;s.run.tradeAt=tradeAt;s.run.closeAt=closeAt;s.run.resultAt=0;s.run.nIn=0;
+    s.shown=s.shown.slice(0,k);s.shown[k]={title:hd.title||"",text:hd.text||""};w=winFrom(s);});
+  if(!ok)return false;
+  await DB.remove("ticker/trades/"+k);await DB.set("ticker/window",w);
+  say("Headline "+(k+1)+" is on the screen. Trading opens in "+mmss(READ_SEC)+".");return true;}
+async function retime(fn){let w=null;const ok=await stateTx(s=>{const ph=phase(s);if(fn(s,ph)===false)return false;w=winFrom(s);});
+  if(ok&&w)await DB.set("ticker/window",w);return ok;}
+let settling=false;
+async function settle(k){
+  if(settling)return;settling=true;
+  try{const raw=(await DB.get("ticker/trades/"+k))||{};const hd=SCRIPT&&SCRIPT.heads&&SCRIPT.heads[k];
+    if(!hd){say("Can't settle headline "+(k+1)+": the script is missing. Load it under Setup.","err");return;}
+    await stateTx(s=>{if(s.px.length!==k||s.run.h!==k)return false;
+      const nx=Object.assign({},pmap(s,k-1));BC.forEach(c=>{const v=hd.px&&hd.px[c];if(num(v)&&+v>0)nx[c]=Math.round(+v);});
+      const clean={};
+      for(let p=0;p<NP;p++){const t=raw[p]||raw[String(p)];if(!t||!BC.includes(t.biz)||(t.side!=="up"&&t.side!=="down"))continue;
+        let a=Math.floor(+t.amt||0);const cap=maxStake(s,p,k);if(a>cap)a=cap;if(a<MIN_TRADE)continue;clean[p]={biz:t.biz,side:t.side,amt:a};}
+      s.px.push(nx);s.flash[k]=hd.flash||"";s.trades[k]=clean;s.run.resultAt=now();});
+    say("Headline "+(k+1)+" settled: prices moved and every trade is paid.");
+  }catch(e){say("Settling failed: "+((e&&e.message)||e)+". It will try again.","err");}
+  finally{settling=false;}}
+let starting=false;
+function drive(){/* runs on the desk only: settles when trading closes and moves on by itself */
+  if(view()!=="desk"||!organiser||!ready)return;watchTrades();
+  const ph=phase(),h=S.run.h;
+  if(ph==="settling"&&now()>=S.run.closeAt+GRACE)settle(h);
+  if(ph==="result"&&S.run.auto&&h<NH-1&&!starting&&now()>=S.run.resultAt+(+S.run.hold||HOLD_DEF)*1000){
+    starting=true;startHeadline(h+1).finally(()=>{starting=false;});}}
+function newCodes(){const used=new Set(),c={};for(let p=0;p<NP;p++){let x;do{x=String(1000+Math.floor(Math.random()*9000));}while(used.has(x));used.add(x);c[p]=x;}return c;}
+
+/* ================= shell ================= */
 function brandbar(){return `<header class="brandbar"><img class="ath" src="assets/atharva.png" alt="Atharva, TAPMI">
   <div class="ybl" aria-label="Young Business Leader"><span>YOUNG BUSINESS</span><b>LEADER</b></div>
   <div class="plate"><img src="assets/tapmi.png" alt="TAPMI, a constituent unit of MAHE, Manipal"><i></i><img src="assets/aacsb.png" alt="AACSB Accredited"><i></i><img src="assets/amba.png" alt="Association of MBAs"><i></i><img src="assets/prme.png" alt="PRME Champion"></div></header>`;}
-let msg={t:"",k:""};
-function say(t,k){msg={t,k:k||"ok"};const m=$("#msg");if(m){m.textContent=t;m.className="msg "+msg.k;}}
-
+function renderBar(){const b=$("#conn");if(!b)return;b.textContent=mode==="local"?"This computer only (no database)":online?"Live":"Offline: reconnecting";b.className="pill"+(mode==="live"&&!online?" bad":"");}
+let lastView="";
 function render(){
-  const v=view();
-  document.body.className=v==="screen"?"screen":"";
+  const v=view();if(v!==lastView){app.innerHTML="";lastView=v;lastPx={};lastBellN=-1;playSig="";}
+  document.body.className=v==="screen"?"screen":v==="play"?"play":"";
   if(v==="screen")return renderScreen();
   if(v==="desk")return renderDesk();
+  if(v==="play")return renderPlay();
   renderChooser();}
-
-/* ================= chooser ================= */
 function renderChooser(){
   app.innerHTML=brandbar()+`<main class="wrap choose">
   <p class="eyebrow">Day 1, Round 1 · HEIST: Six Locks, One Vault</p>
   <h1>Stage 2: Insider Tip, the Ticker</h1>
-  <p class="lead">The stock market for the six Atharva Ventures businesses. The Trading Desk records each player's slip; when the bell rings the projector flips every price and settles every trade.</p>
+  <p class="lead">The stock market for the six Atharva Ventures businesses. Each headline is on the screen for 2 minutes; then every player has 1 minute to trade on their phone. Prices move and trades settle by themselves.</p>
   <div class="cards">
-    <a class="bigbtn" href="#desk"><b>Trading Desk</b><span>Record slips, run the clock, ring the bell, keep every player's cash. For the organiser laptop.</span></a>
-    <a class="bigbtn" href="#screen" target="heist-screen"><b>Ticker screen</b><span>The projector view: headline, countdown, six prices and the cash board. Opens in a new window.</span></a>
-  </div>
-  <div class="howto"><h3>How to run it</h3><ol>
-    <li>Use one laptop connected to the projector. Open this page in Chrome, choose <b>Trading Desk</b>.</li>
-    <li>Click <b>Open Ticker screen</b>, drag that window to the projector display and press <b>Full screen</b>.</li>
-    <li>Both windows must be in the same browser on the same computer; they update each other instantly and need no internet.</li>
-    <li>Before Stage 2, open <b>Setup</b> and type the player names and each player's cash after Stage 1. The six headlines are already loaded.</li>
-    <li>On the day, just press the one big button on the <b>Trading</b> tab each time: show the headline, start the clock, ring the bell.</li></ol></div>
-  <p class="foot">Everything is saved in this browser. Use Backup on the desk to keep a copy.</p></main>`;}
+    <a class="bigbtn" href="#play"><b>Trade</b><span>For players: your phone, your code, one trade per headline.</span></a>
+    <a class="bigbtn" href="#desk"><b>Trading Desk</b><span>For organisers (PIN): players, codes, Stage 1 money, the script, and the controls.</span></a>
+    <a class="bigbtn" href="#screen" target="heist-screen"><b>Ticker screen</b><span>For the projector: headline, countdown, prices and the cash board.</span></a>
+  </div></main>`;}
+
+/* ================= player phone ================= */
+const PKEY="heist-player-v2";
+let me=null;try{me=JSON.parse(localStorage.getItem(PKEY));}catch(e){me=null;}
+let pick={h:-1,biz:"",side:"",amt:""},sending=false,playSig="",pmsg={t:"",k:""};
+const mineKey=h=>"heist-mytrade-v2-"+h+"-"+S.run.readAt;
+function myTrade(h){try{return JSON.parse(localStorage.getItem(mineKey(h)));}catch(e){return null;}}
+function renderPlay(){
+  const ph=phase(),h=S.run.h;
+  const sig=[ready,me&&me.p,ph,h,S.px.length,S.rev>0?JSON.stringify(S.players)+JSON.stringify(S.adj):"",pmsg.t,sending].join("|");
+  if(sig===playSig&&$("#ptick"))return tickPlay();playSig=sig;
+  let body="";
+  if(!ready)body=`<div class="pcard"><p>Connecting…</p></div>`;
+  else if(!me||me.p==null||!S.players[me.p])body=loginCard();
+  else body=meCard()+playCard(ph,h);
+  app.innerHTML=brandbar()+`<main class="pwrap">${body}<p class="pfoot">HEIST · Stage 2: Insider Tip${me&&me.p!=null?` · <a href="#play" data-act="pout">Not ${esc(pname(me.p))}? Switch player</a>`:""}</p></main><span id="ptick" hidden></span>`;
+  const a=$("#pamt");if(a&&document.activeElement!==a&&pick.focus){a.focus();pick.focus=false;}
+  tickPlay();}
+function loginCard(){
+  return `<div class="pcard lockbox"><h2>Sign in to trade</h2><p class="hint" style="margin-bottom:.7rem">Pick your name and type the 4-digit code on your trading card.</p>
+   <label class="hint" for="lp">Your name</label><select id="lp">${S.players.map((p,i)=>`<option value="${i}">${esc(pname(i))}</option>`).join("")}</select>
+   <label class="hint" for="lc" style="display:block;margin-top:.6rem">Your code</label><input id="lc" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 digits" style="font-size:1.4rem;font-family:var(--f-mono);letter-spacing:.2em">
+   <button class="btn primary pgo" data-act="plogin" ${sending?"disabled":""}>Sign in</button>
+   ${pmsg.t?`<div class="${pmsg.k==="err"?"pwarn":"pdone"}">${esc(pmsg.t)}</div>`:""}</div>`;}
+function meCard(){const p=me.p,st=standings(),rank=st.findIndex(r=>r.i===p)+1;
+  return `<div class="pcard pme"><div class="nm">${esc(pname(p))}<small>Rank ${rank} of ${NP}${rank<=4?" · above the Cut":""}</small></div>
+   <div class="cash">${money(cashNow(S,p))}<small>your money now</small></div></div>`;}
+function playCard(ph,h){
+  const p=me.p;
+  if(ph==="pre")return `<div class="pcard"><h2>Trading starts soon</h2><p>Keep this page open. When a headline comes up you get 2 minutes to read it, then 1 minute to trade.</p>
+    <table class="plist" style="margin-top:.7rem"><tr><td>Money from Stage 1</td><td class="r mono">${money(+S.players[p].s1||0)}</td></tr>
+    <tr><td>Stock market money</td><td class="r mono">+ ${money(STOCK_CASH)}</td></tr><tr><td><b>To trade with</b></td><td class="r mono"><b>${money(startCash(S,p))}</b></td></tr></table></div>`;
+  const sh=S.shown[h]||{};
+  const head=`<div class="phead"><p class="eyebrow">Headline ${h+1} of ${NH}</p><b>${esc(sh.title||"")}</b><p>${esc(sh.text||"")}</p></div>`;
+  if(ph==="read")return `<div class="pcard"><p class="plabel">Trading opens in</p><div class="pclock" id="pclk"></div>${head}
+    <p class="hint" style="margin-top:.6rem">Read and think: which business does this help or hurt? The trade screen opens by itself.</p></div>`;
+  if(ph==="trade")return tradeCard(h,head);
+  if(ph==="settling"){const t=myTrade(h);return `<div class="pcard"><h2>Trading is closed</h2><p>Prices are moving now. Watch the screen.</p>
+    ${t&&t.biz?`<div class="pdone">Your trade: ${esc(tradeText(t))}</div>`:`<div class="pwarn">No trade for this headline.</div>`}</div>`;}
+  /* result or closed */
+  const t=S.trades[h]&&S.trades[h][p],v=pnl(S,p,h);
+  let res=`<div class="pcard"><p class="eyebrow">Headline ${h+1} of ${NH} · result</p>`;
+  if(t){const c=chg(S,h,t.biz),b=bizBy(t.biz);
+    res+=`<p style="margin:.3rem 0">You said <b>${t.side==="down"?"DOWN":"UP"}</b> on <b>${b.sym}</b> with ${money(t.amt)}. ${b.sym} moved ${rs(pmap(S,h-1)[t.biz])} to ${rs(S.px[h][t.biz])} (${pct(c)}).</p>
+      <div class="pres ${dir(v)}">${signed(v)}</div>`;}
+  else res+=`<p style="margin:.3rem 0">You did not trade on this headline.</p>`;
+  if(S.flash[h])res+=`<p class="hint" style="margin-top:.4rem">${esc(S.flash[h])}</p>`;
+  res+=`<table class="plist" style="margin-top:.6rem">${BC.map(c=>{const ch=chg(S,h,c);return `<tr><td class="mono"><b>${bizBy(c).sym}</b> ${esc(bizBy(c).name)}</td><td class="r mono">${rs(S.px[h][c])}</td><td class="r mono ${dir(ch)}">${Math.abs(ch)<1e-9?"no change":pct(ch)}</td></tr>`;}).join("")}</table>`;
+  if(ph==="closed")res+=`<div class="${standings().findIndex(r=>r.i===p)<4?"pdone":"pwarn"}">The market is closed. ${standings().findIndex(r=>r.i===p)<4?"Right now you are in the top 4.":"Right now you are below the Cut."} The Cut is made after the Black Market: the top 4 by money go to the vault.</div>`;
+  else res+=`<p class="hint" style="margin-top:.6rem">The next headline comes up by itself.</p>`;
+  return res+`</div>`;}
+function tradeCard(h,head){
+  const p=me.p,cap=maxStake(S,p,h),t=myTrade(h);
+  if(pick.h!==h){pick={h,biz:"",side:"",amt:""};}
+  if(cap<MIN_TRADE)return `<div class="pcard"><p class="plabel">Trading closes in</p><div class="pclock" id="pclk"></div><div class="pwarn">You have less than ₹${MIN_TRADE} lakh, so you cannot trade on this headline.</div></div>`;
+  const bz=DEF_BIZ.map(b=>`<button class="pb ${pick.biz===b.code?"on":""}" data-act="pbiz" data-v="${b.code}"><b><span style="color:inherit;font-size:inherit">${b.sym}</span><span style="color:inherit;font-size:inherit">${rs(pmap(S,h-1)[b.code])}</span></b><span>${esc(b.name)}</span></button>`).join("");
+  return `<div class="pcard"><p class="plabel">Trading closes in</p><div class="pclock" id="pclk"></div>
+   <details><summary class="hint">Read the headline again</summary>${head}</details>
+   <p class="pstep">1 · Pick one business</p><div class="pbiz">${bz}</div>
+   <p class="pstep">2 · Will its price go up or down?</p><div class="pside"><button class="psd up ${pick.side==="up"?"on":""}" data-act="pside" data-v="up">▲ UP</button><button class="psd down ${pick.side==="down"?"on":""}" data-act="pside" data-v="down">▼ DOWN</button></div>
+   <p class="pstep">3 · How much? (whole ₹ lakh, up to ₹${cap} lakh)</p>
+   <div class="pamt"><input id="pamt" type="number" inputmode="numeric" min="${MIN_TRADE}" max="${cap}" step="1" value="${esc(pick.amt)}" placeholder="₹ lakh"></div>
+   <div class="pquick"><button class="btn" data-act="pq" data-v="25">25%</button><button class="btn" data-act="pq" data-v="50">50%</button><button class="btn" data-act="pq" data-v="100">All in</button></div>
+   <button class="btn primary pgo" data-act="psend" ${sending?"disabled":""}>${t&&t.biz?"Change my trade":"Place my trade"}</button>
+   ${t&&t.biz?`<div class="pdone">Your trade: ${esc(tradeText(t))}. You can change it until the clock runs out.</div><button class="btn small" style="margin-top:.5rem" data-act="pcancel">Cancel my trade</button>`:""}
+   ${pmsg.t?`<div class="${pmsg.k==="err"?"pwarn":"pdone"}">${esc(pmsg.t)}</div>`:""}
+   <p class="hint" style="margin-top:.6rem">If the price moves your way you gain your amount × the % move, rounded to a whole ₹ lakh; if not, you lose it. A business the news does not touch does not move.</p></div>`;}
+function tickPlay(){const el=$("#pclk");const ph=phase();
+  if(el){const t=ph==="read"?S.run.tradeAt:S.run.closeAt,r=secsTo(t);el.textContent=mmss(r);el.className="pclock"+(ph==="trade"&&r<=15?" low":"");}
+  if(me&&ph!==tickPlay.last){tickPlay.last=ph;pmsg={t:"",k:""};playSig="";renderPlay();}}
+async function sendTrade(cancel){
+  const h=S.run.h,p=me.p;if(phase()!=="trade"){pmsg={t:"Trading is closed for this headline.",k:"err"};return renderPlay();}
+  let rec;
+  if(cancel)rec={code:me.code,biz:"",side:"",amt:0,at:now()};
+  else{const cap=maxStake(S,p,h),a=Math.floor(+pick.amt);
+    if(!pick.biz){pmsg={t:"Pick a business first.",k:"err"};return renderPlay();}
+    if(!pick.side){pmsg={t:"Choose Up or Down.",k:"err"};return renderPlay();}
+    if(!num(pick.amt)||a<MIN_TRADE){pmsg={t:"Type an amount of at least ₹"+MIN_TRADE+" lakh.",k:"err"};return renderPlay();}
+    if(a>cap){pmsg={t:"You can stake at most ₹"+cap+" lakh.",k:"err"};return renderPlay();}
+    rec={code:me.code,biz:pick.biz,side:pick.side,amt:a,at:now()};}
+  sending=true;renderPlay();
+  try{await DB.set("ticker/trades/"+h+"/"+p,rec);localStorage.setItem(mineKey(h),JSON.stringify(rec));
+    pmsg={t:cancel?"Trade cancelled. You are not trading on this headline.":"Trade placed: "+tradeText(rec)+".",k:"ok"};
+  }catch(e){pmsg={t:/PERMISSION/i.test((e&&(e.code||e.message))||"")?"Not accepted: trading has closed, or your code is wrong. Ask the Trading Desk.":"Could not send. Check your internet and try again.",k:"err"};}
+  sending=false;playSig="";renderPlay();}
 
 /* ================= desk ================= */
-let tab="trade";
-function deskStatus(){
-  if(S.cur<0)return{now:"Opening prices on the board",next:"Show headline 1"};
-  if(S.step==="read"&&!S.timerEnd)return{now:"Headline "+(S.cur+1)+" of "+NH+" on the screen: read it aloud",next:"Start the clock"};
-  const k=S.cur+1;
-  if(S.step==="read")return{now:"Headline "+k+" of "+NH+": slips open",next:"Ring the bell"};
-  if(S.cur===NH-1)return{now:"Final prices on the board",next:""};
-  return{now:"Headline "+k+" settled",next:"Show headline "+(k+1)};}
+let tab="trade",man={p:0,b:"A",s:"up",a:""};
 function renderDesk(){
+  if(!ready){app.innerHTML=brandbar()+`<main class="wrap"><p>Connecting…</p></main>`;return;}
+  if(!organiser)return renderLock();
+  watchTrades();
   const ae=document.activeElement,fid=ae&&ae.id,sel=ae&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
-  const st=deskStatus();
-  let body="";
-  if(tab==="trade")body=deskTrade(st);else if(tab==="setup")body=deskSetup();else body=deskLedger();
+  if(ae&&fid&&/^(sp|ss|so|ht|hx|hf|hp|aa|an|hold|ma)/.test(fid)&&app.contains(ae)&&ae.dataset.dirty)return; /* do not wipe a box mid-typing */
+  let body=tab==="trade"?deskTrade():tab==="setup"?deskSetup():deskLedger();
   app.innerHTML=brandbar()+`<main class="wrap">
    <div class="deskhead"><div><p class="eyebrow">Day 1, Round 1 · HEIST · Stage 2: Insider Tip</p><h1>Trading Desk</h1></div>
-   <div class="row"><div class="tabs" role="tablist">
+   <div class="row"><span id="conn" class="pill"></span><div class="tabs" role="tablist">
      <button class="tab" role="tab" data-tab="trade" aria-selected="${tab==="trade"}">Trading</button>
      <button class="tab" role="tab" data-tab="setup" aria-selected="${tab==="setup"}">Setup</button>
      <button class="tab" role="tab" data-tab="ledger" aria-selected="${tab==="ledger"}">Cash and backup</button></div>
      <button class="btn" data-act="openscreen">Open Ticker screen</button></div></div>
    <p id="msg" class="msg ${msg.k}">${esc(msg.t)}</p>${body}
-   <p class="foot">Saved in this browser on this computer. Prices = per-share figure × multiple. Profit or loss = amount × % change (a Short gains when the price falls).</p></main>`;
+   <p class="foot">Keep this desk open during Stage 2: it settles each headline and starts the next one. Players trade at <b>${esc(playUrl())}</b>.</p></main>`;
+  renderBar();
   if(fid){const el=document.getElementById(fid);if(el){el.focus();if(sel&&el.setSelectionRange)try{el.setSelectionRange(sel[0],sel[1]);}catch(e){}}}
   tickDesk();}
-
-/* the one big button: what the desk should do next */
-function nextStep(){
-  if(S.step==="rung")return S.cur<NH-1?{act:"next",label:"Show headline "+(S.cur+2)+" on the screen",cls:"primary"}:null;
-  if(!S.timerEnd)return{act:"clock",label:"Start the 2:00 slip clock",cls:"primary"};
-  return{act:"bell",label:"Ring the bell: flip prices and settle",cls:"bell"};}
-function slipState(pi,k){const s=S.slips[k][pi];if(!s||!s.biz)return "none";return slipErr(pi,k)?"bad":"ok";}
-function deskTrade(st){
-  const k=S.cur, reading=S.step==="read", h=k>=0?S.heads[k]:null;
-  const shownP=pricesAt(onBoard()), nextP=reading?pricesAt(k):null, nx=nextStep();
-  let ctl=`<div class="card"><div class="status"><div><p class="eyebrow">Now</p><p class="now">${esc(st.now)}</p></div>
-    <div style="text-align:right"><p class="eyebrow">Slip clock</p><p class="clock" id="dclock">${reading?"2:00":"-"}</p></div></div>`;
-  if(h){const hl=headLine(h);ctl+=`<p class="eyebrow">Headline ${k+1} of ${NH}${h.dbl?'<span class="badge dbl">Double or Nothing</span>':""} · read this aloud</p>
-    <div class="headtext ${hl?"":"empty"}">${hl?`<b>${esc(h.title)}</b>${h.text.trim()?`<br>${esc(h.text)}`:""}`:"This headline has no text yet. Write it in Setup."}</div>`;
-    if((h.flash||"").trim())ctl+=`<p class="eyebrow">${reading?"Host reads this as the bell rings · not before":"Flash read at the bell"}</p><div class="headtext flash">${esc(h.flash)}</div>`;}
-  ctl+=nx?`<button class="btn huge ${nx.cls}" data-act="${nx.act}">${esc(nx.label)}</button>`:`<p class="now" style="margin:.4rem 0">All six headlines are settled. The closing prices set the vault.</p>`;
+function renderLock(){
+  app.innerHTML=brandbar()+`<main class="wrap"><div class="card lockbox"><h2>Trading Desk</h2>
+   <p class="hint" style="margin-bottom:.6rem">Enter the desk PIN (the same one as the Sabotage Auction desk).</p>
+   <div class="row"><input id="pin" type="password" inputmode="numeric" autocomplete="off" style="max-width:12rem"><button class="btn primary" data-act="unlock">Unlock</button></div>
+   <p id="msg" class="msg ${msg.k}">${esc(msg.t)}</p></div></main>`;}
+function checklist(){
+  const sc=!!(SCRIPT&&SCRIPT.heads&&SCRIPT.heads.length>=NH&&SCRIPT.heads.every(h=>headLine(h))),cd=!!CODES,op=BC.every(c=>+((SCRIPT&&SCRIPT.open)||{})[c]>0);
+  const s1=S.players.filter(p=>+p.s1>0).length;
+  return {ok:sc&&cd&&op,html:`<ul class="checks">
+   <li class="${sc?"ok":"no"}">${sc?"✓":"✗"} Headline script loaded (Setup)</li>
+   <li class="${op?"ok":"no"}">${op?"✓":"✗"} Opening prices set</li>
+   <li class="${cd?"ok":"no"}">${cd?"✓":"✗"} Player codes made and cards printed (Setup)</li>
+   <li class="${s1===NP?"ok":"no"}">${s1===NP?"✓":"!"} Stage 1 cash entered for ${s1} of ${NP} players</li>
+   <li class="${nSigned()===NP?"ok":"no"}">${nSigned()===NP?"✓":"!"} Players signed in on their phones: ${nSigned()} of ${NP}</li></ul>`};}
+function deskTrade(){
+  const ph=phase(),h=S.run.h,hd=SCRIPT&&SCRIPT.heads&&h>=0?SCRIPT.heads[h]:null,sh=S.shown[h]||{};
+  const now_={pre:"Opening prices on the board",read:"Headline "+(h+1)+" on the screen: players are reading",trade:"Headline "+(h+1)+": trading is open",
+    settling:"Headline "+(h+1)+": trading closed, settling…",result:"Headline "+(h+1)+" settled",closed:"All six headlines settled: the market is closed"}[ph];
+  const clkLab={pre:"",read:"Trading opens in",trade:"Trading closes in",settling:"",result:S.run.auto&&h<NH-1?"Next headline in":"",closed:""}[ph];
+  let ctl=`<div class="card"><div class="status"><div><p class="eyebrow">Now</p><p class="now">${esc(now_)}</p></div>
+    <div style="text-align:right"><p class="eyebrow" id="dlab">${esc(clkLab)}</p><p class="clock" id="dclock"></p></div></div>`;
+  if(ph==="pre"){const c=checklist();ctl+=c.html+`<button class="btn huge primary" data-act="start0" ${c.ok?"":"disabled"}>Start headline 1</button>`;}
+  if(h>=0){ctl+=`<p class="eyebrow">Headline ${h+1} of ${NH} · read this aloud</p><div class="headtext"><b>${esc(sh.title)}</b><br>${esc(sh.text)}</div>`;
+    const fl=S.flash[h]||(hd&&hd.flash)||"";if(fl)ctl+=`<p class="eyebrow">${ph==="result"||ph==="closed"?"Flash: read it now":"Flash: read it when the prices move, not before"}</p><div class="headtext flash">${esc(fl)}</div>`;}
   let sub="";
-  if(reading){if(S.timerEnd)sub+=`<button class="btn small" data-act="add30">+30 s</button><button class="btn small" data-act="clock">Restart clock</button><button class="btn small" data-act="stopclock">Stop clock</button>`;
-    else sub+=`<button class="btn small" data-act="bell">Ring the bell now (no clock)</button>`;
-    sub+=`<button class="btn small" data-act="back">Hide this headline</button>`;}
-  if(S.step==="rung"&&S.cur>=0)sub+=`<button class="btn small" data-act="undo">Undo the bell for headline ${S.cur+1}</button>`;
-  if(sub)ctl+=`<div class="row" style="margin-top:.6rem">${sub}</div>`;
-  ctl+=`</div>`;
-
-  let slips="";
-  if(reading){
-    const st8=S.players.map((p,i)=>slipState(i,k)),nIn=st8.filter(x=>x==="ok").length,nBad=st8.filter(x=>x==="bad").length;
-    slips=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Slips for headline ${k+1}</h2>
-      <span class="pill ${nBad?"bad":""}">${nIn} of ${NP} slips in${nBad?" · "+nBad+" to fix":""}</span></div>
-      <p class="hint" style="margin:.3rem 0 .6rem">Tap the business, tap Buy or Short, type the amount (₹${MIN_TRADE} lakh up to ${h.dbl?"100%":"50%"} of cash) or tap Max. Leave a player on None for no trade.</p>
-    <table class="slips"><thead><tr><th>Player</th><th>Business</th><th>Buy or Short</th><th class="r">Amount (₹ lakh)</th></tr></thead><tbody>`;
-    S.players.forEach((p,i)=>{const s=S.slips[k][i]||{},e=slipErr(i,k),cap=capOf(i,k),on=!!s.biz;
-      const bz=`<div class="seg"><button class="sg ${on?"":"on"}" data-act="sbiz" data-i="${i}" data-v="">None</button>`+
-        S.biz.map(b=>`<button class="sg ${s.biz===b.code?"on":""}" data-act="sbiz" data-i="${i}" data-v="${b.code}" title="${esc(b.name)}">${sym(b)}</button>`).join("")+`</div>`;
-      const sd=`<div class="seg"><button class="sg buy ${s.side==="buy"?"on":""}" data-act="sside" data-i="${i}" data-v="buy" ${on?"":"disabled"}>Buy</button><button class="sg short ${s.side==="short"?"on":""}" data-act="sside" data-i="${i}" data-v="short" ${on?"":"disabled"}>Short</button></div>`;
-      slips+=`<tr class="sl-${st8[i]}"><td><b>${esc(pname(i))}</b><div class="hint mono">Cash ${money(cashBefore(i,k))} · max ₹${fmt(cap)}</div>${e?`<div class="err">${esc(e)}</div>`:""}</td>
-       <td>${bz}</td><td>${sd}</td>
-       <td class="r"><div class="amt"><input id="sa${i}" type="number" min="${MIN_TRADE}" step="0.5" inputmode="decimal" data-f="samt" data-i="${i}" value="${s.amt!=null?esc(s.amt):""}" ${on?"":"disabled"}><button class="sg" data-act="smax" data-i="${i}" ${on?"":"disabled"}>Max</button></div></td></tr>`;});
-    slips+=`</tbody></table></div>`;
-  } else if(S.cur>=0){
-    slips=`<div class="card"><h2>Results of headline ${k+1}</h2><table><thead><tr><th>Player</th><th>Trade</th><th class="r">Change</th><th class="r">Profit or loss</th><th class="r">Cash now</th></tr></thead><tbody>`;
-    S.players.forEach((p,i)=>{const s=S.slips[k][i];let tr="No trade",ch="";
-      if(s&&s.biz){const bi=S.biz.findIndex(b=>b.code===s.biz);tr=(s.side==="short"?"Short ":"Buy ")+"₹"+fmt(s.amt)+" lakh of "+sym(S.biz[bi])+" ("+esc(S.biz[bi].name)+")";const c=changeAt(k,bi);ch=`<span class="${dir(c)}">${pct(c)}</span>`;}
-      const v=pnl(i,k);slips+=`<tr><td><b>${esc(pname(i))}</b></td><td>${tr}</td><td class="r mono">${ch}</td><td class="r mono ${dir(v)}">${signed(v)}</td><td class="r mono">${money(cashNow(i))}</td></tr>`;});
-    slips+=`</tbody></table></div>`;}
-
-  let board=`<div class="card"><h2>Prices</h2><table><thead><tr><th>Business</th><th class="r">On the board</th>${reading?'<th class="r">After the bell</th>':""}</tr></thead><tbody>`;
-  S.biz.forEach((b,i)=>{board+=`<tr><td><b class="mono">${sym(b)}</b> · ${esc(b.name)}</td><td class="r mono ${onBoard()>=0?dir(changeAt(onBoard(),i)):""}">₹${fmt(shownP[i])}${onBoard()>=0&&Math.abs(changeAt(onBoard(),i))>1e-9?(changeAt(onBoard(),i)>0?" ▲":" ▼"):""}</td>`;
-    if(reading){const c=changeAt(k,i);board+=`<td class="r mono"><span class="${dir(c)}">₹${fmt(nextP[i])} (${pct(c)})</span></td>`;}
+  if(ph==="read")sub=`<button class="btn primary" data-act="opennow">Open trading now</button><button class="btn" data-act="plus30">+30 s</button><button class="btn danger" data-act="restart">Restart this headline</button>`;
+  if(ph==="trade")sub=`<button class="btn" data-act="plus30">+30 s</button><button class="btn bell" data-act="closenow">Close trading now</button><button class="btn danger" data-act="restart">Restart this headline</button>`;
+  if(ph==="result")sub=`<button class="btn primary" data-act="nextnow">Start headline ${h+2} now</button>`;
+  if(ph==="settling")sub=`<button class="btn" data-act="settlenow">Settle now</button>`;
+  if(sub)ctl+=`<div class="row" style="margin-top:.7rem">${sub}</div>`;
+  ctl+=`<div class="row" style="margin-top:.8rem;border-top:1px solid var(--line);padding-top:.7rem"><label class="hint"><input type="checkbox" id="auto" ${S.run.auto?"checked":""}> Move on to the next headline by itself</label>
+    <label class="hint" for="hold">after</label><input id="hold" type="number" min="10" max="600" step="5" value="${esc(S.run.hold)}" style="width:5rem"><span class="hint">seconds of results</span></div></div>`;
+  /* trades */
+  let tr="";
+  if(h>=0&&(ph==="read"||ph==="trade"||ph==="settling")){
+    tr=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Trades for headline ${h+1}</h2><span class="pill">${S.run.nIn} of ${NP} in</span></div>
+     <p class="hint" style="margin:.3rem 0 .6rem">Players trade on their phones; this list updates by itself. Desk only: keep it away from players.</p>
+     <table><thead><tr><th>Player</th><th>Trade</th><th class="r">Money now</th><th class="r">Most they can stake</th></tr></thead><tbody>`;
+    for(let p=0;p<NP;p++){const t=TR[p];tr+=`<tr><td><b>${esc(pname(p))}</b></td><td>${t&&t.biz?esc(tradeText(t)):signedIn(p)?'<span class="hint">none yet</span>':'<span class="err">not signed in</span>'}</td><td class="r mono">${money(cashAt(S,p,h))}</td><td class="r mono">₹${maxStake(S,p,h)} lakh</td></tr>`;}
+    tr+=`</tbody></table>`;
+    if(ph==="trade")tr+=`<div class="row" style="margin-top:.8rem;align-items:flex-end;border-top:1px solid var(--line);padding-top:.7rem">
+      <div style="min-width:9rem"><label class="hint" for="mp">Phone failed? Enter a trade for</label><select id="mp">${S.players.map((x,i)=>`<option value="${i}" ${String(man.p)===String(i)?"selected":""}>${esc(pname(i))}</option>`).join("")}</select></div>
+      <div><label class="hint" for="mb">Business</label><select id="mb">${DEF_BIZ.map(x=>`<option value="${x.code}" ${man.b===x.code?"selected":""}>${x.sym}</option>`).join("")}</select></div>
+      <div><label class="hint" for="ms">Call</label><select id="ms"><option value="up">Up</option><option value="down" ${man.s==="down"?"selected":""}>Down</option></select></div>
+      <div style="width:7rem"><label class="hint" for="ma">Stake (₹ lakh)</label><input id="ma" type="number" min="${MIN_TRADE}" step="1" value="${esc(man.a)}"></div>
+      <button class="btn" data-act="manual">Enter trade</button></div>`;
+    tr+=`</div>`;}
+  else if(h>=0){
+    tr=`<div class="card"><h2>Results of headline ${h+1}</h2><table><thead><tr><th>Player</th><th>Trade</th><th class="r">Move</th><th class="r">Profit or loss</th><th class="r">Money now</th></tr></thead><tbody>`;
+    for(let p=0;p<NP;p++){const t=S.trades[h]&&S.trades[h][p],v=pnl(S,p,h);let mv="";if(t){const c=chg(S,h,t.biz);mv=`<span class="${dir(c)}">${pct(c)}</span>`;}
+      tr+=`<tr><td><b>${esc(pname(p))}</b></td><td>${t?esc(tradeText(t)):"No trade"}</td><td class="r mono">${mv}</td><td class="r mono ${dir(v)}">${signed(v)}</td><td class="r mono">${money(cashNow(S,p))}</td></tr>`;}
+    tr+=`</tbody></table></div>`;}
+  /* prices */
+  const ob=onBoard(),cur=pmap(S,ob),nxt=(ph==="read"||ph==="trade"||ph==="settling")&&hd?hd.px||{}:null;
+  let board=`<div class="card"><h2>Prices</h2><table><thead><tr><th>Business</th><th class="r">On the board</th>${nxt?'<th class="r">After this headline</th>':""}</tr></thead><tbody>`;
+  DEF_BIZ.forEach(b=>{const c=chg(S,ob,b.code);board+=`<tr><td><b class="mono">${b.sym}</b> · ${esc(b.name)}</td><td class="r mono ${ob>=0?dir(c):""}">${rs(cur[b.code])}${ob>=0&&Math.abs(c)>1e-9?(c>0?" ▲":" ▼"):""}</td>`;
+    if(nxt){const v=num(nxt[b.code])?+nxt[b.code]:+cur[b.code],c2=cur[b.code]?(v-cur[b.code])/cur[b.code]:0;board+=`<td class="r mono"><span class="${dir(c2)}">${rs(v)}${Math.abs(c2)>1e-9?" ("+pct(c2)+")":""}</span></td>`;}
     board+=`</tr>`;});
-  board+=`</tbody></table>${reading?'<p class="hint" style="margin-top:.5rem">After the bell is for the desk only; keep this screen away from players.</p>':""}</div>`;
+  board+=`</tbody></table>${nxt?'<p class="hint" style="margin-top:.5rem">After this headline is for the desk only.</p>':""}</div>`;
   const fin=s2Done();
-  let cash=`<div class="card"><h2>${fin?"Cash after Stage 2":"Cash board"}</h2><table>${fin?'<thead><tr><th>#</th><th>Player</th><th class="r">After Stage 1</th><th class="r">After Stage 2</th><th class="r">Cash now</th></tr></thead>':""}<tbody>`;
-  standings().forEach((r,n)=>{const st=+S.players[r.i].start||0;cash+=`<tr${n===3?' style="border-bottom:2px dashed var(--amber)"':""}><td class="mono">${n+1}</td><td>${esc(r.name)}</td>${fin?`<td class="r mono">${money(st)}</td><td class="r mono s2col ${dir(cashAfterS2(r.i)-st)}"><b>${money(cashAfterS2(r.i))}</b></td>`:""}<td class="r mono ${dir(r.cash-st)}">${money(r.cash)}</td></tr>`;});
-  cash+=`</tbody></table><p class="hint" style="margin-top:.4rem">The dashed line is the Cut: the top 4 by cash go to the vault in Stage 3.</p></div>`;
-  return `<div class="grid2"><div>${ctl}</div><div>${board}</div></div>${slips}${cash}`;}
-
+  let cash=`<div class="card"><h2>${fin?"Money after Stage 2":"Money board"}</h2><table><thead><tr><th>#</th><th>Player</th><th class="r">Start of Stage 2</th><th class="r">Money now</th></tr></thead><tbody>`;
+  standings().forEach((r,n)=>{const st=startCash(S,r.i);cash+=`<tr${n===3?' style="border-bottom:2px dashed var(--amber)"':""}><td class="mono">${n+1}</td><td>${esc(r.name)}</td><td class="r mono">${money(st)}</td><td class="r mono ${dir(r.cash-st)}"><b>${money(r.cash)}</b></td></tr>`;});
+  cash+=`</tbody></table><p class="hint" style="margin-top:.4rem">Start of Stage 2 = Stage 1 money + ₹${STOCK_CASH} lakh. The dashed line is the Cut: the top 4 go to the vault.</p></div>`;
+  return `<div class="grid2"><div>${ctl}</div><div>${board}</div></div>${tr}${cash}`;}
 function deskSetup(){
-  const locked=S.cur>=0;
-  let p=`<div class="card"><h2>Players and their cash after Stage 1</h2><p class="hint">Enter the cash each player holds after the Stage 1 cash count (₹${START_CASH} lakh start, plus lock winnings, less fines and hints bought; page 4 of the Lock Desk ledger).</p>
-   <table><thead><tr><th>#</th><th>Name</th><th class="r">Cash at start of Stage 2 (₹ lakh)</th></tr></thead><tbody>`;
-  S.players.forEach((pl,i)=>{p+=`<tr><td class="mono">${i+1}</td><td><input type="text" id="pn${i}" data-f="pname" data-i="${i}" value="${esc(pl.name)}"></td>
-    <td class="amtcell" style="width:14rem"><input type="number" step="0.5" id="pc${i}" data-f="pcash" data-i="${i}" value="${esc(pl.start)}"></td></tr>`;});
-  p+=`</tbody></table></div>`;
-  let b=`<div class="card"><h2>The six businesses</h2><p class="hint">Price of one share = per-share figure × multiple. Zippy makes a loss, so it is priced on sales per share. The multiple never changes.</p>
-   <table><thead><tr><th>Lock</th><th>Symbol</th><th>Business</th><th>Priced on</th><th class="r">Per-share figure (₹)</th><th class="r">Multiple</th><th class="r">Opening price</th></tr></thead><tbody>`;
-  const op=pricesAt(-1);
-  S.biz.forEach((x,i)=>{b+=`<tr><td class="mono"><b>${x.code}</b></td><td class="mono"><b>${sym(x)}</b></td><td>${esc(x.name)}<div class="hint">${esc(x.what)} · ${esc(x.subject)}</div></td>
-    <td><select id="bb${i}" data-f="bbasis" data-i="${i}" ${locked?"disabled":""}><option value="eps" ${x.basis==="eps"?"selected":""}>Earnings per share</option><option value="sales" ${x.basis==="sales"?"selected":""}>Sales per share</option></select></td>
-    <td class="amtcell"><input type="number" step="0.01" id="bf${i}" data-f="bfig" data-i="${i}" value="${esc(x.fig)}" ${locked?"disabled":""}></td>
-    <td class="amtcell"><input type="number" step="0.5" id="bm${i}" data-f="bmult" data-i="${i}" value="${esc(x.mult)}" ${locked?"disabled":""}></td>
-    <td class="r mono">₹${fmt(op[i])}</td></tr>`;});
-  b+=`</tbody></table>${locked?'<p class="hint" style="margin-top:.4rem">Locked once trading starts. Reset trading under Cash and backup to change them.</p>':""}</div>`;
-  let hs=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">The six headlines</h2><button class="btn small" data-act="stdheads" ${locked?"disabled":""}>Restore the standard six</button></div>
-   <p class="hint" style="margin:.3rem 0 .6rem">The six are already written. Each names industries, never a business, and moves two or more businesses by different amounts. To change one, edit its words, its flash and the new per-share figure of each business it moves. Leave a box empty and that price does not move.</p>`;
-  const missing=S.heads.filter(h=>!headLine(h)).length;
-  if(missing)hs+=`<p class="headtext empty">${missing} of ${NH} headlines still need their text.</p>`;
-  S.heads.forEach((h,k)=>{const prev=figsAt(k-1),pp=pricesAt(k-1),np=pricesAt(k),done=settled(k)&&k<=S.cur;
-    hs+=`<div class="hcard"><div class="hrow"><b>Headline ${k+1}${h.dbl?'<span class="badge dbl">Double or Nothing</span>':""}${done?'<span class="badge ok">Settled</span>':""}</b>
-      <label class="hint"><input type="checkbox" id="hd${k}" data-f="hdbl" data-i="${k}" ${h.dbl?"checked":""}> Double or Nothing (up to 100% of cash)</label></div>
-      <label class="hint" for="hti${k}">Headline (big line on the screen)</label><input type="text" id="hti${k}" data-f="htitle" data-i="${k}" value="${esc(h.title)}" placeholder="For example: Crude oil jumps 30% overnight">
-      <label class="hint" for="ht${k}" style="display:block;margin-top:.4rem">Text the host reads (name industries, never a business)</label>
-      <textarea id="ht${k}" data-f="htext" data-i="${k}" placeholder="For example: Coastal routes report unexpected demand, though airports warn of storm closures.">${esc(h.text)}</textarea>
-      <label class="hint" for="hfl${k}" style="display:block;margin-top:.4rem">Flash (read as the bell rings; shown on the screen after the bell)</label>
-      <textarea id="hfl${k}" data-f="hflash" data-i="${k}" placeholder="For example: FLASH: Storms close two coastal airports and flights are cancelled.">${esc(h.flash||"")}</textarea>
-      <div class="figgrid">${S.biz.map((x,i)=>{const v=h.figs[x.code],c=changeAt(k,i);
-        return `<div><label for="hf${k}_${i}">${sym(x)} · ${esc(x.name)}</label><input type="number" step="0.01" id="hf${k}_${i}" data-f="hfig" data-i="${k}" data-b="${x.code}" value="${num(v)?esc(v):""}" placeholder="${fmt(prev[i])}">
-        <div class="res mono ${dir(c)}">₹${fmt(pp[i])} to ₹${fmt(np[i])}${Math.abs(c)>1e-9?" ("+pct(c)+")":""}</div></div>`;}).join("")}</div>
-      ${done?'<p class="hint" style="margin-top:.4rem">This headline is settled: changing it now changes players\' cash.</p>':""}</div>`;});
-  hs+=`</div>`;
-  return p+b+hs;}
-
+  const started=S.run.h>=0,sc=SCRIPT||{open:{},heads:[]};
+  let p=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Players, Stage 1 money and codes</h2>
+    <div class="row"><button class="btn" data-act="newcodes">${CODES?"Make new codes":"Make player codes"}</button><button class="btn primary" data-act="cards" ${CODES?"":"disabled"}>Print player cards</button></div></div>
+   <p class="hint" style="margin:.3rem 0 .6rem">Type each player's cash from the Stage 1 cash count (page 4 of the Lock Desk ledger: the starting ₹50 lakh plus lock pay, less fines and hints). Every player also gets ₹${STOCK_CASH} lakh of stock market money; the two together are what they trade with. Each player signs in on their phone with their code.</p>
+   <table><thead><tr><th>#</th><th>Name</th><th class="r">Cash after Stage 1 (₹ lakh)</th><th class="r">Trades with</th><th>Code</th></tr></thead><tbody>`;
+  S.players.forEach((pl,i)=>{p+=`<tr><td class="mono">${i+1}</td><td><input type="text" id="sp${i}" data-f="pname" data-i="${i}" value="${esc(pl.name)}"></td>
+    <td class="amtcell" style="width:12rem"><input type="number" step="0.5" id="ss${i}" data-f="ps1" data-i="${i}" value="${esc(pl.s1)}"></td>
+    <td class="r mono">${money(startCash(S,i))}</td><td class="codecell">${CODES&&CODES[i]?esc(CODES[i]):"-"}${signedIn(i)?' <span class="badge ok">signed in</span>':""}</td></tr>`;});
+  p+=`</tbody></table>${started?'<p class="hint" style="margin-top:.4rem">Trading has started: a change to Stage 1 money changes that player\'s money from now on.</p>':""}</div>`;
+  let s=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Headline script</h2>
+    <div class="row"><label class="btn primary" for="loadscript">Load script file</label><input id="loadscript" type="file" accept="application/json,.json" hidden>
+    <button class="btn" data-act="dlscript" ${SCRIPT?"":"disabled"}>Download script</button></div></div>
+   <p class="hint" style="margin:.3rem 0 .6rem">The script holds the six headlines, their flash lines and the new price of every business each one moves. Only organisers can read it; players never see a price before it moves. Load <b>heist-script.json</b> from the ticker-site folder, or type it here. Prices are whole rupees. Leave a box empty and that price does not move.</p>`;
+  if(!SCRIPT)s+=`<p class="headtext empty">No script loaded yet.</p>`;
+  s+=`<h3>Opening prices</h3><div class="figgrid">${DEF_BIZ.map((b,i)=>`<div><label for="so${i}">${b.sym} · ${esc(b.name)}</label><input type="number" step="1" min="1" id="so${i}" data-f="sopen" data-b="${b.code}" value="${num(sc.open&&sc.open[b.code])?esc(sc.open[b.code]):""}" ${started?"disabled":""}></div>`).join("")}</div>`;
+  for(let k=0;k<NH;k++){const hd=(sc.heads||[])[k]||{title:"",text:"",flash:"",px:{}},done=S.px.length>k;
+    let prev=Object.assign({},sc.open||{});for(let j=0;j<k;j++){const q=((sc.heads||[])[j]||{}).px||{};BC.forEach(c=>{if(num(q[c]))prev[c]=+q[c];});}
+    s+=`<div class="hcard" style="margin-top:.8rem"><div class="hrow"><b>Headline ${k+1}${done?'<span class="badge ok">Settled</span>':S.run.h===k?'<span class="badge dbl">Running</span>':""}</b></div>
+      <label class="hint" for="ht${k}">Headline (big line on the screen)</label><input type="text" id="ht${k}" data-f="htitle" data-i="${k}" value="${esc(hd.title)}" ${done?"disabled":""}>
+      <label class="hint" for="hx${k}" style="display:block;margin-top:.4rem">Text (name industries, never a business)</label><textarea id="hx${k}" data-f="htext" data-i="${k}" ${done?"disabled":""}>${esc(hd.text)}</textarea>
+      <label class="hint" for="hf${k}" style="display:block;margin-top:.4rem">Flash (read when the prices move)</label><textarea id="hf${k}" data-f="hflash" data-i="${k}" ${done?"disabled":""}>${esc(hd.flash||"")}</textarea>
+      <div class="figgrid">${DEF_BIZ.map((b,i)=>{const v=(hd.px||{})[b.code],base=+prev[b.code]||0,nv=num(v)?+v:base,c=base?(nv-base)/base:0;
+        return `<div><label for="hp${k}_${i}">${b.sym} new price</label><input type="number" step="1" min="1" id="hp${k}_${i}" data-f="hpx" data-i="${k}" data-b="${b.code}" value="${num(v)?esc(v):""}" placeholder="${base||""}" ${done?"disabled":""}>
+        <div class="res mono ${dir(c)}">${rs(base)} to ${rs(nv)}${Math.abs(c)>1e-9?" ("+pct(c)+")":""}</div></div>`;}).join("")}</div></div>`;}
+  s+=`</div>`;
+  return p+s;}
 function deskLedger(){
-  let a=`<div class="card"><h2>Cash adjustments</h2><p class="hint">For anything outside the slips: a fine, a Key Card sold in the Black Market, a card bought from the Fence. Use a minus sign to take cash away. Stage 2 adjustments count in cash after Stage 2; Stage 3 ones (Black Market, Fence) come after it.</p>
+  let a=`<div class="card"><h2>Money adjustments</h2><p class="hint">For anything outside the trades: a fine, a Key Card sold in the Black Market, a card bought from the Fence. Use a minus sign to take money away. Stage 2 adjustments count in money after Stage 2; Stage 3 ones come after it.</p>
    <div class="row" style="align-items:flex-end"><div style="min-width:12rem"><label class="hint" for="ap">Player</label><select id="ap">${S.players.map((p,i)=>`<option value="${i}">${esc(pname(i))}</option>`).join("")}</select></div>
    <div style="width:9rem"><label class="hint" for="aa">Amount (₹ lakh)</label><input id="aa" type="number" step="0.5"></div>
    <div style="width:8rem"><label class="hint" for="as">Stage</label><select id="as"><option value="2" ${s2Done()?"":"selected"}>Stage 2</option><option value="3" ${s2Done()?"selected":""}>Stage 3</option></select></div>
@@ -511,171 +729,203 @@ function deskLedger(){
     S.adj.forEach((x,n)=>{a+=`<tr><td>${esc(pname(x.p))}</td><td class="r mono ${dir(x.amt)}">${signed(x.amt)}</td><td>Stage ${adjStage(x)}</td><td>${esc(x.note)}</td><td class="r"><button class="btn small danger" data-act="deladj" data-n="${n}">Remove</button></td></tr>`;});
     a+=`</tbody></table>`;}
   a+=`</div>`;
-  let s=`<div class="card"><h2>Standings</h2><p class="hint" style="margin-bottom:.4rem">${s2Done()?"Stage 2 is over: cash after Stage 2 is final.":"Stage 2 is still running: cash after Stage 2 shows the figure so far."}</p>
-   <table><thead><tr><th>#</th><th>Player</th><th class="r">After Stage 1</th><th class="r">Trading</th><th class="r">Stage 2 adjustments</th><th class="r">After Stage 2</th><th class="r">Stage 3 adjustments</th><th class="r">Cash now</th></tr></thead><tbody>`;
-  standings().forEach((r,n)=>{const st=+S.players[r.i].start||0,a2=adjSum(r.i,2),a3=adjSum(r.i,3),tr=tradeSum(r.i);
-    s+=`<tr${n===3?' style="border-bottom:2px dashed var(--amber)"':""}><td class="mono">${n+1}</td><td><b>${esc(r.name)}</b></td><td class="r mono">${money(st)}</td><td class="r mono ${dir(tr)}">${signed(tr)}</td><td class="r mono">${signed(a2)}</td><td class="r mono s2col"><b>${money(cashAfterS2(r.i))}</b></td><td class="r mono">${signed(a3)}</td><td class="r mono"><b>${money(r.cash)}</b></td></tr>`;});
+  let s=`<div class="card"><h2>Standings</h2><p class="hint" style="margin-bottom:.4rem">${s2Done()?"Stage 2 is over: money after Stage 2 is final.":"Stage 2 is still running: money after Stage 2 shows the figure so far."}</p>
+   <table><thead><tr><th>#</th><th>Player</th><th class="r">Stage 1 money</th><th class="r">+ Stock market</th><th class="r">Trading</th><th class="r">Stage 2 adj.</th><th class="r">After Stage 2</th><th class="r">Stage 3 adj.</th><th class="r">Money now</th></tr></thead><tbody>`;
+  standings().forEach((r,n)=>{const s1=+S.players[r.i].s1||0,tr=tradeSum(S,r.i);
+    s+=`<tr${n===3?' style="border-bottom:2px dashed var(--amber)"':""}><td class="mono">${n+1}</td><td><b>${esc(r.name)}</b></td><td class="r mono">${money(s1)}</td><td class="r mono">${money(STOCK_CASH)}</td><td class="r mono ${dir(tr)}">${signed(tr)}</td><td class="r mono">${signed(adjSum(S,r.i,2))}</td><td class="r mono s2col"><b>${money(cashAfterS2(S,r.i))}</b></td><td class="r mono">${signed(adjSum(S,r.i,3))}</td><td class="r mono"><b>${money(r.cash)}</b></td></tr>`;});
   s+=`</tbody></table><div class="row" style="margin-top:.7rem"><button class="btn" data-act="csv">Download standings (CSV)</button></div></div>`;
-  let k=`<div class="card"><h2>Backup and reset</h2><p class="hint">Download a backup before the event and after every headline. Loading a backup replaces everything on this computer.</p>
+  let k=`<div class="card"><h2>Backup and reset</h2><p class="hint">Download a backup before the event and after every headline. Loading a backup replaces the live data.</p>
    <div class="row" style="margin-top:.6rem"><button class="btn" data-act="backup">Download backup</button>
    <label class="btn" for="loadfile">Load a backup</label><input id="loadfile" type="file" accept="application/json,.json" hidden>
-   <button class="btn danger" data-act="resettrade">Reset trading (keep setup)</button>
-   <button class="btn danger" data-act="resetall">Reset everything</button></div></div>`;
+   <button class="btn danger" data-act="resettrade">Reset trading (keep players and script)</button></div></div>`;
   return a+s+k;}
-
+function tickDesk(){const el=$("#dclock"),lb=$("#dlab");if(!el)return;const ph=phase();let t=0;
+  if(ph==="read")t=S.run.tradeAt;else if(ph==="trade")t=S.run.closeAt;else if(ph==="result"&&S.run.auto&&S.run.h<NH-1)t=S.run.resultAt+(+S.run.hold||HOLD_DEF)*1000;
+  el.textContent=t?mmss(secsTo(t)):"";el.className="clock"+(ph==="trade"&&secsTo(t)<=15?" out":"");
+  if(ph!==tickDesk.last){tickDesk.last=ph;render();}}
+function printCards(){
+  const w=window.open("","heist-cards");if(!w)return say("Allow pop-ups to print the cards.","err");
+  const cards=S.players.map((p,i)=>`<div class="c"><div class="t">HEIST · STAGE 2 · YOUR TRADING CARD</div><div class="n">${esc(pname(i))}</div>
+    <div class="l">Open on your phone</div><div class="u">${esc(playUrl())}</div><div class="l">Your code</div><div class="k">${esc(CODES[i])}</div>
+    <div class="f">Keep this card to yourself. Anyone with your code can trade for you.</div></div>`).join("");
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>HEIST trading cards</title><style>
+   @page{size:A4;margin:12mm}body{font-family:Helvetica,Arial,sans-serif;margin:0;color:#0B1A3F}
+   .g{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.c{border:.4mm dashed #8892A6;border-radius:3mm;padding:6mm;height:60mm;box-sizing:border-box}
+   .t{font-size:8pt;letter-spacing:.18em;font-weight:800;color:#5A6775}.n{font-size:18pt;font-weight:800;margin:2mm 0 3mm}
+   .l{font-size:8pt;color:#5A6775;margin-top:2mm}.u{font-family:Menlo,monospace;font-size:9pt;word-break:break-all}
+   .k{font-family:Menlo,monospace;font-size:26pt;font-weight:800;letter-spacing:.2em}.f{font-size:7.5pt;color:#5A6775;margin-top:2mm}</style></head>
+   <body><div class="g">${cards}</div><script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close();}
 function download(name,text,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function scriptCopy(){return clone(SCRIPT||{open:{A:0,B:0,C:0,D:0,E:0,F:0},heads:Array.from({length:NH},()=>({title:"",text:"",flash:"",px:{}}))});}
+function checkScript(sc){
+  if(!sc||!sc.open||!Array.isArray(sc.heads)||sc.heads.length!==NH)throw new Error("it needs opening prices and six headlines");
+  BC.forEach(c=>{if(!(+sc.open[c]>0)||Math.round(+sc.open[c])!==+sc.open[c])throw new Error("opening price for "+bizBy(c).sym+" must be a whole number");});
+  sc.heads.forEach((h,k)=>{h.px=h.px||{};BC.forEach(c=>{const v=h.px[c];if(v!=null&&v!==""&&(!(+v>0)||Math.round(+v)!==+v))throw new Error("headline "+(k+1)+": the price for "+bizBy(c).sym+" must be a whole number");});});
+  return sc;}
+async function saveScript(sc){await DB.set("ticker/script",sc);if(S.run.h<0)await stateTx(s=>{if(s.run.h>=0)return false;s.open=Object.assign({},sc.open);});}
 
-app.addEventListener("click",e=>{
+/* ================= events ================= */
+app.addEventListener("click",async e=>{
   const t=e.target.closest("[data-tab],[data-act]");if(!t)return;
   if(t.dataset.tab){tab=t.dataset.tab;msg={t:"",k:""};return renderDesk();}
   const a=t.dataset.act;
+  /* player */
+  if(a==="plogin"){const p=+$("#lp").value,c=($("#lc").value||"").trim();
+    if(!/^\d{4}$/.test(c)){pmsg={t:"Type the 4-digit code on your card.",k:"err"};playSig="";return renderPlay();}
+    sending=true;playSig="";renderPlay();
+    try{await DB.set("ticker/check/"+p,c);me={p,code:c};localStorage.setItem(PKEY,JSON.stringify(me));pmsg={t:"",k:""};}
+    catch(err){pmsg={t:/PERMISSION/i.test((err&&(err.code||err.message))||"")?"That code does not match "+pname(p)+". Check your card.":"Could not sign in. Check your internet.",k:"err"};}
+    sending=false;playSig="";return renderPlay();}
+  if(a==="pout"){e.preventDefault();me=null;localStorage.removeItem(PKEY);pmsg={t:"",k:""};playSig="";return renderPlay();}
+  if(a==="pbiz"){pick.biz=t.dataset.v;pmsg={t:"",k:""};playSig="";return renderPlay();}
+  if(a==="pside"){pick.side=t.dataset.v;pmsg={t:"",k:""};playSig="";return renderPlay();}
+  if(a==="pq"){const cap=maxStake(S,me.p,S.run.h);pick.amt=String(Math.max(MIN_TRADE,Math.floor(cap*(+t.dataset.v)/100)));playSig="";return renderPlay();}
+  if(a==="psend")return sendTrade(false);
+  if(a==="pcancel")return sendTrade(true);
+  /* desk */
+  if(a==="unlock"){const v=($("#pin").value||"").trim();if(!v)return say("Type the PIN.","err");
+    try{await unlock(v);msg={t:"Desk unlocked.",k:"ok"};}catch(err){msg={t:/PERMISSION/i.test((err&&(err.code||err.message))||"")?"Wrong PIN.":(err.message||"Could not unlock."),k:"err"};}return render();}
   if(a==="openscreen"){window.open(location.pathname+"#screen","heist-screen","width=1280,height=720");return;}
-  if(a==="sbiz"||a==="sside"||a==="smax"){if(S.step!=="read")return;const k=S.cur,i=+t.dataset.i,v=t.dataset.v,s=S.slips[k][i]||(S.slips[k][i]={});
-    if(a==="sbiz"){if(!v)delete S.slips[k][i];else s.biz=v;}
-    if(a==="sside")s.side=v;
-    if(a==="smax")s.amt=capOf(i,k);
-    return save();}
-  if(a==="stdheads"){if(S.cur>=0){say("Trading has started. Reset trading under Cash and backup first.","err");return;}
-    if(!confirm("Replace all six headlines with the standard six?"))return;S.heads=stdHeads();say("Standard headlines restored.");return save();}
-  if(a==="next"){if(S.cur>=NH-1)return;S.cur++;S.step="read";S.timerEnd=null;S.slips[S.cur]={};say("Headline "+(S.cur+1)+" is on the screen. Read it, then start the clock.");return save();}
-  if(a==="clock"){S.timerEnd=Date.now()+CLOCK*1000;say("Clock started: 2 minutes for slips.");return save();}
-  if(a==="add30"){if(S.timerEnd)S.timerEnd=Math.max(S.timerEnd,Date.now())+30000;return save();}
-  if(a==="stopclock"){S.timerEnd=null;return save();}
-  if(a==="back"){const has=Object.values(S.slips[S.cur]).some(s=>s&&s.biz);
-    if(has&&!confirm("Slips have been entered for this headline. Hide it and clear them?"))return;
-    S.slips[S.cur]={};S.cur--;S.step="rung";S.timerEnd=null;say("Headline hidden.");return save();}
-  if(a==="bell"){const bad=S.players.map((p,i)=>slipErr(i,S.cur)?pname(i)+": "+slipErr(i,S.cur):"").filter(Boolean);
-    if(bad.length){say("Fix these slips first. "+bad.join(" · "),"err");return;}
-    S.step="rung";S.timerEnd=null;say("Bell rung: prices flipped and headline "+(S.cur+1)+" settled.");return save();}
-  if(a==="undo"){if(!confirm("Undo the bell for headline "+(S.cur+1)+"? Prices go back and the trades reopen."))return;S.step="read";S.timerEnd=null;say("Bell undone. Slips are open again.");return save();}
+  if(a==="start0"){return startHeadline(0);}
+  if(a==="nextnow"){const h=S.run.h;if(h<NH-1)startHeadline(h+1);return;}
+  if(a==="restart"){if(!confirm("Restart headline "+(S.run.h+1)+"? Its trades are cleared and the 2:00 reading time starts again."))return;return startHeadline(S.run.h,true);}
+  if(a==="opennow"){await retime((s,ph)=>{if(ph!=="read")return false;const t0=now();s.run.tradeAt=t0;s.run.closeAt=t0+TRADE_SEC*1000;});return;}
+  if(a==="plus30"){await retime((s,ph)=>{if(ph==="read"){s.run.tradeAt+=30000;s.run.closeAt+=30000;}else if(ph==="trade")s.run.closeAt+=30000;else return false;});return;}
+  if(a==="closenow"){if(!confirm("Close trading now? Players still choosing lose their chance."))return;await retime((s,ph)=>{if(ph!=="trade")return false;s.run.closeAt=now();});return;}
+  if(a==="settlenow"){return settle(S.run.h);}
+  if(a==="manual"){const h=S.run.h,p=+$("#mp").value,amt=Math.floor(+$("#ma").value),cap=maxStake(S,p,h);
+    if(phase()!=="trade")return say("Trading is not open.","err");
+    if(!CODES||!CODES[p])return say("Make the player codes first.","err");
+    if(!(amt>=MIN_TRADE)||amt>cap)return say("Stake must be a whole number from "+MIN_TRADE+" to "+cap+" for "+pname(p)+".","err");
+    const rec={code:CODES[p],biz:$("#mb").value,side:$("#ms").value,amt,at:now()};
+    try{await DB.set("ticker/trades/"+h+"/"+p,rec);say("Entered for "+pname(p)+": "+tradeText(rec)+".");}catch(e){say("Could not enter it: "+((e&&e.message)||e),"err");}return;}
+  if(a==="newcodes"){if(CODES&&!confirm("Make new codes? The old cards stop working, so print the new ones."))return;await DB.set("ticker/codes",newCodes());say("New codes made. Print the player cards.");return;}
+  if(a==="cards"){return printCards();}
+  if(a==="dlscript"){return download("heist-script.json",JSON.stringify(SCRIPT,null,1),"application/json");}
   if(a==="addadj"){const p=+$("#ap").value,amt=$("#aa").value,note=$("#an").value.trim(),stg=$("#as").value==="3"?3:2;
-    if(!num(amt)||+amt===0){say("Enter an amount, with a minus sign to take cash away.","err");return;}
-    S.adj.push({p,amt:r2(amt),st:stg,note:note||"Adjustment",t:Date.now()});say("Added "+signed(+amt)+" for "+pname(p)+".");return save();}
-  if(a==="deladj"){const n=+t.dataset.n,x=S.adj[n];if(x&&confirm("Remove "+signed(x.amt)+" for "+pname(x.p)+"?")){S.adj.splice(n,1);save();}return;}
-  if(a==="csv"){const rows=[["Rank","Player","After Stage 1 (lakh)","Trading (lakh)","Stage 2 adjustments (lakh)","After Stage 2 (lakh)","Stage 3 adjustments (lakh)","Cash now (lakh)"]];
-    standings().forEach((r,n)=>{const st=+S.players[r.i].start||0;rows.push([n+1,r.name,st,tradeSum(r.i),adjSum(r.i,2),cashAfterS2(r.i),adjSum(r.i,3),r.cash]);});
-    download("heist-standings.csv",rows.map(r=>r.map(v=>/[",]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(",")).join("\n"),"text/csv");return;}
-  if(a==="backup"){download("heist-ticker-backup.json",JSON.stringify(S,null,1),"application/json");return;}
-  if(a==="resettrade"){if(!confirm("Reset trading? All slips, results and cash adjustments are cleared. Players, cash after Stage 1, businesses and headlines stay."))return;resetTrading();say("Trading reset.");return save();}
-  if(a==="resetall"){if(prompt("This clears everything, including the headlines. Type RESET to confirm.")!=="RESET")return;S=fresh();say("Everything reset.");return save();}
+    if(!num(amt)||+amt===0)return say("Enter an amount, with a minus sign to take money away.","err");
+    await stateTx(s=>{s.adj.push({p,amt:r2(amt),st:stg,note:note||"Adjustment",t:now()});});say("Added "+signed(+amt)+" for "+pname(p)+".");return;}
+  if(a==="deladj"){const n=+t.dataset.n,x=S.adj[n];if(x&&confirm("Remove "+signed(x.amt)+" for "+pname(x.p)+"?"))await stateTx(s=>{const i=s.adj.findIndex(y=>y.t===x.t&&y.p===x.p);if(i<0)return false;s.adj.splice(i,1);});return;}
+  if(a==="csv"){const rows=[["Rank","Player","Stage 1 money (lakh)","Stock market money (lakh)","Trading (lakh)","Stage 2 adjustments (lakh)","After Stage 2 (lakh)","Stage 3 adjustments (lakh)","Money now (lakh)"]];
+    standings().forEach((r,n)=>rows.push([n+1,r.name,+S.players[r.i].s1||0,STOCK_CASH,tradeSum(S,r.i),adjSum(S,r.i,2),cashAfterS2(S,r.i),adjSum(S,r.i,3),r.cash]));
+    return download("heist-standings.csv",rows.map(r=>r.map(v=>/[",]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(",")).join("\n"),"text/csv");}
+  if(a==="backup"){return download("heist-ticker-backup.json",JSON.stringify({state:S,script:SCRIPT,codes:CODES},null,1),"application/json");}
+  if(a==="resettrade"){if(!confirm("Reset trading? Every trade, result and money adjustment is cleared. Players, Stage 1 money, codes and the script stay."))return;
+    await stateTx(s=>{const f=freshState();s.shown=[];s.px=[];s.flash=[];s.trades=[];s.adj=[];s.run=Object.assign(f.run,{auto:s.run.auto,hold:s.run.hold});});
+    await DB.remove("ticker/trades");await DB.set("ticker/window",{h:"-1",openAt:0,closeAt:0});say("Trading reset.");return;}
 });
-app.addEventListener("change",e=>{
+app.addEventListener("input",e=>{const t=e.target;if(t.id==="pamt"){pick.amt=t.value;return;}if(t.id==="ma")man.a=t.value;if(t.id==="ma"||(t.dataset&&t.dataset.f))t.dataset.dirty="1";});
+app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="lc"){const b=$('[data-act="plogin"]');if(b)b.click();}});
+app.addEventListener("change",async e=>{
   const t=e.target;
-  if(t.id==="loadfile"&&t.files&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);if(!s||s.v!==1||!Array.isArray(s.heads))throw new Error("not a HEIST backup");S=s;say("Backup loaded.");save();}catch(err){say("Could not load that file: "+err.message,"err");}};r.readAsText(t.files[0]);return;}
-  const f=t.dataset.f;if(!f)return;const i=+t.dataset.i;
-  if(f==="pname")S.players[i].name=t.value.trim()||("Player "+(i+1));
-  else if(f==="pcash")S.players[i].start=num(t.value)?r2(t.value):0;
-  else if(f==="bbasis")S.biz[i].basis=t.value;
-  else if(f==="bfig")S.biz[i].fig=num(t.value)?+t.value:0;
-  else if(f==="bmult")S.biz[i].mult=num(t.value)?+t.value:0;
-  else if(f==="htext")S.heads[i].text=t.value;
-  else if(f==="htitle")S.heads[i].title=t.value;
-  else if(f==="hflash")S.heads[i].flash=t.value;
-  else if(f==="hdbl")S.heads[i].dbl=t.checked;
-  else if(f==="hfig"){const c=t.dataset.b;if(num(t.value))S.heads[i].figs[c]=+t.value;else delete S.heads[i].figs[c];}
-  else if(f==="samt"){if(S.step!=="read")return;const k=S.cur,s=S.slips[k][i]||(S.slips[k][i]={});
-    s.amt=num(t.value)?+t.value:null;}
-  save();});
-
-function tickDesk(){const el=$("#dclock");if(!el)return;
-  if(S.step!=="read"){el.textContent="-";el.className="clock";return;}
-  if(!S.timerEnd){el.textContent="not started";el.className="clock";el.style.fontSize="1rem";return;}
-  el.style.fontSize="";const r=Math.max(0,Math.ceil((S.timerEnd-Date.now())/1000));
-  el.textContent=r?Math.floor(r/60)+":"+String(r%60).padStart(2,"0"):"time";el.className="clock"+(r?"":" out");}
+  if(t.id==="mp"){man.p=t.value;return;}if(t.id==="mb"){man.b=t.value;return;}if(t.id==="ms"){man.s=t.value;return;}if(t.id==="ma"){delete t.dataset.dirty;man.a=t.value;return;}
+  if(t.id==="loadscript"&&t.files&&t.files[0]){const r=new FileReader();r.onload=async()=>{try{const sc=checkScript(JSON.parse(r.result));await saveScript(sc);say("Script loaded: six headlines and opening prices.");}catch(err){say("Could not load that script: "+err.message,"err");}t.value="";};r.readAsText(t.files[0]);return;}
+  if(t.id==="loadfile"&&t.files&&t.files[0]){const r=new FileReader();r.onload=async()=>{try{const b=JSON.parse(r.result);if(!b||!b.state||b.state.v!==2)throw new Error("not a HEIST ticker backup");
+      if(!confirm("Replace the live data with this backup?"))return;
+      await DB.set("ticker/state",JSON.stringify(Object.assign(norm(b.state),{rev:(S.rev||0)+1})));if(b.script)await DB.set("ticker/script",b.script);if(b.codes)await DB.set("ticker/codes",b.codes);say("Backup loaded.");}
+    catch(err){say("Could not load that file: "+err.message,"err");}t.value="";};r.readAsText(t.files[0]);return;}
+  if(t.id==="auto"){const v=t.checked;await stateTx(s=>{s.run.auto=v;});return;}
+  if(t.id==="hold"){const v=Math.max(10,Math.min(600,Math.round(+t.value||HOLD_DEF)));await stateTx(s=>{s.run.hold=v;});return;}
+  const f=t.dataset&&t.dataset.f;if(!f)return;delete t.dataset.dirty;const i=+t.dataset.i;
+  if(f==="pname"){const v=t.value.trim()||("Player "+(i+1));await stateTx(s=>{s.players[i].name=v;});return;}
+  if(f==="ps1"){const v=num(t.value)?r2(t.value):0;await stateTx(s=>{s.players[i].s1=v;});return;}
+  if(["sopen","htitle","htext","hflash","hpx"].includes(f)){const sc=scriptCopy();
+    if(f==="sopen"){if(num(t.value)&&+t.value>0)sc.open[t.dataset.b]=Math.round(+t.value);else delete sc.open[t.dataset.b];}
+    else{const hd=sc.heads[i]||(sc.heads[i]={title:"",text:"",flash:"",px:{}});
+      if(f==="htitle")hd.title=t.value;else if(f==="htext")hd.text=t.value;else if(f==="hflash")hd.flash=t.value;
+      else{hd.px=hd.px||{};if(num(t.value)&&+t.value>0)hd.px[t.dataset.b]=Math.round(+t.value);else delete hd.px[t.dataset.b];}}
+    await saveScript(sc);return;}
+});
 
 /* ================= projector: exchange board ================= */
-let lastPx={},lastBell="";
-const idxAt=k=>{const o=pricesAt(-1).reduce((a,b)=>a+b,0),p=pricesAt(k).reduce((a,b)=>a+b,0);return o?1000*p/o:1000;};
-function sparkSvg(i,ob){const pts=[];for(let j=-1;j<=ob;j++)pts.push(pricesAt(j)[i]);if(pts.length<2)pts.unshift(pts[0]);
+let lastPx={},lastBellN=-1;
+const idxAt=k=>{const o=BC.reduce((a,c)=>a+(+S.open[c]||0),0),p=BC.reduce((a,c)=>a+(+pmap(S,k)[c]||0),0);return o?1000*p/o:1000;};
+function sparkSvg(c,i,ob){const pts=[];for(let j=-1;j<=ob;j++)pts.push(+pmap(S,j)[c]||0);if(pts.length<2)pts.unshift(pts[0]);
   const w=190,h=62,n=pts.length,mn=Math.min(...pts),mx=Math.max(...pts),rg=mx-mn;
   const xy=pts.map((v,t)=>[4+(t/(n-1))*(w-12),rg?h-8-((v-mn)/rg)*(h-16):h/2]);
   const line=xy.map((p,t)=>(t?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
-  const d=pts[n-1]-pts[0],col=d>1e-9?"#2EE59D":d<-1e-9?"#FF4D6A":"#A6B4DC",id="g"+i;
-  const last=xy[n-1];
+  const d=pts[n-1]-pts[0],col=d>1e-9?"#2EE59D":d<-1e-9?"#FF4D6A":"#A6B4DC",id="g"+i,last=xy[n-1];
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
     <path d="${line} L${last[0].toFixed(1)} ${h} L${xy[0][0].toFixed(1)} ${h} Z" fill="url(#${id})"/><path d="${line}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="5" fill="${col}"/></svg>`;}
-function volAt(i,k){if(k<0||!settled(k))return null;let v=0,n=0;S.players.forEach((p,pi)=>{const s=S.slips[k][pi];if(s&&s.biz===S.biz[i].code&&num(s.amt)){v+=+s.amt;n++;}});return{v:r2(v),n};}
-function lastTrade(pi){const j=onBoard();if(j<0||!settled(j))return "";const s=S.slips[j][pi];if(!s||!s.biz)return "NO TRADE";const b=S.biz.find(x=>x.code===s.biz);return (s.side==="short"?"SHORT ":"BUY ")+sym(b)+" "+fmt(s.amt)+" L";}
-function mktState(){const k=S.cur;
-  if(k<0)return{c:"pre",t:"PRE-OPEN"};
-  if(S.step==="rung")return k===NH-1?{c:"done",t:"CLOSING BELL"}:{c:"done",t:"PRICES UPDATED"};
-  if(!S.timerEnd)return{c:"pre",t:"NEWS ON AIR"};
-  return Date.now()<S.timerEnd?{c:"open",t:"MARKET OPEN"}:{c:"halt",t:"PENS DOWN"};}
+function volAt(c,k){if(k<0||!S.trades[k])return null;let v=0,n=0;Object.values(S.trades[k]).forEach(t=>{if(t&&t.biz===c){v+=+t.amt;n++;}});return{v:r2(v),n};}
+function lastTrade(p){const j=onBoard();if(j<0)return "";const t=S.trades[j]&&S.trades[j][p];return t?tradeText(t).replace(" lakh"," L"):"NO TRADE";}
+function mktState(){const ph=phase();return{pre:{c:"pre",t:"PRE-OPEN"},read:{c:"pre",t:"NEWS ON AIR"},trade:{c:"open",t:"MARKET OPEN"},settling:{c:"halt",t:"PENS DOWN"},
+  result:{c:"done",t:"PRICES UPDATED"},closed:{c:"done",t:"CLOSING BELL"}}[ph];}
+let screenSig="";
 function renderScreen(){
   if(!$("#stage")){app.innerHTML=`<div class="screen-wrap"><div class="stage" id="stage"></div></div><button class="fsbtn" id="fsBtn" type="button">Full screen</button>`;
     $("#fsBtn").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){}});
-    fit();}
-  const k=S.cur,reading=S.step==="read",h=k>=0?S.heads[k]:null,ob=onBoard(),P=pricesAt(ob),F=figsAt(ob);
-  const ch=S.biz.map((b,i)=>ob>=0?changeAt(ob,i):0);
-  /* top bar */
+    fit();screenSig="";}
+  const ph=phase(),h=S.run.h,ob=onBoard(),P=pmap(S,ob);
+  const sig=[ph,h,ob,S.rev].join("|");if(sig===screenSig)return tickScreen();screenSig=sig;
+  const ch={};BC.forEach(c=>{ch[c]=ob>=0?chg(S,ob,c):0;});
   const top=`<div class="x-top"><img class="ath" src="assets/atharva.png" alt="Atharva, TAPMI"><div class="ybl"><span>YOUNG BUSINESS</span><b>LEADER</b></div>
     <div class="exch"><b>ATHARVA VENTURES EXCHANGE</b><span>HEIST · INSIDER TIP</span></div>
     <div class="mkt" id="mkt"><i></i><span id="mktt"></span></div><div class="clk" id="clk"></div>
     <div class="plate"><img src="assets/tapmi.png" alt=""><i></i><img src="assets/aacsb.png" alt=""><i></i><img src="assets/amba.png" alt=""><i></i><img src="assets/prme.png" alt=""></div></div>`;
-  /* index strip */
   const iv=idxAt(ob),ip=ob>=0?idxAt(ob-1):iv,ic=ip?(iv-ip)/ip:0,ito=iv/1000-1;
-  let gi=-1,li=-1;if(ob>=0){ch.forEach((c,i)=>{if(c>1e-9&&(gi<0||c>ch[gi]))gi=i;if(c<-1e-9&&(li<0||c<ch[li]))li=i;});}
-  const mover=(i,lab)=>`<div><span class="lb">${lab}</span>${i<0?'<b class="flat">None</b>':`<b>${sym(S.biz[i])}</b><b class="${dir(ch[i])}">${ch[i]>0?"▲":"▼"} ${pct(ch[i])}</b>`}</div>`;
+  let gi="",li="";if(ob>=0)BC.forEach(c=>{if(ch[c]>1e-9&&(!gi||ch[c]>ch[gi]))gi=c;if(ch[c]<-1e-9&&(!li||ch[c]<ch[li]))li=c;});
+  const mover=(c,lab)=>`<div><span class="lb">${lab}</span>${!c?'<b class="flat">None</b>':`<b>${bizBy(c).sym}</b><b class="${dir(ch[c])}">${ch[c]>0?"▲":"▼"} ${pct(ch[c])}</b>`}</div>`;
   const idx=`<div class="x-idx"><div><span class="lb">AV6 INDEX</span><b>${fmt(iv)}</b><b class="${dir(ic)}">${ob<0?"":(ic>0?"▲ ":ic<0?"▼ ":"")+pct(ic)}</b></div>
     <div><span class="lb">SINCE OPEN</span><b class="${dir(ito)}">${pct(ito)}</b></div>${mover(gi,"TOP GAINER")}${mover(li,"TOP LOSER")}
-    <div class="grow"><span class="lb">SESSION</span><b>${k<0?"OPENING":k===NH-1&&!reading?"CLOSED":"HEADLINE "+(k+1)+" / "+NH}</b></div></div>`;
-  /* news bar */
-  let tag,tcls="",meta,text,det="",ph=false,flash=false;
-  if(k<0){tag="PRE-OPEN";tcls="pre";meta="OPENING PRICES · SIX HEADLINES TO COME";text="Six headlines. One trade each. The bell moves the market.";
-    det="Every headline is industry news. Judge which businesses it hits, which way, and by how much: price = earnings per share × multiple (Zippy: sales per share).";}
-  else{text=(h.title||"").trim();det=(h.text||"").trim();if(!text){text=det;det="";}if(!text){text="Headline "+(k+1);ph=true;}
-    if(!reading&&(h.flash||"").trim()){det=h.flash.trim();flash=true;}
-    if(reading){tag="BREAKING";meta="HEADLINE "+(k+1)+" OF "+NH+" · SLIPS TO THE TRADING DESK";}
-    else if(k===NH-1){tag="FINAL";tcls="final";meta="CLOSING PRICES · THESE SET THE VAULT";}
-    else{tag="SETTLED";tcls="settled";meta="HEADLINE "+(k+1)+" OF "+NH+" · PRICES ARE IN";}}
-  const news=`<div class="x-news"><div class="tag ${tcls}">${tag}<small>${k<0?"STAGE 2":"NEWS "+(k+1)+"/"+NH}</small></div>
-    <div class="body"><div class="meta">${meta}${h&&h.dbl?'<span class="dbl">DOUBLE OR NOTHING</span>':""}</div><div class="t ${ph?"ph":""} ${text.length>58?"long":""}">${esc(text)}</div>${det?`<div class="d ${det.length>360?"xlong":det.length>230?"long":""} ${flash?"fl":""}">${esc(det)}</div>`:""}</div>
+    <div class="grow"><span class="lb">SESSION</span><b>${h<0?"OPENING":ph==="closed"?"CLOSED":"HEADLINE "+(h+1)+" / "+NH}</b></div></div>`;
+  let tag,tcls="",meta,text,det="",ph2=false,flash=false;const sh=S.shown[h]||{};
+  if(h<0){tag="PRE-OPEN";tcls="pre";meta="OPENING PRICES · SIX HEADLINES TO COME";text="Six headlines. One trade each. On your phone.";
+    det="Open "+playUrl().replace(/^https?:\/\//,"")+" and sign in with the code on your card. Each headline: 2 minutes to read, then 1 minute to pick one business, Up or Down, and how much.";}
+  else{text=(sh.title||"").trim();det=(sh.text||"").trim();if(!text){text=det;det="";}if(!text){text="Headline "+(h+1);ph2=true;}
+    if((ph==="result"||ph==="closed")&&S.flash[h]){det=S.flash[h];flash=true;}
+    if(ph==="read"){tag="BREAKING";meta="HEADLINE "+(h+1)+" OF "+NH+" · READ AND THINK";}
+    else if(ph==="trade"){tag="TRADE";meta="HEADLINE "+(h+1)+" OF "+NH+" · TRADE ON YOUR PHONE · "+S.run.nIn+" OF "+NP+" IN";}
+    else if(ph==="settling"){tag="PENS DOWN";tcls="settled";meta="HEADLINE "+(h+1)+" OF "+NH+" · TRADING CLOSED";}
+    else if(ph==="closed"){tag="FINAL";tcls="final";meta="CLOSING PRICES · THESE SET THE VAULT";}
+    else{tag="SETTLED";tcls="settled";meta="HEADLINE "+(h+1)+" OF "+NH+" · PRICES ARE IN";}}
+  const news=`<div class="x-news"><div class="tag ${tcls}">${tag}<small>${h<0?"STAGE 2":"NEWS "+(h+1)+"/"+NH}</small></div>
+    <div class="body"><div class="meta">${esc(meta)}</div><div class="t ${ph2?"ph":""} ${text.length>58?"long":""}">${esc(text)}</div>${det?`<div class="d ${det.length>360?"xlong":det.length>230?"long":""} ${flash?"fl":""}">${esc(det)}</div>`:""}</div>
     <div class="cd"><div class="l" id="cdl"></div><div class="v" id="cdv"></div></div></div>`;
-  /* quote board */
-  let rows="";S.biz.forEach((b,i)=>{const key=b.code,moved=lastPx[key]!=null&&lastPx[key]!==P[i];const mv=moved?(P[i]>lastPx[key]?"tick-up":"tick-down"):"";lastPx[key]=P[i];
-    const c=ch[i],p0=ob>=0?pricesAt(ob-1)[i]:P[i],dv=r2(P[i]-p0),vol=volAt(i,ob);
-    rows+=`<div class="qr ${mv} ${ob>=0&&dir(c)!=="flat"?"r-"+dir(c):""}"><div class="q-sym"><span class="tk">${sym(b)}<em>${b.code}</em></span><span class="co">${esc(b.name)} · ${esc(b.what)}</span></div>
-      <div class="q-spark">${sparkSvg(i,ob)}</div>
-      <div class="q-last ${dir(c)} ${moved?"flip":""}">${ob>=0&&dir(c)!=="flat"?`<i>${c>0?"▲":"▼"}</i>`:""}₹${fmt(P[i])}</div>
-      <div class="q-chg"><b class="${dir(c)}">${ob<0?"OPEN":Math.abs(c)<1e-9?"UNCH":(c>0?"▲ ":"▼ ")+fmt(Math.abs(c*100))+"%"}</b><span class="${dir(c)}">${ob<0||Math.abs(dv)<1e-9?"₹0.00":(dv>0?"+":"-")+"₹"+fmt(Math.abs(dv))}</span></div>
-      <div class="q-fund">${b.basis==="sales"?"SALES":"EPS"} ₹${fmt(F[i])}<span>${b.basis==="sales"?"P/S":"P/E"} ${fmt(b.mult)}</span></div>
+  let rows="";DEF_BIZ.forEach((b,i)=>{const c=ch[b.code],px=+P[b.code]||0,moved=lastPx[b.code]!=null&&lastPx[b.code]!==px;const mv=moved?(px>lastPx[b.code]?"tick-up":"tick-down"):"";lastPx[b.code]=px;
+    const p0=ob>=0?+pmap(S,ob-1)[b.code]:px,dv=px-p0,vol=volAt(b.code,ob),op=+S.open[b.code]||0,so=op?(px-op)/op:0;
+    rows+=`<div class="qr ${mv} ${ob>=0&&dir(c)!=="flat"?"r-"+dir(c):""}"><div class="q-sym"><span class="tk">${b.sym}<em>${b.code}</em></span><span class="co">${esc(b.name)} · ${esc(b.what)}</span></div>
+      <div class="q-spark">${sparkSvg(b.code,i,ob)}</div>
+      <div class="q-last ${dir(c)} ${moved?"flip":""}">${ob>=0&&dir(c)!=="flat"?`<i>${c>0?"▲":"▼"}</i>`:""}${rs(px)}</div>
+      <div class="q-chg"><b class="${dir(c)}">${ob<0?"OPEN":Math.abs(c)<1e-9?"UNCH":(c>0?"▲ ":"▼ ")+pct(Math.abs(c)).replace("+","")}</b><span class="${dir(c)}">${ob<0||!dv?"₹0":(dv>0?"+":"-")+"₹"+Math.abs(dv)}</span></div>
+      <div class="q-fund">${rs(op)}<span class="${dir(so)}">${ob<0?"opening price":(Math.abs(so)<1e-9?"unchanged":pct(so))+" since open"}</span></div>
       <div class="q-vol">${vol&&vol.n?"₹"+fmt(vol.v)+" L":"-"}<span>${vol&&vol.n?vol.n+(vol.n===1?" trade":" trades"):"no trades"}</span></div></div>`;});
-  const board=`<div class="x-board"><div class="qh"><div>SYMBOL</div><div>TREND</div><div class="r">LAST</div><div class="r">CHANGE</div><div class="r">FUNDAMENTALS</div><div class="r">VOLUME</div></div>${rows}</div>`;
-  /* traders */
+  const board=`<div class="x-board"><div class="qh"><div>SYMBOL</div><div>TREND</div><div class="r">LAST</div><div class="r">CHANGE</div><div class="r">OPEN</div><div class="r">VOLUME</div></div>${rows}</div>`;
   const fin=s2Done();
-  let tr=`<div class="x-traders"><div class="th"><span>TRADERS</span><span>${fin?"CASH · AFTER STAGE 2":"CASH · LAST P&amp;L"}</span></div>`;
-  standings().forEach((r,n)=>{const lp=lastPnl(r.i),lt=lastTrade(r.i),a2=cashAfterS2(r.i),g2=r2(a2-(+S.players[r.i].start||0));
-    const vs=r2(r.cash-(+S.players[r.i].start||0));
+  let tr=`<div class="x-traders"><div class="th"><span>TRADERS</span><span>${fin?"MONEY · AFTER STAGE 2":"MONEY · LAST P&amp;L"}</span></div>`;
+  standings().forEach((r,n)=>{const lp=ob>=0?pnl(S,r.i,ob):null,lt=lastTrade(r.i),st=startCash(S,r.i),vs=r2(r.cash-st),a2=cashAfterS2(S,r.i),g2=r2(a2-st);
     tr+=`<div class="tr ${r.cash<0?"neg":vs>0?"gain":vs<0?"loss":""} ${n<4?"top":""}"><div class="rk">${n+1}</div><div class="nm">${esc(r.name)}${lt?`<small>${esc(lt)}</small>`:""}</div>
-      <div class="cs">₹${fmt(r.cash)} L${fin?`<small class="${dir(g2)}">AFTER S2 ₹${fmt(a2)} L ${Math.abs(g2)<1e-9?"":(g2>0?"▲":"▼")}</small>`:lp!=null&&k>=0?`<small class="${dir(lp)}">${Math.abs(lp)<1e-9?"0.00":(lp>0?"▲ +":"▼ -")+"₹"+fmt(Math.abs(lp))+" L"}</small>`:""}</div></div>`;
+      <div class="cs">₹${fmt(r.cash)} L${fin?`<small class="${dir(g2)}">AFTER S2 ₹${fmt(a2)} L ${Math.abs(g2)<1e-9?"":(g2>0?"▲":"▼")}</small>`:lp!=null?`<small class="${dir(lp)}">${Math.abs(lp)<1e-9?"0":(lp>0?"▲ +":"▼ -")+"₹"+fmt(Math.abs(lp))+" L"}</small>`:""}</div></div>`;
     if(n===3)tr+=`<div class="x-cut">THE CUT · TOP 4 TO THE VAULT</div>`;});
   tr+=`</div>`;
-  /* tape */
-  const tape=S.biz.map((b,i)=>`<span class="${ob>=0?"t-"+dir(ch[i]):""}"><b>${sym(b)}</b>₹${fmt(P[i])} <span class="${dir(ch[i])}">${ob<0?"":Math.abs(ch[i])<1e-9?"UNCH":(ch[i]>0?"▲ ":"▼ ")+pct(ch[i])}</span></span>`).join("")+
+  const tape=DEF_BIZ.map(b=>`<span class="${ob>=0?"t-"+dir(ch[b.code]):""}"><b>${b.sym}</b>${rs(P[b.code])} <span class="${dir(ch[b.code])}">${ob<0?"":Math.abs(ch[b.code])<1e-9?"UNCH":(ch[b.code]>0?"▲ ":"▼ ")+pct(ch[b.code])}</span></span>`).join("")+
     `<span><b>AV6</b>${fmt(iv)} <span class="${dir(ic)}">${ob<0?"":(ic>0?"▲ ":ic<0?"▼ ":"")+pct(ic)}</span></span>`;
-  const bell=(lastBell===k+":read"&&S.step==="rung")?`<div class="bellflash"><b>DING</b></div>`:"";
-  lastBell=k+":"+S.step;
+  const bell=(lastBellN>=0&&S.px.length>lastBellN)?`<div class="bellflash"><b>DING</b></div>`:"";lastBellN=S.px.length;
   $("#stage").innerHTML=top+idx+news+board+tr+`<div class="x-tape"><div class="run">${tape}${tape}</div></div>`+bell;
   tickScreen();}
 function tickScreen(){const l=$("#cdl"),v=$("#cdv");if(!l)return;
   const m=mktState(),mk=$("#mkt");if(mk){mk.className="mkt "+m.c;$("#mktt").textContent=m.t;}
   const c=$("#clk");if(c){const d=new Date();c.textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,"0")).join(":");}
-  if(S.cur<0){l.textContent="Trading";v.className="v word";v.textContent="Opens soon";return;}
-  if(S.step!=="read"){l.textContent="Slips";v.className="v word";v.textContent=S.cur===NH-1?"Closed":"Settled";return;}
-  if(!S.timerEnd){l.textContent="Slips";v.className="v word";v.textContent="Get ready";return;}
-  const r=Math.max(0,Math.ceil((S.timerEnd-Date.now())/1000));
-  l.textContent=r?"Slips close in":"Slips";v.className="v"+(r&&r<=15?" low":"")+(r?"":" word");v.textContent=r?Math.floor(r/60)+":"+String(r%60).padStart(2,"0"):"Pens down";}
+  const ph=phase(),word=(lab,w)=>{l.textContent=lab;v.className="v word";v.textContent=w;};
+  if(ph==="pre")return word("Trading","Opens soon");
+  if(ph==="read"){const r=secsTo(S.run.tradeAt);l.textContent="Trading opens in";v.className="v";v.textContent=mmss(r);return;}
+  if(ph==="trade"){const r=secsTo(S.run.closeAt);l.textContent="Trading closes in";v.className="v"+(r<=15?" low":"");v.textContent=mmss(r);return;}
+  if(ph==="settling")return word("Trading","Pens down");
+  if(ph==="closed")return word("Market","Closed");
+  if(S.run.auto&&S.run.h<NH-1){const r=secsTo(S.run.resultAt+(+S.run.hold||HOLD_DEF)*1000);l.textContent="Next headline in";v.className="v";v.textContent=mmss(r);return;}
+  word("Trades","Settled");}
 function fit(){const el=$("#stage");if(!el)return;const w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1920,h/1080);
   el.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`;}
 
 window.addEventListener("resize",()=>{if(view()==="screen")fit();});
-window.addEventListener("hashchange",()=>{app.innerHTML="";lastPx={};lastBell="";render();});
-window.addEventListener("storage",e=>{if(e.key!==KEY)return;S=load();
-  if(view()==="desk"){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("input,textarea")&&ae.id&&ae.id!=="aa"&&ae.id!=="an")return;}
-  render();});
-setInterval(()=>{if(view()==="screen")tickScreen();else if(view()==="desk")tickDesk();},250);
-render();
+window.addEventListener("hashchange",()=>render());
+let lastPh="";
+setInterval(()=>{const v=view();const ph=ready?phase():"";
+  if(v==="screen"){if(ph!==lastPh){lastPh=ph;screenSig="";renderScreen();}else tickScreen();}
+  else if(v==="desk"){tickDesk();drive();}
+  else if(v==="play"){if(ready&&me)tickPlay();}},250);
+render();connect();
 })();
 </script>
 </body>
