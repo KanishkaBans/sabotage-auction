@@ -471,8 +471,8 @@ const CH={
   pass:"Right answer",passS:"within 30 seconds",win:"+ ₹1 crore",winS:"added to your money left",
   steps:["Pay the fee. The runner reads the situation, the question and the options aloud, once.","The 30 seconds start when the runner finishes reading.","Answer with one option number. The first number you say counts.","Right: + ₹1 crore. Wrong, or no answer in time: nothing."]},
  tower:{name:"Supply Chain Tower",must:false,fee:0.5,lead:"Solve a riddle, then pull its block from the Jenga tower. What is under it may help or hurt.",
-  pass:"Right riddle answer",passS:"within 30 seconds",win:"A card",winS:"Advantage (7 in 10) or Disadvantage (3 in 10)",
-  steps:["Pay the fee. The runner reads one riddle aloud, once.","Give one number within 30 seconds. The first number you say counts.","Right: pull that numbered block and turn it over. The sticker decides your card.","Advantage: a hint for your business. Disadvantage: a new problem to answer in your pitch."]}};
+  pass:"Right riddle answer",passS:"within 40 seconds",win:"A card",winS:"Advantage (7 in 10) or Disadvantage (3 in 10)",
+  steps:["Pay the fee. The runner reads one riddle aloud, once.","Give one number within 40 seconds. The first number you say counts.","Right: pull that numbered block and turn it over. The sticker decides your card.","Advantage: a hint for your business. Disadvantage: a new problem to answer in your pitch."]}};
 let clockOff=0;   // server time minus this computer's time (from Firebase), so the timers agree across computers
 const now=()=>Date.now()+clockOff;
 function tourInfo(sc){
