@@ -850,6 +850,8 @@ async function sendTrade(cancel){
 
 /* ================= desk ================= */
 let tab="trade",man={p:0,b:"A",s:"up",a:""};
+let rstAt=0; // when the reset button was first clicked: it needs a second click within 5 s
+const rstArmed=()=>now()-rstAt<5000,RST_ASK="Click again: erase every trade and result",RST_LABEL="Reset trading (keep players and script)";
 function renderDesk(){
   if(!ready){app.innerHTML=brandbar()+`<main class="wrap"><p>Connecting…</p></main>`;return;}
   if(!organiser)return renderLock();
@@ -980,7 +982,7 @@ function deskLedger(){
   let k=`<div class="card"><h2>Backup and reset</h2><p class="hint">Download a backup before the event and after every headline. Loading a backup replaces the live data.</p>
    <div class="row" style="margin-top:.6rem"><button class="btn" data-act="backup">Download backup</button>
    <label class="btn" for="loadfile">Load a backup</label><input id="loadfile" type="file" accept="application/json,.json" hidden>
-   <button class="btn danger" data-act="resettrade">Reset trading (keep players and script)</button></div></div>`;
+   <button class="btn danger" data-act="resettrade">${rstArmed()?RST_ASK:RST_LABEL}</button></div></div>`;
   return a+s+k;}
 function tickDesk(){const el=$("#dclock"),lb=$("#dlab");if(!el)return;const ph=phase();let t=0;
   if(ph==="read")t=S.run.tradeAt;else if(ph==="trade")t=S.run.closeAt;else if(ph==="result"&&S.run.auto&&S.run.h<NH-1)t=S.run.resultAt+(+S.run.hold||HOLD_DEF)*1000;
@@ -1059,7 +1061,11 @@ app.addEventListener("click",async e=>{
     standings().forEach((r,n)=>rows.push([n+1,r.name,+S.players[r.i].s1||0,STOCK_CASH,tradeSum(S,r.i),adjSum(S,r.i,2),cashAfterS2(S,r.i),adjSum(S,r.i,3),r.cash]));
     return download("heist-standings.csv",rows.map(r=>r.map(v=>/[",]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(",")).join("\n"),"text/csv");}
   if(a==="backup"){return download("heist-ticker-backup.json",JSON.stringify({state:S,script:SCRIPT,codes:CODES},null,1),"application/json");}
-  if(a==="resettrade"){if(!confirm("Reset trading? Every trade, result and money adjustment is cleared. Players, Stage 1 money, codes and the script stay."))return;
+  if(a==="resettrade"){
+    if(!rstArmed()){rstAt=now();t.textContent=RST_ASK;say("Every trade, result and money adjustment will be cleared. Players, Stage 1 money, codes and the script stay.");
+      setTimeout(()=>{if(!rstArmed()){const b=$('[data-act="resettrade"]');if(b)b.textContent=RST_LABEL;}},5100);return;}
+    if(now()-rstAt<500)return; // a double click is not a yes
+    rstAt=0;t.textContent=RST_LABEL;
     await stateTx(s=>{const f=freshState();s.shown=[];s.px=[];s.flash=[];s.trades=[];s.adj=[];s.run=Object.assign(f.run,{auto:s.run.auto,hold:s.run.hold});});
     await DB.remove("ticker/trades");await DB.set("ticker/window",{h:"-1",openAt:0,closeAt:0});say("Trading reset.");return;}
 });
