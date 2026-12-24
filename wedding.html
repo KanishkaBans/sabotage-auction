@@ -106,7 +106,7 @@ if (ready) {
     const app = initializeApp(cfg);
     window.FB = { db: dbm.getDatabase(app), auth: am.getAuth(app),
       ref: dbm.ref, onValue: dbm.onValue, off: dbm.off, get: dbm.get, set: dbm.set, remove: dbm.remove,
-      runTransaction: dbm.runTransaction, signInAnonymously: am.signInAnonymously,
+      runTransaction: dbm.runTransaction, signInAnonymously: am.signInAnonymously, signOut: am.signOut,
       onAuthStateChanged: am.onAuthStateChanged };
   } catch (e) { window.FB_ERROR = String((e && e.message) || e); }
 }
@@ -426,7 +426,9 @@ async function connect(){
   if(fb){mode="live";fb.onValue(fb.ref(fb.db,".info/connected"),s=>{online=s.val()===true;bar();});fb.onValue(fb.ref(fb.db,".info/serverTimeOffset"),s=>{clockOff=+s.val()||0;});}
   else{mode="local";online=true;lload();try{lbc=new BroadcastChannel(LKEY);lbc.onmessage=()=>{lload();lfire();};}catch(e){}window.addEventListener("storage",e=>{if(e.key===LKEY){lload();lfire();}});}
   if(mode==="live"){try{await new Promise(res=>{let d=0;fb.onAuthStateChanged(fb.auth,u=>{if(u&&!d){d=1;res();}});fb.signInAnonymously(fb.auth).catch(e=>{authProblem=(e&&e.code)||"auth error";if(!d){d=1;res();}});});
-      const u=fb.auth.currentUser;if(u){const s=await fb.get(fb.ref(fb.db,"organisers/"+u.uid)).catch(()=>null);organiser=!!(s&&s.exists());}}catch(e){authProblem="auth error";}}
+      const u=fb.auth.currentUser;if(u){const s=await fb.get(fb.ref(fb.db,"organisers/"+u.uid)).catch(()=>null);organiser=!!(s&&s.exists());}
+      /* locked in another tab: this one locks too */
+      const mine=u&&u.uid;fb.onAuthStateChanged(fb.auth,x=>{if(organiser&&mine&&(!x||x.uid!==mine))location.reload();});}catch(e){authProblem="auth error";}}
   else organiser=true;
   DB.on("wedding/live/pub",v=>{PUB=parse(v)||EN.pubView(EN.fresh());ready=true;render();},e=>{ready=true;PUB=PUB||EN.pubView(EN.fresh());say2("Can't read the live data. Check the database rules.",1);render();});
   try{ME=JSON.parse(sessionStorage.getItem("bbb-me")||localStorage.getItem("bbb-me"));}catch(e){ME=null;}
@@ -453,7 +455,9 @@ const until=(t,cls)=>`<span class="clock ${cls||""}" data-end="${t}">${mmss(t-no
 function brand(right){return `<header class="top"><img class="ath" src="assets/atharva.png" alt="Atharva, TAPMI"><div class="ybl"><span>YOUNG BUSINESS</span><b>LEADER</b></div>
   <div class="topmid">${right||""}</div><div class="plate"><img src="assets/tapmi.png" alt="TAPMI"><i></i><img src="assets/aacsb.png" alt="AACSB Accredited"><i></i><img src="assets/amba.png" alt="Association of MBAs"><i></i><img src="assets/prme.png" alt="PRME Champion"></div></header><div class="toran"></div>`;}
 function bar(){const b=$("#conn");if(b){b.textContent=mode==="local"?(PRACTICE?"Practice: this computer only":"This computer only"):online?"Live":"Offline, reconnecting";b.className="pill "+(mode==="live"&&!online?"bad":"");}}
-const pill=()=>`<span id="conn" class="pill"></span>`;
+/* an unlocked laptop stays unlocked, so crew can lock it again before anyone else uses it */
+const lockBtn=()=>organiser&&mode==="live"?`<button class="link lock" data-a="lock">${UI.arm==="lock"?"Click again to lock":"Lock this laptop"}</button>`:"";
+const pill=()=>`<span id="conn" class="pill"></span>`+lockBtn();
 const STAGE={lobby:"Welcome",study:"Stage 1: Meet the clients",pitch:"Stage 1: Client pitch",alloc:"Stage 1: Clients are chosen",plan:"Stage 2: Plan the wedding",market:"Stage 3: The marketplace",settle:"Break and last cheques",flash:"Stage 4: Flashes",explain:"Stage 4: Explain your decisions",final:"Results"};
 let lastHTML="",lastKey="";
 function paint(html,key){/* repaint only when something changed; keep typing, focus and scroll */
@@ -506,7 +510,7 @@ function saveDraft(done){D.at=now();if(done!=null)D.done=done;localStorage.setIt
   const go=()=>DB.set("wedding/in/"+ME.code+"/plan",JSON.stringify(D)).then(()=>{if(done)say2("Plan handed in. You can still change it until time is up.");}).catch(()=>say2("Your plan did not reach the desk. It is saved on this device.",1));
   if(done!=null)go();else sendT=setTimeout(go,700);}
 const splitSum=()=>r2(G.cats.reduce((t,c)=>t+(+D.split[c.id]||0),0)+(+D.split.buffer||0));
-function signIn(){return brand(pill())+`<div class="center"><form class="gate card" data-f="join"><span class="eye">Player</span><h2>Welcome, wedding planner</h2><label>Your name<select id="who" data-keep>${PUB.players.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join("")}</select></label>
+function signIn(){return brand(pill())+`<div class="center"><form class="gate card" data-f="join"><span class="eye">Player</span><h2>Welcome, wedding planner</h2>${organiser&&mode==="live"?`<p class="note hot">This laptop is unlocked for organisers. Press "Lock this laptop" at the top before a player uses it.</p>`:""}<label>Your name<select id="who" data-keep>${PUB.players.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join("")}</select></label>
   <label>Your code<input id="code" data-keep autocomplete="off" autocapitalize="characters" maxlength="5" placeholder="5 letters or numbers"></label><button class="btn gold">Enter</button></form></div>`;}
 function drawPlay(){if(!ME)return paint(signIn(),"join");
   if(!ACCT)return paint(brand(pill())+`<div class="center"><div class="gate card"><h2>Opening your account</h2><p>If this takes more than a few seconds, your code may have changed.</p><button class="btn" data-a="leave">Sign in again</button></div></div>`,"wait");
@@ -727,6 +731,9 @@ const SFX={tap(){tin(0,.12);},deal(){dha(0);tin(.14);tin(.24);dha(.36);tone(1046
 /* ================= clicks, typing and timers ================= */
 const A={
   reload(){location.reload();},
+  async lock(){if(UI.arm!=="lock")return A.arm("lock");clearTimeout(UI.armT);const u=fb.auth.currentUser;
+    if(u)await Promise.race([fb.remove(fb.ref(fb.db,"organisers/"+u.uid)).catch(()=>{}),new Promise(r=>setTimeout(r,2000))]);
+    try{await fb.signOut(fb.auth);}catch(e){UI.arm="";render();return say2("Not locked. Try again.",1);}location.reload();},
   leave(){ME=null;ACCT=null;if(acctOff)acctOff();acctOff=null;sessionStorage.removeItem("bbb-me");localStorage.removeItem("bbb-me");render();},
   pt(x){UI.pt=+x;render();},tab(x){UI.tab=x;render();},cat(){UI.cat=!UI.cat;render();},handin(){const s=splitSum();if(r2(30-s)!==0)return say2("Your budget split must add up to exactly ₹30 lakh. It is "+L(s)+" now.",1);saveDraft(true);render();},
   askloan(){const a=+$("#loanAmt").value;if(!(a>0)||r2(ACCT.loan+a)>6)return say2("Type an amount. You can borrow ₹"+r2(6-ACCT.loan)+" lakh more.",1);$("#loanAmt").value="";ask("loan",a);},askod(){ask("od");},
