@@ -284,8 +284,8 @@ button:disabled{cursor:not-allowed}
 .pill.ok{color:var(--ok)} .pill.bad{color:var(--bad)} .pill.wait{color:var(--muted)}
 .dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:start}
 .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.75rem;min-width:0}
-.box h2{font-size:1.05rem;display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
-.box h2 small{font-family:var(--f-mono);font-size:.68rem;font-weight:500;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.box>h2{font-size:1.05rem;display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.box>h2 small{font-family:var(--f-mono);font-size:.68rem;font-weight:500;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .seg{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .btn{border:1.5px solid var(--accent);background:var(--card);color:var(--ink);padding:.45rem .8rem;font-weight:500;font-size:.9rem;border-radius:8px}
 .btn:hover:not(:disabled){background:var(--accent-soft)}
@@ -345,6 +345,63 @@ details summary{cursor:pointer;font-weight:600}
 .setgrid label{display:grid;gap:.2rem;font-size:.85rem;color:var(--muted)}
 @media (max-width:1000px){ .dgrid{grid-template-columns:minmax(0,1fr)} .paddles{grid-template-columns:repeat(2,minmax(0,1fr))} .namegrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:560px){ .choices{grid-template-columns:minmax(0,1fr)} .setgrid{grid-template-columns:minmax(0,1fr)} }
+/* ===== POLISHED METAL (shared look: keep this block the same in the ticker and the auction page) =====
+   Solid panels of polished navy steel in the event colours: a reflected band of light, a bevelled steel edge, polished gold for
+   winners and main buttons. --shine is the light on top, --steel the metal under it with a crisp glint (small plates),
+   --satin the same metal with a soft glow (large panels and charts, so no glint can pass for a price line), --edge the rim (drawn in a clear border). */
+:root{
+  --shine:linear-gradient(176deg,rgba(205,219,255,.30) 0%,rgba(205,219,255,.07) 9%,transparent 26%,rgba(0,2,14,.30) 74%,rgba(120,150,255,.10) 100%);
+  --steel:linear-gradient(118deg,#0F2A85 0%,#0A1E62 24%,#1534A0 39%,#1F45BE 43.6%,#3D64DE 44.4%,#1534A0 45.4%,#0B216C 51%,#0B216C 56%,#1534A0 58.2%,#0B216C 59.4%,#06144A 78%,#0E2880 100%);
+  --satin:linear-gradient(118deg,#0F2A85 0%,#0A1E62 22%,#122F92 38%,#1A3BA8 45%,#0F2A84 53%,#081A58 76%,#0E2880 100%);
+  --edge:linear-gradient(135deg,#F2F5FF 0%,#8EA3DF 14%,#2A418F 34%,#A9BCF5 50%,#25397F 68%,#7F96D8 86%,#E6ECFF 100%);
+  --bevel:inset 0 2px 2px rgba(255,255,255,.22),inset 0 -3px 6px rgba(0,2,16,.55),0 14px 34px rgba(0,2,14,.55);
+  --knob:linear-gradient(180deg,#5F7BC9 0%,#2F4A9C 46%,#1B3380 52%,#2C4799 100%);
+  --blue:linear-gradient(180deg,#86A0FF 0%,#3F62F0 46%,#1F40D2 52%,#4468F5 100%);
+  --gold:linear-gradient(118deg,#FFF9DC 0%,#E8CF7C 20%,#FFF4C2 40%,#F3E3A0 47%,#D9B94F 60%,#C9A236 78%,#F7E7A6 100%);
+  --knobedge:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(0,2,16,.55),0 0 0 1px rgba(142,163,223,.45),0 4px 10px rgba(0,2,14,.45);
+}
+html{background:#020B1D}
+html::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--navy-grad)}
+@keyframes gleam{0%{transform:translateX(-700px) skewX(-20deg)}26%,100%{transform:translateX(2500px) skewX(-20deg)}}
+/* home and desk */
+body{background:transparent;color-scheme:dark;
+  --card:#0C2168;--ink:#F5F7FF;--muted:#B9C6EC;--line:rgba(142,163,223,.36);--accent:#A9C0FF;--accent-soft:rgba(2,9,38,.42);--ok:#63E6AF;--bad:#FF98A4;--warn-soft:rgba(243,227,160,.15)}
+.landing h1,:root[data-theme="dark"] .landing h1,:root:not([data-theme="light"]) .landing h1{color:#fff}
+.brandbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 30px rgba(0,2,14,.5)}
+.choice,.choice:hover,.how,.box{border:2px solid transparent;border-radius:18px;box-shadow:var(--bevel);
+  background:radial-gradient(280px circle at var(--mx,-400px) var(--my,-400px),rgba(205,219,255,.22),transparent 70%) padding-box,var(--shine) padding-box,var(--satin) padding-box,var(--edge) border-box}
+.choice{--satin:var(--steel);padding:1.4rem;transition:transform .3s cubic-bezier(.16,1,.3,1),filter .3s}
+.choice:hover{transform:translateY(-4px);filter:brightness(1.14)}
+.choice span{color:#D5DFFB}
+.btn,.btn:hover:not(:disabled){background:var(--knob);color:#fff;border:0;border-radius:10px;box-shadow:var(--knobedge);transition:filter .15s}
+.btn.on,.btn.primary,.btn.plus,.btn.on:hover:not(:disabled),.btn.primary:hover:not(:disabled),.btn.plus:hover:not(:disabled){background:var(--blue);color:#fff}
+.btn.sold,.btn.sold:hover:not(:disabled){background:linear-gradient(180deg,#46C28C 0%,#1C8D5B 46%,#137248 52%,#1F9562 100%);color:#fff}
+.btn.danger,.btn.danger:hover:not(:disabled){color:#FFD3D8;background:linear-gradient(180deg,#9A3A50 0%,#6E1B31 46%,#561024 52%,#74203A 100%)}
+.btn.armed,.btn.armed:hover:not(:disabled){background:linear-gradient(180deg,#F0687C 0%,#C3233F 46%,#A11630 52%,#CC2F4B 100%);color:#fff}
+.btn:hover:not(:disabled){filter:brightness(1.2)}
+select,input:not([type]),input[type=number],input[type=text],input[type=password]{background:#04103A;border:1px solid #5A70B4;border-radius:9px;color:#F2F6FF;box-shadow:inset 0 3px 7px rgba(0,2,14,.7),0 1px 0 rgba(205,219,255,.25)}
+.tbl input[type=text]{box-shadow:none;background:transparent;border-color:transparent}
+select option{background:#0B1A3F;color:#F2F6FF}
+.pill{border-radius:999px;padding:.25rem .85rem}
+.timerow input:not([type]){padding:.45rem .6rem;min-height:36px;font:inherit}
+.now{border-radius:12px;border-left-color:#A9C0FF;box-shadow:inset 0 2px 5px rgba(0,2,14,.55)}
+.pbtn,.pbtn:hover:not(:disabled){background:linear-gradient(180deg,#33498F 0%,#1D3378 30%,#132661 62%,#1D3479 100%);border:1.5px solid transparent;border-radius:12px;box-shadow:var(--knobedge)}
+.pbtn:hover:not(:disabled){filter:brightness(1.15)}
+.pbtn.lead{border-color:#F3E3A0;background:linear-gradient(180deg,#8D8455 0%,#5B5433 40%,#474126 62%,#625B39 100%)}
+.pbtn .act{background:var(--blue);border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,2,16,.4)}
+.preview{border-radius:10px}
+/* projector */
+.stage{--s-blue:#A3BAFF;--s-muted:#BAC7EA;--bevel:inset 0 3px 3px rgba(255,255,255,.2),inset 0 -4px 9px rgba(0,2,16,.55),0 18px 44px rgba(0,2,14,.5)}
+.stage .gleam{position:absolute;left:0;top:0;bottom:0;width:300px;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(225,234,255,.10) 45%,rgba(255,255,255,.17) 52%,transparent);transform:translateX(-700px);animation:gleam 16s ease-in-out infinite}
+.stage :is(.lcard,.bidbox,.ch-tile,.prow){border-color:transparent;box-shadow:var(--bevel);background:var(--shine) padding-box,var(--steel) padding-box,var(--edge) border-box}
+.stage .bidbox{background:var(--shine) padding-box,var(--satin) padding-box,var(--edge) border-box}
+.stage .prow{box-shadow:inset 0 2px 2px rgba(255,255,255,.2),inset 0 -2px 5px rgba(0,2,16,.5),0 6px 16px rgba(0,2,14,.4)}
+.stage .lcard.sold{background:var(--shine) padding-box,linear-gradient(180deg,rgba(10,30,98,.92) 0%,rgba(10,30,98,0) 90%) padding-box,linear-gradient(118deg,#0C6B4E 0%,#085039 24%,#11865F 39%,#17A578 43.6%,#45D3A4 44.4%,#11865F 45.4%,#0A5C44 51%,#0A5C44 56%,#11865F 58.2%,#0A5C44 59.4%,#064032 78%,#0D7354 100%) padding-box,linear-gradient(135deg,#D9FFEF,#5BE0A8 30%,#1B7D59 50%,#5BE0A8 70%,#D9FFEF) border-box}
+.stage :is(.lcard.live,.prow.lead){background:var(--shine) padding-box,linear-gradient(118deg,#6A5F2E 0%,#494120 24%,#8C7D3C 43%,#51481F 54%,#37300F 76%,#655A2A 100%) padding-box,var(--gold) border-box}
+.stage .it.warnbox{background:linear-gradient(176deg,rgba(255,240,255,.22),transparent 30%,rgba(0,2,14,.3)),linear-gradient(118deg,#5A3D86 0%,#3D2869 26%,#7450A3 43%,#432C70 54%,#2A1B52 100%)}
+.chip,.hist span{background:var(--knob);border-color:transparent;box-shadow:var(--knobedge);color:#F5F7FF}
+@media (prefers-reduced-motion:reduce){.stage .gleam{animation:none}}
+/* ===== end of polished metal ===== */
 </style>
 </head>
 <body>
@@ -453,7 +510,7 @@ const LOTS=[
 const LOT=Object.fromEntries(LOTS.map(l=>[l.id,l]));
 const PLATE=`<img src="assets/tapmi.png" alt="TAPMI, a constituent unit of MAHE, Manipal"><i></i><img src="assets/aacsb.png" alt="AACSB Accredited"><i></i><img class="amba" src="assets/amba.png" alt="Association of MBAs"><i></i><img class="prme" src="assets/prme.png" alt="PRME Champion">`;
 const BRANDBAR=`<header class="brandbar"><img class="ath" src="assets/atharva.png" alt="Atharva, TAPMI"><div class="ybl" aria-label="Young Business Leader"><span>YOUNG BUSINESS</span><b>LEADER</b></div><div class="plate">${PLATE}</div></header>`;
-const CHROME=`<div class="st-chrome"><img class="lg-ath" src="assets/atharva.png" alt="Atharva, TAPMI"><div class="lg-plate">${PLATE}</div></div>`;
+const CHROME=`<div class="gleam"></div><div class="st-chrome"><img class="lg-ath" src="assets/atharva.png" alt="Atharva, TAPMI"><div class="lg-plate">${PLATE}</div></div>`;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
 const SID=Math.random().toString(36).slice(2,10);
@@ -1354,6 +1411,9 @@ document.addEventListener("keydown",e=>{
 
 renderAll();
 connect();
+/* ===== POLISHED METAL helper (shared): the light on a panel follows the pointer ===== */
+addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".bigbtn,.card,.choice,.box");if(!c)return;const b=c.getBoundingClientRect();
+  c.style.setProperty("--mx",e.clientX-b.left+"px");c.style.setProperty("--my",e.clientY-b.top+"px");},{passive:true});
 })();
 </script>
 </body>

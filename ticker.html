@@ -398,6 +398,77 @@ input.pcode{display:block;width:100%;font-size:2.2rem;font-family:var(--f-mono);
 .codecell{font-family:var(--f-mono);font-weight:600;font-size:1.05rem;letter-spacing:.12em}
 .checks li{margin:.2rem 0}
 .checks .ok{color:var(--ok);font-weight:600} .checks .no{color:var(--bad);font-weight:600}
+/* ===== POLISHED METAL (shared look: keep this block the same in the ticker and the auction page) =====
+   Solid panels of polished navy steel in the event colours: a reflected band of light, a bevelled steel edge, polished gold for
+   winners and main buttons. --shine is the light on top, --steel the metal under it with a crisp glint (small plates),
+   --satin the same metal with a soft glow (large panels and charts, so no glint can pass for a price line), --edge the rim (drawn in a clear border). */
+:root{
+  --shine:linear-gradient(176deg,rgba(205,219,255,.30) 0%,rgba(205,219,255,.07) 9%,transparent 26%,rgba(0,2,14,.30) 74%,rgba(120,150,255,.10) 100%);
+  --steel:linear-gradient(118deg,#0F2A85 0%,#0A1E62 24%,#1534A0 39%,#1F45BE 43.6%,#3D64DE 44.4%,#1534A0 45.4%,#0B216C 51%,#0B216C 56%,#1534A0 58.2%,#0B216C 59.4%,#06144A 78%,#0E2880 100%);
+  --satin:linear-gradient(118deg,#0F2A85 0%,#0A1E62 22%,#122F92 38%,#1A3BA8 45%,#0F2A84 53%,#081A58 76%,#0E2880 100%);
+  --edge:linear-gradient(135deg,#F2F5FF 0%,#8EA3DF 14%,#2A418F 34%,#A9BCF5 50%,#25397F 68%,#7F96D8 86%,#E6ECFF 100%);
+  --bevel:inset 0 2px 2px rgba(255,255,255,.22),inset 0 -3px 6px rgba(0,2,16,.55),0 14px 34px rgba(0,2,14,.55);
+  --knob:linear-gradient(180deg,#5F7BC9 0%,#2F4A9C 46%,#1B3380 52%,#2C4799 100%);
+  --blue:linear-gradient(180deg,#86A0FF 0%,#3F62F0 46%,#1F40D2 52%,#4468F5 100%);
+  --gold:linear-gradient(118deg,#FFF9DC 0%,#E8CF7C 20%,#FFF4C2 40%,#F3E3A0 47%,#D9B94F 60%,#C9A236 78%,#F7E7A6 100%);
+  --knobedge:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(0,2,16,.55),0 0 0 1px rgba(142,163,223,.45),0 4px 10px rgba(0,2,14,.45);
+}
+html{background:#020B1D}
+html::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--navy-grad)}
+@keyframes gleam{0%{transform:translateX(-700px) skewX(-20deg)}26%,100%{transform:translateX(2500px) skewX(-20deg)}}
+/* home and desk */
+body:not(.screen):not(.play){background:transparent;color:var(--ink);color-scheme:dark;
+  --card:#0C2168;--ink:#F5F7FF;--muted:#B9C6EC;--line:rgba(142,163,223,.36);--accent:#A9C0FF;--accent-soft:rgba(2,9,38,.42);--ok:#63E6AF;--bad:#FF98A4;--warn-soft:rgba(243,227,160,.15)}
+.brandbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 30px rgba(0,2,14,.5)}
+.bigbtn,.howto,.card{border:2px solid transparent;border-radius:18px;box-shadow:var(--bevel);
+  background:radial-gradient(280px circle at var(--mx,-400px) var(--my,-400px),rgba(205,219,255,.22),transparent 70%) padding-box,var(--shine) padding-box,var(--satin) padding-box,var(--edge) border-box}
+.bigbtn{--satin:var(--steel);padding:1.4rem 1.4rem 1.5rem;transition:transform .3s cubic-bezier(.16,1,.3,1),filter .3s}
+.bigbtn:hover{transform:translateY(-4px);filter:brightness(1.14)}
+.bigbtn span,.howto,.choose .lead{color:#D5DFFB}
+.choose h1{font-size:2.5rem}
+body:not(.play) .tab,body:not(.play) .btn,body:not(.play) .sg{background:var(--knob);color:#fff;border:0;border-radius:10px;box-shadow:var(--knobedge);transition:filter .15s,transform .15s}
+body:not(.play) .btn:hover:not(:disabled),body:not(.play) .tab:hover,body:not(.play) .sg:hover:not(:disabled){filter:brightness(1.2)}
+body:not(.play) .btn:active:not(:disabled){transform:translateY(1px)}
+body:not(.play) .tab[aria-selected="true"],body:not(.play) .btn.primary,body:not(.play) .sg.on{background:var(--blue);color:#fff}
+body:not(.play) .btn.bell{background:var(--gold);color:#17191C}
+body:not(.play) .btn.danger{color:#FFD3D8;background:linear-gradient(180deg,#9A3A50 0%,#6E1B31 46%,#561024 52%,#74203A 100%)}
+body:not(.play) .sg.buy.on{background:linear-gradient(180deg,#46C28C 0%,#1C8D5B 46%,#137248 52%,#1F9562 100%)} body:not(.play) .sg.short.on{background:linear-gradient(180deg,#EE6D80 0%,#C3354A 46%,#A32438 52%,#C83B50 100%)}
+body:not(.play):not(.screen) :is(input[type=text],input[type=number],input[type=password],select,textarea){background:#04103A;border:1px solid #5A70B4;border-radius:9px;color:#F2F6FF;box-shadow:inset 0 3px 7px rgba(0,2,14,.7),0 1px 0 rgba(205,219,255,.25)}
+body:not(.play) select option{background:#0B1A3F;color:#F2F6FF}
+.headtext.empty{color:#F7E3A0} .headtext.flash{background:rgba(60,46,4,.62)}
+.badge.ok,.pill{background:#0B4634} .pill.bad{background:#5C1426}
+.hcard{background:rgba(2,9,38,.34)}
+.locked td{background:rgba(2,9,38,.34)} td.s2col{background:rgba(243,227,160,.12)}
+table.slips tr.sl-ok td{background:rgba(46,229,157,.12)} table.slips tr.sl-bad td{background:rgba(255,77,106,.14)}
+/* phone */
+body.play{background:transparent}
+.pcard{border:2px solid transparent;border-radius:20px;box-shadow:var(--bevel);background:var(--shine) padding-box,var(--satin) padding-box,var(--edge) border-box}
+.pb,.pnm button{border-color:transparent;border-radius:13px;background:var(--knob);box-shadow:var(--knobedge)}
+.pb,.pb .n,.pb .so{text-shadow:0 1px 1px rgba(0,2,16,.6)} .pb .n{color:#D3DDFA}
+.pquick button{background:var(--knob);box-shadow:var(--knobedge)}
+.pb.on,.pnm button.on{border-color:#F3E3A0;background:linear-gradient(180deg,#8D8455 0%,#5B5433 46%,#474126 52%,#625B39 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 18px rgba(243,227,160,.3)}
+.psd{box-shadow:var(--knobedge);background:linear-gradient(180deg,#1F6B52 0%,#0E4A38 46%,#09392B 52%,#115440 100%);color:#7DF3C2} .psd.down{background:linear-gradient(180deg,#84304A 0%,#5E1730 46%,#480E23 52%,#691C37 100%);color:#FFB0BD}
+.psd.up.on{background:linear-gradient(180deg,#A6FFDB 0%,#2EE59D 46%,#19C985 52%,#4BEFB0 100%)} .psd.down.on{background:linear-gradient(180deg,#FFA6B4 0%,#FF4D6A 46%,#EE3354 52%,#FF6C84 100%)}
+.pgo{background:var(--gold);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(90,62,0,.4),0 8px 22px rgba(0,2,14,.5)} .pgo.dim{background:linear-gradient(180deg,#6B7390 0%,#474E68 46%,#383E56 52%,#4B526D 100%)}
+.tk,.pwin{border-radius:20px;box-shadow:inset 0 2px 2px rgba(255,255,255,.45),inset 0 -3px 8px rgba(0,0,0,.35),0 12px 30px rgba(0,2,14,.5)}
+input.pcode{background:#030C2E;box-shadow:inset 0 4px 12px rgba(0,2,14,.8)}
+/* projector */
+.stage{background:var(--navy-grad);--s-blue:#A3BAFF;--s-muted:#BAC7EA;--bevel:inset 0 3px 3px rgba(255,255,255,.2),inset 0 -4px 9px rgba(0,2,16,.55),0 18px 44px rgba(0,2,14,.55)}
+.stage::before{content:"";position:absolute;left:0;top:0;bottom:0;width:300px;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(225,234,255,.10) 45%,rgba(255,255,255,.17) 52%,transparent);transform:translateX(-700px);animation:gleam 16s ease-in-out infinite}
+.stage :is(.pt,.hd,.mc,.sd,.fn-b div){border:2px solid transparent;border-radius:18px;box-shadow:var(--bevel);background:var(--shine) padding-box,var(--steel) padding-box,var(--edge) border-box}
+.stage :is(.hd,.mc,.sd){--steel:var(--satin)}
+.stage .mc.s-up{background:var(--shine) padding-box,linear-gradient(180deg,rgba(10,30,98,.92) 0%,rgba(10,30,98,0) 78%) padding-box,linear-gradient(118deg,#0C6B4E 0%,#085039 22%,#0F7D5A 38%,#149169 45%,#0C6B4E 53%,#064032 76%,#0D7354 100%) padding-box,var(--edge) border-box}
+.stage .mc.s-down{background:var(--shine) padding-box,linear-gradient(180deg,rgba(10,30,98,.92) 0%,rgba(10,30,98,0) 78%) padding-box,linear-gradient(118deg,#8A1836 0%,#641026 22%,#9A1E3E 38%,#AE2548 45%,#861A37 53%,#4C0A1D 76%,#93203F 100%) padding-box,var(--edge) border-box}
+.x-top .mkt{background:linear-gradient(180deg,#33467F 0%,#14245A 46%,#0A1740 52%,#172863 100%);box-shadow:var(--knobedge)}
+.x-top{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 12px 34px rgba(0,2,14,.5)}
+.x-tape{background:linear-gradient(180deg,#2A3866 0,#0A122E 8%,#03071A 60%,#0B1434 100%)}
+.stage .lob-n span{background:var(--knob);box-shadow:var(--knobedge)}
+.lr{background:rgba(2,9,38,.42);box-shadow:inset 0 2px 4px rgba(0,2,14,.55),0 1px 0 rgba(205,219,255,.22)} .lr.win{background:rgba(12,107,78,.62)} .lr.lose{background:rgba(124,22,48,.58)}
+.stage .lr .cs small.down{color:#FFB3BE}
+.pips i.on{background:linear-gradient(180deg,#A6FFDB 0%,#2EE59D 46%,#19C985 52%,#4BEFB0 100%)}
+.stage .call,.stage .f4{background:var(--gold);box-shadow:inset 0 3px 2px rgba(255,255,255,.85),inset 0 -4px 7px rgba(90,62,0,.45),0 18px 44px rgba(0,2,14,.5)}
+@media (prefers-reduced-motion:reduce){.stage::before{animation:none}}
+/* ===== end of polished metal ===== */
 </style>
 </head>
 <body>
@@ -1248,6 +1319,9 @@ setInterval(()=>{const v=view();
   else if(v==="desk"){tickDesk();drive();}
   else if(v==="play"){if(ready&&me)tickPlay();}},200);
 render();connect();
+/* ===== POLISHED METAL helper (shared): the light on a panel follows the pointer ===== */
+addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".bigbtn,.card,.choice,.box");if(!c)return;const b=c.getBoundingClientRect();
+  c.style.setProperty("--mx",e.clientX-b.left+"px");c.style.setProperty("--my",e.clientY-b.top+"px");},{passive:true});
 })();
 </script>
 </body>
