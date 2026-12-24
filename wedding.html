@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Band Baaja Budget</title>
+<!-- YBL Day 2: Band Baaja Budget, the whole round on one page.
+   #play  each player   #vendor  a stall   #bank  the banker   #desk  the host   #judge  the judge   #screen  the projector
+   Add ?practice before the # to try everything on one computer without touching the live round.
+   Live data sits in the same Firebase project as Day 1, under wedding/. The flashes, their ratings and the vendors' lowest
+   prices are NOT in this page: the host loads them from wedding-script.json. Never put that file online. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--wine:#2a0713;--wine2:#4a0c20;--wine3:#6d1531;--gold:#d9a93f;--gold2:#f7dd95;--gold3:#8e6215;--paper:#fffaf0;--paper2:#f8ecd6;--ink:#2a0a13;--mute:#75545c;--line:#e4cda4;--good:#14713f;--goodb:#dcf0e2;--bad:#a81836;--badb:#fbdde2;--warn:#8a5200;--warnb:#fdecc8;
+ --plate:linear-gradient(180deg,#f9e4a8 0%,#e0b34d 46%,#c18f2c 54%,#e8c469 100%);--velvet:radial-gradient(120% 90% at 50% -10%,#6d1531 0%,#45091d 42%,#2a0713 78%);
+ --fd:"Rozha One",Georgia,serif;--fb:"Mukta","Helvetica Neue",Arial,sans-serif;--fn:"IBM Plex Mono",Menlo,monospace}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;min-height:100vh;background:var(--velvet) fixed var(--wine);color:var(--ink);font:16px/1.45 var(--fb)}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.12;text-wrap:balance}small{font-size:.82em;color:var(--mute)}
+.n,.clock{font-family:var(--fn);font-variant-numeric:tabular-nums}.eye{font-size:.76rem;font-weight:700;letter-spacing:.09em;color:var(--gold3)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:3px solid #2f7dd1;outline-offset:2px}
+.top{display:flex;align-items:center;gap:18px;padding:9px 22px;background:linear-gradient(180deg,#3a0a1a,#22050f);color:var(--gold2)}.top .ath{height:34px;filter:invert(1)}
+.ybl{display:grid;line-height:1.05}.ybl span{font-size:.56rem;font-weight:700;letter-spacing:.2em}.ybl b{font-family:var(--fd);font-weight:400;font-size:1.2rem;letter-spacing:.08em}
+.topmid{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:12px}.plate{display:flex;align-items:center;gap:9px;background:#fff;border-radius:8px;padding:5px 11px}.plate img{height:22px}.plate i{width:1px;height:20px;background:#d5cbb8}
+.toran{height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='20'%3E%3Cpath d='M0 2Q11 9 22 2T44 2' fill='none' stroke='%23d9a93f' stroke-width='1.6'/%3E%3Ccircle cx='11' cy='7' r='4.2' fill='%23f08a12'/%3E%3Ccircle cx='11' cy='7' r='1.8' fill='%23ffc34a'/%3E%3Ccircle cx='33' cy='7' r='4.2' fill='%23f5b52c'/%3E%3Ccircle cx='33' cy='7' r='1.8' fill='%23f08a12'/%3E%3Cpath d='M22 2q4 8 0 15q-4-7 0-15' fill='%233f8a45'/%3E%3C/svg%3E") repeat-x top center}
+.pill{border:1px solid rgba(217,169,63,.55);border-radius:99px;padding:2px 12px;font-size:.8rem;color:var(--gold2)}.pill.bad{background:var(--bad);color:#fff}
+.link{background:none;border:0;padding:4px 6px;text-decoration:underline;text-underline-offset:3px;color:inherit;font-size:.9rem}
+.wrap{max-width:1380px;margin:0 auto;padding:18px 22px 60px;display:grid;gap:18px}.wrap>*{min-width:0}
+.card{position:relative;background:linear-gradient(180deg,var(--paper),#fdf3e0);border:1px solid var(--gold);border-radius:12px;padding:18px 20px;display:grid;gap:12px;align-content:start;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 4px rgba(255,250,240,.9),inset 0 0 0 5px rgba(217,169,63,.32),0 10px 26px rgba(10,0,4,.38);min-width:0}
+.card h3{font-size:1.4rem;color:var(--wine3)}.card h4{font-size:1rem;font-weight:700}.ttl,.sub{color:var(--gold2)}.ttl{font-size:1.8rem}.sub{margin-top:-10px;color:#ecd9c4}
+.btn{border:1px solid var(--gold3);border-radius:9px;padding:9px 18px;font-weight:700;background:var(--paper);min-height:42px;transition:transform .12s,filter .12s}.btn:active{transform:translateY(1px)}.btn:hover:not(:disabled){filter:brightness(1.05)}
+.btn.gold{background:var(--plate);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 2px 6px rgba(60,20,0,.28);color:#33100a}.btn.ghost{background:transparent;color:var(--wine3);border-color:var(--wine3)}.btn.danger{background:var(--bad);border-color:#6e0c20;color:#fff}.btn.sm{padding:5px 13px;min-height:36px;font-size:.93rem}.btn.wide{width:100%;text-align:left;display:grid;gap:0}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.row.l{justify-content:flex-start;align-items:flex-end}.row label{display:grid;font-weight:600;font-size:.9rem;gap:3px}
+input,select,textarea{background:#fff;border:1px solid #c9ab74;border-radius:8px;padding:8px 11px;width:100%}select{padding-right:6px}textarea{resize:vertical;line-height:1.4}input[type=radio]{width:auto}input[readonly]{background:var(--paper2)}
+.mute{color:var(--mute)}.pos{color:var(--good)}.neg{color:var(--bad)}.note{background:var(--paper2);border-radius:8px;padding:9px 13px;font-size:.95rem}.note.hot{background:var(--warnb);color:#5d3700}
+.t{width:100%;border-collapse:collapse;font-size:.95rem}.t th{text-align:left;font-size:.8rem;color:var(--mute);font-weight:600;padding:5px 9px;border-bottom:1.5px solid var(--gold)}.t td{padding:7px 9px;border-bottom:1px solid #efdfc1;vertical-align:top}.t .r{text-align:right;white-space:nowrap}.t tr:last-child td{border-bottom:0}.t .tot td{font-weight:700;border-top:1.5px solid var(--gold)}.t.click tr[data-a]{cursor:pointer}.t.click tr[data-a]:hover td{background:#fbeed3}.t tr.on td{background:#f8e3b4}.soldr td{opacity:.6}
+.chip{display:inline-block;border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:700;background:var(--paper2);color:#5b3b28;white-space:nowrap}.chip.ok,.s-booked,.r-S{background:var(--goodb);color:var(--good)}.chip.no,.s-lost,.r-W,.r-N{background:var(--badb);color:var(--bad)}.s-agreed,.s-cheque,.s-clearing,.r-A{background:var(--warnb);color:var(--warn)}.c-Top{background:var(--plate);color:#3a1606}.c-Mid{background:#dbeaf0;color:#0e5363}.c-Basic{background:#ece4da}
+.center{min-height:70vh;display:grid;place-items:center;padding:24px}.gate{width:min(430px,100%);text-align:left}.gate h1{color:var(--gold2)}.gate h2{font-size:1.8rem;color:var(--wine3)}.gate label{display:grid;gap:4px;font-weight:600}#code{font:600 1.5rem var(--fn);letter-spacing:.2em;text-transform:uppercase}
+.home{max-width:1080px;margin:0 auto;padding:6vh 22px;display:grid;gap:44px}.hero{text-align:center;color:#f3e3cf}.hero h1{font-size:clamp(2.8rem,8vw,6rem);color:var(--gold2)}.hero .eye,.sbig .eye,.fscreen .eye{color:var(--gold)}.hero p{font-size:1.25rem;margin-top:8px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.door{display:grid;gap:3px;text-decoration:none;color:#f0dcc6;padding:18px 20px;border:1px solid var(--gold3);border-radius:12px;background:linear-gradient(180deg,#5b1029,#380818);box-shadow:inset 0 1px 0 rgba(255,225,160,.28);transition:border-color .15s,transform .15s}.door:hover{border-color:var(--gold2);transform:translateY(-2px)}.door b{font:400 1.5rem var(--fd);color:var(--gold2)}
+.strip{display:flex;gap:34px;align-items:center;padding:9px 24px;background:linear-gradient(180deg,#5b1029,#3b0919);color:#f0dcc6;border-bottom:1px solid var(--gold3);flex-wrap:wrap}.strip div{display:grid;line-height:1.2}.strip span{font-size:.82rem}.strip b{font-size:1.18rem;color:var(--gold2)}.strip b.neg{color:#ffb3bf}.strip .r{margin-left:auto;text-align:right}.strip .r .clock{font-size:1.7rem}
+.clock.low{color:#ff7a5c}.card .clock.low,.flash .clock.low{color:var(--bad)}.huge{font-size:2.6rem;font-weight:600;line-height:1.05}
+.ann{background:var(--plate);color:#33100a;font-weight:700;text-align:center;padding:9px 20px}.wrap .ann{border-radius:9px}.ann.bad{background:var(--bad);color:#fff}.ann.good{background:var(--goodb);color:var(--good)}
+.clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px}.clients.c2{grid-template-columns:1fr 1fr}.clients.c4{grid-template-columns:repeat(4,1fr)}
+.client{background:linear-gradient(180deg,var(--paper),#fbeed4);border:1px solid var(--gold);border-radius:120px 120px 12px 12px;padding:38px 20px 18px;display:grid;gap:8px;align-content:start;text-align:center;box-shadow:inset 0 0 0 4px #fffaf0,inset 0 0 0 5px rgba(217,169,63,.4),0 10px 24px rgba(10,0,4,.35)}.client h3{font-size:1.6rem;color:var(--wine3)}.client p{font-size:.95rem}
+.client dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;text-align:left;font-size:.9rem;border-top:1px solid var(--line);padding-top:10px}dt{color:var(--mute)}dd{margin:0;font-weight:600}.client.big{max-width:440px;margin:auto}.won{display:grid;gap:14px;text-align:center}.won>.eye{color:var(--gold2);font-size:1.1rem}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.two.w{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.two.j{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.order{margin:0;padding:0;list-style:none;counter-reset:o;display:grid;gap:4px}.order li{counter-increment:o;padding:7px 12px;border-radius:8px;display:flex;gap:10px;align-items:baseline}.order li:before{content:counter(o);font-family:var(--fn);color:var(--gold3)}.order li.on{background:var(--plate);font-weight:700;color:#33100a}.order li.on:before{color:#33100a}.order li.past{opacity:.5}.order small{margin-left:auto;color:inherit}
+.hello{text-align:center;color:#f0dcc6;padding:12vh 20px;display:grid;gap:10px}.hello h2{font-size:2.8rem;color:var(--gold2)}.hello p{font-size:1.15rem}
+.planlay{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}.planlay aside{display:grid;gap:12px}.planlay aside .btn{color:var(--gold2);border-color:var(--gold)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:transparent;border-radius:8px;padding:7px 14px;font-weight:600}.tabs button.on{background:var(--wine3);color:var(--gold2);border-color:var(--wine3)}.tabs.big button,.tabs.people button{color:#f0dcc6;border-color:var(--gold3)}.tabs.big button.on,.tabs.people button.on{background:var(--plate);color:#33100a}.tabs.desk{padding:14px 22px 0;max-width:1380px;margin:auto}.tabs.people button{display:grid;text-align:left;line-height:1.2}.tabs.people small{color:inherit;opacity:.85}
+.fld{display:grid;gap:3px;font-weight:700}.fld small{font-weight:400}.pick{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.pick legend{font-weight:700;margin-bottom:5px}.pick label{border:1px solid var(--line);border-radius:10px;padding:10px 13px;display:grid;gap:2px;justify-items:start;cursor:pointer;background:#fff}.pick label input{position:absolute;opacity:0}.pick label:focus-within{outline:3px solid #2f7dd1}.pick label.on{border-color:var(--wine3);box-shadow:0 0 0 2px var(--wine3)}.pick span:not(.chip){font-size:.88rem;color:var(--mute)}
+.split{display:grid;grid-template-columns:170px 110px 1fr;gap:7px 14px;align-items:center}.split label{font-weight:600}.split input{font-family:var(--fn);text-align:right;padding:5px 9px}.barr{height:10px;border-radius:9px;background:var(--paper2);overflow:hidden}.barr i{display:block;height:100%;background:var(--plate);transition:width .2s}.sum{font-size:1.1rem}
+.cashbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.cashbox div{background:var(--paper2);border-radius:9px;padding:9px 13px;display:grid;font-size:.9rem;align-content:space-between}.cashbox b{font-size:1.2rem}
+.catpage{gap:20px}.catg{display:grid;gap:8px}.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.vend{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;display:grid;gap:5px;align-content:start}.vend.sold{opacity:.55}.vh{display:flex;justify-content:space-between;gap:8px;align-items:start}.vend p{font-size:.88rem;color:var(--mute)}.vp{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.84rem}.vp b{font-size:1.08rem}.vs{font-size:.84rem;font-weight:600;color:var(--wine3)}
+.must{list-style:none;margin:0;padding:0;display:grid;gap:4px}.must li:before{content:"";display:inline-block;width:13px;height:13px;border-radius:4px;border:2px solid #b89a63;margin-right:9px;vertical-align:-1px}.must li.ok{color:var(--good);font-weight:600}.must li.ok:before{background:var(--good);border-color:var(--good)}
+.alerts,.feed{margin:0;padding:0;list-style:none;display:grid;gap:6px}.alerts li{padding:8px 12px;border-radius:8px;background:var(--paper2)}.alerts .good{background:var(--goodb)}.alerts .bad{background:var(--badb)}.alerts .warn{background:var(--warnb)}.feed li{padding:3px 0 3px 14px;position:relative}.feed li:before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:9px;background:var(--gold)}.feed .f-bounce,.feed .f-sold{color:var(--bad);font-weight:600}
+.ask{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.ask label{display:grid;font-weight:600;gap:3px}.who{display:inline-grid;border-radius:7px;padding:2px 9px;margin:0 6px 4px 0;font-weight:600;background:var(--paper2)}.who small{color:inherit;font-weight:400}
+.flash{max-width:900px;margin:0 auto;background:linear-gradient(180deg,var(--paper),#fdf0d9);border:2px solid var(--gold);border-radius:16px;padding:24px 28px;display:grid;gap:15px;box-shadow:0 20px 50px rgba(10,0,4,.5)}.fh{display:flex;justify-content:space-between;align-items:center}.flash h2{font-size:2.1rem;color:var(--wine3)}.imp{font-size:1.12rem}.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:38px 1fr auto;gap:14px;align-items:center;text-align:left;background:#fff;border:1.5px solid #c9ab74;border-radius:12px;padding:13px 16px;font-size:1.06rem;transition:border-color .12s,background .12s}.opt i{font:400 1.25rem var(--fd);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--paper2)}.opt small{display:block}.opt:hover:not(:disabled){border-color:var(--wine3)}.opt.on{border-color:var(--wine3);background:#fdeccb;box-shadow:0 0 0 2px var(--wine3)}.opt.on i{background:var(--wine3);color:var(--gold2)}
+.start .row label{min-width:240px;flex:1}.talks{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px;align-items:start}.talk header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:9px}.talk header small{display:block}.ta{text-align:right}.talk.ag{border-width:2px}.collect{background:var(--wine3);color:#f5e2cc;border-radius:10px;padding:12px 15px;display:grid;gap:5px}.collect>b{font-size:1.9rem;color:var(--gold2)}.collect .row{align-items:stretch}.collect input{width:130px;color:var(--ink)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 12px}.offs,.why{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.offs button,.why button{border:1px solid #c9ab74;background:#fff;border-radius:8px;padding:7px 12px;font-weight:600}.offs .on,.why .on{background:var(--wine3);color:var(--gold2);border-color:var(--wine3)}.offs label{display:flex;align-items:center;gap:7px;font-size:.88rem;margin-left:auto}.offs input{width:92px;padding:6px 8px}summary{cursor:pointer;font-weight:600;color:var(--wine3)}.why{margin-top:8px}
+.bank{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.bank>div{display:grid;gap:18px}.bank>div>.mute{color:#ecd9c4}.req{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #efdfc1}.req>div{flex:1}.req small{display:block}.req .clock{font-size:1.2rem;font-weight:600}
+.marks{display:grid;gap:14px}.mark{display:flex;justify-content:space-between;gap:12px;align-items:center}.mark label{display:grid;font-weight:600;line-height:1.25}.mark small{font-weight:400}.step{display:flex;align-items:center;gap:8px;white-space:nowrap}.step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--gold3);background:var(--plate);font-size:1.4rem;font-weight:700;line-height:1}.step b{min-width:42px;text-align:center;font-size:1.3rem}.step span{color:var(--mute);width:44px}.score{font-size:2.4rem;color:var(--gold2)}.score small{color:#ecd9c4;font:400 1rem var(--fb)}.jt .btn{color:var(--gold2);border-color:var(--gold)}
+.deskgrid{display:grid;grid-template-columns:190px minmax(0,1fr) 300px;gap:18px;align-items:start}.deskgrid aside{display:grid;gap:14px}.stages{list-style:none;margin:0;padding:0;display:grid;gap:3px}.stages li{display:flex;justify-content:space-between;gap:8px;padding:8px 13px;border-radius:8px;color:#ecd9c4}.stages small{color:inherit;opacity:.8}.stages .on{background:var(--plate);color:#33100a}.stages .past{opacity:.55}.stage{gap:16px;padding:24px 26px}.stage h2{font-size:2.1rem;color:var(--wine3)}
+.ctl{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--paper2);border-radius:10px;padding:11px 16px}.ctl>div:first-child{display:grid}.now{display:grid;gap:12px}.now h3{font-size:2rem}.now>label{display:grid;gap:4px;font-weight:600;max-width:340px}.steps{margin:0;padding-left:22px;display:grid;gap:5px}.steps .ok{color:var(--good)}.sx{overflow-x:auto}.grid td small{display:block;line-height:1.2;margin-bottom:3px}
+.names{display:grid;grid-template-columns:1fr auto;gap:7px 14px;align-items:center}.names label{display:flex;gap:10px;align-items:center}.code{letter-spacing:.14em}.file{display:grid;gap:5px;font-weight:600}a{color:var(--wine3)}
+.scr{padding:22px 34px;min-height:calc(100vh - 78px);display:grid;align-content:center;gap:26px;color:#f3e3cf}.stg{font:400 1.35rem var(--fd)}.sbig{text-align:center;display:grid;gap:14px;justify-items:center;position:relative}.sbig h1,.fscreen h1{font-size:clamp(3rem,8.4vw,8rem);color:var(--gold2);text-shadow:0 2px 0 #7d5312,0 12px 34px rgba(0,0,0,.5)}.sbig p{font-size:clamp(1.2rem,2.2vw,2.1rem);max-width:32ch}.sbig .eye,.fscreen .eye{font-size:clamp(1rem,1.6vw,1.6rem)}
+.mega{font-size:clamp(5rem,14vw,13rem);font-weight:600;line-height:1;color:#fff7e2}.mandala{position:absolute;z-index:-1;width:min(82vh,82vw);top:50%;left:50%;translate:-50% -50%;fill:none;stroke:var(--gold);stroke-width:.5;opacity:.3;animation:turn 120s linear infinite}@keyframes turn{to{rotate:360deg}}
+.shead{display:flex;justify-content:space-between;align-items:center}.shead h1{font-size:clamp(2.2rem,4.6vw,4.4rem);color:var(--gold2)}.shead .huge{font-size:clamp(3rem,6vw,6rem);color:#fff7e2}.duo{display:grid;grid-template-columns:1fr 330px;gap:30px;align-items:center}.duo .order{font-size:1.4rem}
+body[data-v=screen] .client{color:var(--ink);font-size:1.12rem}.seats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.seat{border:1px solid var(--gold3);border-radius:10px;padding:8px 18px;font-size:1.3rem;opacity:.65}.seat.on{background:var(--plate);color:#33100a;opacity:1;font-weight:700}.dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold)}.dot.on{background:var(--plate)}
+.mkt{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:start}.mkt section{display:grid;gap:10px}.mkt h3{font-size:1.6rem;color:var(--gold2)}.mv{border:1px solid var(--gold3);border-radius:12px;padding:13px 15px;background:linear-gradient(180deg,#5b1029,#380818);display:grid;gap:6px;min-height:104px;align-content:start}.mv b{font-size:1.22rem;line-height:1.15;color:#fff3d8}.mv small{color:#ecd3ba;font-size:1.02rem}.mv.hot{border-color:#ff8a3c;box-shadow:0 0 0 2px #ff8a3c}.mv.hot small{color:#ffc08f;font-weight:700}.mv.full{background:var(--plate)}.mv.full b,.mv.full small{color:#33100a}.dots{display:flex;gap:6px}.dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--gold)}.dots i.on{background:var(--gold2)}.mv.full .dots i{border-color:#6b430b;background:#6b430b}
+.ticks{display:grid;gap:5px;font-size:1.3rem;border-top:1px solid var(--gold3);padding-top:14px}.ticks span:first-child{color:#fff;font-weight:700}.ticks span:nth-child(n+3){opacity:.65}.ticks .f-bounce{color:#ffab9c}
+.fscreen{text-align:center;display:grid;gap:22px;justify-items:center}.fscreen h1{font-size:clamp(2.6rem,6vw,5.8rem);max-width:20ch}.fscreen p{font-size:1.4rem}.mega.low{color:#ff8a5c}
+.board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,1fr);gap:12px 26px}.board li{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:16px;border:1px solid var(--gold3);border-radius:12px;padding:10px 20px;min-height:78px;opacity:.45}.board b{font:400 2.3rem var(--fd);color:var(--gold)}.board span{font-size:2rem;font-weight:700}.board em{font:600 1.8rem var(--fn)}.board li.on{opacity:1;background:linear-gradient(180deg,#5b1029,#380818)}.board li.new{animation:up .5s}.board.sm li{min-height:54px;padding:4px 18px}.board.sm span{font-size:1.4rem}.board.sm em,.board.sm b{font-size:1.4rem}.board.sm li:first-child{background:var(--plate);color:#33100a}.board.sm li:first-child b{color:#33100a}
+.fs{position:fixed;right:14px;bottom:12px;background:rgba(20,2,8,.6);color:var(--gold2);border:1px solid var(--gold3);border-radius:8px;padding:5px 13px;opacity:.6}:fullscreen .fs{display:none}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:#1c040c;color:#fff3d8;border:1px solid var(--gold);border-radius:10px;padding:11px 22px;font-weight:600;transition:transform .25s;z-index:9;max-width:92vw}#toast.on{transform:translate(-50%,0)}#toast.bad{background:var(--bad)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes rise{from{transform:translateY(10px)}}body.enter main{animation:rise .3s ease-out}
+@media(max-width:1000px){.two,.two.w,.two.j,.bank,.planlay,.deskgrid,.duo{grid-template-columns:minmax(0,1fr)}.clients.c4,.clients.c2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.mkt{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:640px){.card>.t,.card .sx>.t{display:block;overflow-x:auto}.t{font-size:.86rem}.t th,.t td{padding:6px 5px}.req{flex-wrap:wrap}.mark{flex-wrap:wrap}.talk header{flex-wrap:wrap}.offs input{width:84px}.collect input{width:110px}.top{padding:8px 12px;gap:10px;flex-wrap:wrap}.plate{order:5}.plate img{height:16px}.wrap{padding:12px 12px 60px}.strip{padding:8px 14px;gap:18px}.pick,.g2{grid-template-columns:1fr}.split{grid-template-columns:120px 1fr}.barr{display:none}.talks{grid-template-columns:minmax(0,1fr)}.opt{grid-template-columns:34px 1fr}.opt b{grid-column:2}.flash{padding:16px}.flash h2{font-size:1.55rem}.card{padding:14px}.offs label{margin-left:0}.start .row label{min-width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDVxHfnc647rUx29pOzzP_g3qvVNDz_mMw",
+  authDomain: "sabotage-auction.firebaseapp.com",
+  databaseURL: "https://sabotage-auction-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "sabotage-auction",
+  appId: "1:181839820418:web:d8d5d8a97cb9fd3c1ba69b"
+};
+</script>
+<script type="module">
+const cfg = window.FIREBASE_CONFIG || {};
+const ready = cfg.apiKey && !/PASTE/.test(cfg.apiKey) && cfg.databaseURL && !/PASTE/.test(cfg.databaseURL);
+if (ready) {
+  try {
+    const V = "10.12.2";
+    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const dbm = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`);
+    const am = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+    const app = initializeApp(cfg);
+    window.FB = { db: dbm.getDatabase(app), auth: am.getAuth(app),
+      ref: dbm.ref, onValue: dbm.onValue, off: dbm.off, get: dbm.get, set: dbm.set, remove: dbm.remove,
+      runTransaction: dbm.runTransaction, signInAnonymously: am.signInAnonymously,
+      onAuthStateChanged: am.onAuthStateChanged };
+  } catch (e) { window.FB_ERROR = String((e && e.message) || e); }
+}
+window.FB_READY = true;
+window.dispatchEvent(new Event("fb-ready"));
+</script>
+<!-- every public number of the round: clients, vendors, bank rules, timings, marks. The rule sheet builder reads this block. -->
+<script id="game" type="application/json">
+{
+"bank":{"budget":30,"loanMax":6,"loanRate":0.10,"odMax":3,"odRate":0.15,"bounce":0.05,"advance":0.25,"clearMin":5,"clearMax":8},
+"time":{"study":30,"talk":2,"qa":3,"alloc":8,"plan":20,"market":60,"break":10,"flash":100,"gap":12,"explain":5,"explainQa":3,"turn":3,"judge":15},
+"cats":[
+{"id":"venue","name":"Venue","live":1,"stall":"venue"},
+{"id":"decor","name":"Decor","live":1,"stall":"venue"},
+{"id":"food","name":"Catering","live":1,"stall":"food"},
+{"id":"photo","name":"Photo and video","live":1,"stall":"photo"},
+{"id":"music","name":"Music","live":1,"stall":"music"},
+{"id":"hotel","name":"Hotel rooms","live":0},
+{"id":"cars","name":"Transport","live":0},
+{"id":"staff","name":"Staff and security","live":0}],
+"stalls":[
+{"id":"venue","name":"Venue and Decor","who":"Shanna"},
+{"id":"food","name":"Catering","who":"Yash"},
+{"id":"photo","name":"Photo and Video","who":"Arnav"},
+{"id":"music","name":"Music and Entertainment","who":"Akshay"}],
+"vendors":[
+{"id":"palace","cat":"venue","cls":"Top","name":"Heritage Palace","what":"Hall and lawn, seats 600. Indoor hall if it rains.","price":8,"cap":600,"slots":1,"rel":"High","tags":["heritage","indoor"]},
+{"id":"haveli","cat":"venue","cls":"Top","name":"Haveli Courtyard","what":"Old haveli, seats 350. Partly covered.","price":6.5,"cap":350,"slots":1,"rel":"Medium","tags":["heritage"]},
+{"id":"banquet","cat":"venue","cls":"Mid","name":"Grand Banquet and Lawn","what":"Seats 500. Indoor hall if it rains.","price":5,"cap":500,"slots":2,"rel":"High","tags":["indoor"]},
+{"id":"ecofarm","cat":"venue","cls":"Mid","name":"Eco Farm Retreat","what":"Green venue, seats 350. Partly covered.","price":4.5,"cap":350,"slots":2,"rel":"Medium","tags":["eco"]},
+{"id":"lawn","cat":"venue","cls":"Basic","name":"Open Community Lawn","what":"Seats 700. Fully outdoor.","price":2.5,"cap":700,"slots":0,"rel":"Low","tags":["open"]},
+{"id":"floral","cat":"decor","cls":"Top","name":"Luxury Floral and Lighting","what":"Fresh flowers, full lighting design.","price":5,"slots":2,"rel":"High","tags":["premium"]},
+{"id":"natural","cat":"decor","cls":"Mid","name":"Themed Natural Decor","what":"Reusable, natural materials.","price":3,"slots":3,"rel":"High","tags":["eco"]},
+{"id":"simple","cat":"decor","cls":"Basic","name":"Simple Decor","what":"Stage, entry gate and basic lights.","price":1.5,"slots":0,"rel":"Medium","tags":[]},
+{"id":"rasoi","cat":"food","cls":"Top","name":"Royal Rasoi","what":"Large royal menu, live counters.","plate":1000,"slots":2,"rel":"High","tags":[]},
+{"id":"seasonal","cat":"food","cls":"Mid","name":"Seasonal Kitchen","what":"Local seasonal menu, no plastic.","plate":750,"slots":4,"rel":"Medium","tags":["eco"]},
+{"id":"bhoj","cat":"food","cls":"Basic","name":"Budget Bhoj","what":"Simple menu on disposable plates.","plate":500,"slots":0,"rel":"Low","tags":["plastic"]},
+{"id":"cine","cat":"photo","cls":"Top","name":"Cinematic Film Team","what":"Film, drone, photos, plus a social media team.","price":3,"slots":2,"rel":"High","tags":["social"]},
+{"id":"photo2","cat":"photo","cls":"Mid","name":"Photo, Video and E-invites","what":"Two person crew, paperless invites.","price":1.5,"slots":3,"rel":"High","tags":["eco"]},
+{"id":"solo","cat":"photo","cls":"Basic","name":"Single Photographer","what":"One photographer, printed cards.","price":0.6,"slots":0,"rel":"Medium","tags":[]},
+{"id":"celeb","cat":"music","cls":"Top","name":"Celebrity Singer","what":"A film playback star for the Sangeet.","price":8,"slots":1,"rel":"Medium","tags":["celeb"]},
+{"id":"reality","cat":"music","cls":"Top","name":"Reality Show Star","what":"A TV singing show winner.","price":6,"slots":1,"rel":"Medium","tags":["celeb"]},
+{"id":"band","cat":"music","cls":"Mid","name":"Live Band and DJ","what":"Five piece band, then a DJ.","price":2.5,"slots":3,"rel":"High","tags":[]},
+{"id":"dj","cat":"music","cls":"Basic","name":"Local DJ","what":"One DJ with speakers.","price":0.75,"slots":0,"rel":"Low","tags":[]},
+{"id":"h5","cat":"hotel","cls":"Top","name":"5 star hotel","what":"₹12,000 a guest for 2 nights","room":12000,"slots":0,"rel":"High","tags":[]},
+{"id":"h3","cat":"hotel","cls":"Mid","name":"3 star hotel","what":"₹6,000 a guest for 2 nights","room":6000,"slots":0,"rel":"High","tags":[]},
+{"id":"hg","cat":"hotel","cls":"Basic","name":"Guest house","what":"₹3,000 a guest for 2 nights","room":3000,"slots":0,"rel":"Medium","tags":[]},
+{"id":"lux","cat":"cars","cls":"Top","name":"Luxury car fleet","what":"Chauffeur cars for the family and guests","price":2,"slots":0,"rel":"High","tags":[]},
+{"id":"ev","cat":"cars","cls":"Mid","name":"Electric shuttles","what":"Shared electric buses","price":1.2,"slots":0,"rel":"High","tags":["eco"]},
+{"id":"cabs","cat":"cars","cls":"Basic","name":"Local cabs","what":"Hired by the trip","price":0.6,"slots":0,"rel":"Low","tags":[]},
+{"id":"s40","cat":"staff","cls":"Top","name":"40 trained staff and 8 guards","what":"Fully trained crew","price":2,"slots":0,"rel":"High","tags":[]},
+{"id":"s25","cat":"staff","cls":"Mid","name":"25 staff and 4 guards","what":"Part trained crew","price":1.2,"slots":0,"rel":"Medium","tags":[]},
+{"id":"s15","cat":"staff","cls":"Basic","name":"15 freelancers and 2 guards","what":"Hired for the day","price":0.6,"slots":0,"rel":"Low","tags":[]}],
+"clients":[
+{"id":"C1","name":"The Royal Affair","tag":"Luxury","city":"Jaipur","guests":250,"out":100,"upfront":6,"extra":0,
+ "about":"An old Jaipur business family. They want every photo to look royal, and they notice small details.",
+ "must":[{"id":"heritage","text":"A heritage venue"},{"id":"premium","text":"Luxury decor"}],"prio":["Decor","Venue","Guest comfort"]},
+{"id":"C2","name":"The Grand Gathering","tag":"Scale","city":"Indore","guests":500,"out":150,"upfront":0,"extra":0.6,
+ "about":"A big joint family from Indore that has invited everyone they know. Good food and no long queues matter most.",
+ "must":[{"id":"seats","text":"A venue that seats all 500 guests"},{"id":"goodfood","text":"A Mid or Top caterer"}],"prio":["Food","Smooth guest flow","Venue"]},
+{"id":"C3","name":"Green Vows","tag":"Sustainable","city":"Mysuru","guests":300,"out":90,"upfront":0,"extra":0.6,
+ "about":"A young couple from Mysuru who run a climate startup. They would cut a function before they waste anything.",
+ "must":[{"id":"eco4","text":"Eco vendors in at least 4 categories"},{"id":"noplastic","text":"No disposable plates"}],"prio":["Sustainability","Guest experience","Food"]},
+{"id":"C4","name":"Star Night","tag":"Entertainment","city":"Goa","guests":300,"out":90,"upfront":3,"extra":0.3,
+ "about":"A Goa couple who met at a concert. The Sangeet is the main event and the film of it must be great.",
+ "must":[{"id":"celeb","text":"A celebrity performer at the Sangeet"},{"id":"film","text":"A photo and video crew (Mid or Top)"}],"prio":["Entertainment","Wedding film","Guest experience"]}],
+"marks":[
+{"id":"p1","part":"Pitch","name":"Understands the client","max":5},
+{"id":"p2","part":"Pitch","name":"Idea for the wedding","max":5},
+{"id":"p3","part":"Pitch","name":"Answers to questions","max":5},
+{"id":"w1","part":"Plan","name":"Must haves and priorities","max":5},
+{"id":"w2","part":"Plan","name":"Budget split and buffer","max":5},
+{"id":"w3","part":"Plan","name":"Cash plan","max":5},
+{"id":"m1","part":"Market","name":"Must haves delivered","max":8,"auto":1},
+{"id":"m2","part":"Market","name":"Deals fit the client","max":6},
+{"id":"m3","part":"Market","name":"Bargaining and price","max":6},
+{"id":"f1","part":"Flashes","name":"Decisions","max":20,"auto":1},
+{"id":"f2","part":"Flashes","name":"Explanation","max":10},
+{"id":"b1","part":"Money","name":"Closing balance","max":10,"auto":1},
+{"id":"b2","part":"Money","name":"Cost of borrowing","max":5,"auto":1},
+{"id":"b3","part":"Money","name":"Cheques","max":5,"auto":1}]
+}
+</script>
+<script>
+"use strict";
+const G=JSON.parse(document.getElementById("game").textContent);
+/* ================= GAME RULES (no screen code here; the test file runs this part on its own) ================= */
+const EN=(function(){
+"use strict";
+const NP=8, B=G.bank, T=G.time;
+const r2=x=>Math.round((+x||0)*100+(x<0?-1e-7:1e-7))/100;
+const V={},C={},CAT={};G.vendors.forEach(v=>V[v.id]=v);G.clients.forEach(c=>C[c.id]=c);G.cats.forEach(c=>CAT[c.id]=c);
+const LIVE=G.cats.filter(c=>c.live).map(c=>c.id),FIXED=G.cats.filter(c=>!c.live).map(c=>c.id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const PHASES=["lobby","study","pitch","alloc","plan","market","settle","flash","explain","final"];
+const HOLDS=["cheque","clearing","booked"];           /* a deal in one of these states holds a slot */
+const OPEN=["talk","agreed"];
+
+function fresh(){return{v:1,rev:0,phase:"lobby",clock:null,
+  players:Array.from({length:NP},(_,i)=>({name:"Player "+(i+1),code:"",client:null,want:null})),
+  run:null,plans:{},deals:[],cheques:[],led:{},loan:{},od:{},low:{},alerts:{},reqDone:{},
+  fl:{i:-1,order:[],openAt:0,closeAt:0,res:{},plus:0,auto:true,nIn:0},settled:false,closed:false,paidUp:false,
+  marks:{},feed:[],ann:null,snd:true,sfx:null,reveal:0,n:1};}
+
+/* ---- prices ---- */
+function price(vid,cid){const v=V[vid],c=C[cid];if(!v||!c)return 0;
+  if(v.plate)return r2(v.plate*3*c.guests/1e5);if(v.room)return r2(v.room*c.out/1e5);return v.price;}
+const adv=p=>r2(p*B.advance);
+const needsCheque=vid=>V[vid].cls!=="Basic";
+
+/* ---- bank ---- */
+function bal(m,p){return r2((m.led[p]||[]).reduce((t,e)=>t+e.a,0));}
+function post(m,p,a,note,t){(m.led[p]=m.led[p]||[]).push({a:r2(a),n:note,t});const b=bal(m,p);if(b<(m.low[p]||0))m.low[p]=b;return b;}
+const odUsed=(m,p)=>r2(Math.max(0,-(m.low[p]||0)));
+const loanOf=(m,p)=>r2(m.loan[p]||0);
+const interest=(m,p)=>r2(loanOf(m,p)*B.loanRate);
+const odFee=(m,p)=>r2(odUsed(m,p)*B.odRate);
+function feed(m,t,x,k){m.feed.unshift({t,x,k:k||""});m.feed=m.feed.slice(0,60);}
+function alertTo(m,p,t,x,k){(m.alerts[p]=m.alerts[p]||[]).unshift({t,x,k:k||""});m.alerts[p]=m.alerts[p].slice(0,12);}
+const nm=(m,p)=>m.players[p].name;
+function giveLoan(m,p,a,t){a=r2(a);if(!(a>0))return "Enter an amount.";if(m.closed)return "The bank is closed for loans.";
+  if(loanOf(m,p)+a>B.loanMax+1e-9)return "Over the limit. "+nm(m,p)+" can borrow ₹"+r2(B.loanMax-loanOf(m,p))+" lakh more.";
+  m.loan[p]=r2(loanOf(m,p)+a);post(m,p,a,"Loan from the bank",t);feed(m,t,nm(m,p)+" took a bank loan","bank");alertTo(m,p,t,"Your loan of ₹"+a+" lakh is in your account.","good");}
+function giveOd(m,p,t){if(m.od[p])return "Already approved.";m.od[p]=true;feed(m,t,nm(m,p)+" got an overdraft","bank");
+  alertTo(m,p,t,"Your overdraft is approved. Your account can go down to minus ₹"+B.odMax+" lakh.","good");}
+
+/* ---- deals ---- */
+const dealsOf=(m,p)=>m.deals.filter(d=>d.p===p);
+const held=(m,p,cat)=>m.deals.find(d=>d.p===p&&V[d.v].cat===cat&&HOLDS.includes(d.s));
+function slotsLeft(m,vid){const v=V[vid];if(!v.slots)return Infinity;return v.slots-m.deals.filter(d=>d.v===vid&&HOLDS.includes(d.s)).length;}
+function vendorFor(m,p,cat){if(CAT[cat].live){const d=held(m,p,cat);return d?d.v:null;}const pl=m.plans[p];return (pl&&pl.pick&&pl.pick[cat])||null;}
+function costOf(m,p,cat){const c=m.players[p].client;if(CAT[cat].live){const d=held(m,p,cat);return d?d.price:0;}const v=vendorFor(m,p,cat);return v&&c?price(v,c):0;}
+function committed(m,p){return r2(G.cats.reduce((t,c)=>t+costOf(m,p,c.id),0));}
+function cheapest(cat,cid){return Math.min(...G.vendors.filter(v=>v.cat===cat&&!v.slots).map(v=>price(v.id,cid)));}
+/* the most a player may agree to in this category and still afford a basic vendor in every open one */
+function roomFor(m,p,cat){const cid=m.players[p].client;let keep=0;
+  for(const c of G.cats){if(c.id===cat)continue;const x=costOf(m,p,c.id);keep+=x||cheapest(c.id,cid);}
+  return r2(B.budget-keep);}
+function dealById(m,id){return m.deals.find(d=>d.id===id);}
+function talk(m,p,vid,t){const cid=m.players[p].client;if(!cid)return nm(m,p)+" has no client yet.";
+  if(m.phase!=="market")return "The market is not open.";
+  const cat=V[vid].cat;if(held(m,p,cat))return nm(m,p)+" already has a "+CAT[cat].name.toLowerCase()+" deal.";
+  if(slotsLeft(m,vid)<=0)return V[vid].name+" is fully booked.";
+  const ex=m.deals.find(d=>d.p===p&&d.v===vid&&OPEN.includes(d.s));if(ex)return "Already open below.";
+  m.deals.push({id:"d"+(m.n++),p,v:vid,s:"talk",list:price(vid,cid),price:null,why:[],t});}
+function agree(m,id,pr,why,floor,t){const d=dealById(m,id);if(!d||!OPEN.includes(d.s))return "This deal is closed.";
+  pr=r2(pr);if(!(pr>0))return "Enter a price.";
+  const min=r2(d.list*(1-(floor||0)/100));if(pr<min-0.005)return "Too low. The lowest price is ₹"+min+" lakh.";
+  if(slotsLeft(m,d.v)<=0)return V[d.v].name+" is fully booked.";
+  const cat=V[d.v].cat;if(held(m,d.p,cat))return nm(m,d.p)+" already has a "+CAT[cat].name.toLowerCase()+" deal.";
+  const room=roomFor(m,d.p,cat);if(pr>room+1e-9)return "Over budget. "+nm(m,d.p)+" can go up to ₹"+room+" lakh here and still pay for the rest of the wedding.";
+  d.s="agreed";d.price=pr;d.why=why||[];d.t=t;
+  if(!needsCheque(d.v)){lock(m,d,"booked",t);alertTo(m,d.p,t,"Booked: "+V[d.v].name+" at ₹"+pr+" lakh. No advance needed.","good");feed(m,t,nm(m,d.p)+" booked "+V[d.v].name,"deal");return;}
+  feed(m,t,nm(m,d.p)+" agreed a price with "+V[d.v].name+". No cheque yet.","");
+  alertTo(m,d.p,t,"Price agreed with "+V[d.v].name+": ₹"+pr+" lakh. Hand over a cheque for ₹"+adv(pr)+" lakh to lock it.","warn");
+  /* tell anyone who agreed less, without the number */
+  const left=slotsLeft(m,d.v),riv=m.deals.filter(x=>x.v===d.v&&x.s==="agreed");
+  if(riv.length>left)riv.forEach(x=>{if(x!==d&&x.price<pr)alertTo(m,x.p,t,"Someone is ready to pay more for "+V[d.v].name+". Raise your price or bring your cheque now.","bad");});}
+function lock(m,d,s,t){d.s=s;d.t=t;
+  if(slotsLeft(m,d.v)<=0){m.deals.forEach(x=>{if(x!==d&&x.v===d.v&&OPEN.includes(x.s)){x.s="lost";alertTo(m,x.p,t,V[d.v].name+" is gone. Someone else signed first.","bad");}});
+    if(V[d.v].slots)feed(m,t,V[d.v].name+" is fully booked","sold");}
+  /* one deal per category: drop this player's other open talks in it */
+  m.deals.forEach(x=>{if(x!==d&&x.p===d.p&&V[x.v].cat===V[d.v].cat&&OPEN.includes(x.s))x.s="dropped";});}
+function takeCheque(m,id,no,t){const d=dealById(m,id);if(d&&d.s==="lost")return V[d.v].name+" is gone. Someone else signed first.";if(!d||d.s!=="agreed")return "Agree a price first.";
+  if(m.phase!=="market")return "The market is closed.";
+  if(slotsLeft(m,d.v)<=0)return V[d.v].name+" is fully booked.";
+  const cat=V[d.v].cat;if(held(m,d.p,cat))return nm(m,d.p)+" already has a "+CAT[cat].name.toLowerCase()+" deal.";
+  const room=roomFor(m,d.p,cat);if(d.price>room+1e-9)return "Over budget now. "+nm(m,d.p)+" can only go up to ₹"+room+" lakh here.";
+  const q={id:"q"+(m.n++),d:d.id,p:d.p,a:adv(d.price),no:String(no||""),s:"given",t,due:0};m.cheques.push(q);
+  lock(m,d,"cheque",t);feed(m,t,nm(m,d.p)+" signed "+V[d.v].name,"deal");alertTo(m,d.p,t,V[d.v].name+" took your cheque for ₹"+q.a+" lakh. Keep that much in the bank.","good");}
+function dropDeal(m,id,t){const d=dealById(m,id);if(!d||!OPEN.includes(d.s))return "Only open talks can be closed.";d.s="dropped";}
+function deposit(m,qid,t,rnd){const q=m.cheques.find(x=>x.id===qid);if(!q||q.s!=="given")return "This cheque is already in.";
+  q.s="clearing";q.t=t;q.due=t+Math.round((B.clearMin+(B.clearMax-B.clearMin)*rnd)*60000);const d=dealById(m,q.d);d.s="clearing";}
+function clearOne(m,q,t){const d=dealById(m,q.d),b=bal(m,q.p),room=r2(b+(m.od[q.p]?B.odMax:0));
+  if(room+1e-9>=q.a){q.s="cleared";d.s="booked";post(m,q.p,-q.a,"Cheque to "+V[d.v].name,t);alertTo(m,q.p,t,"Your cheque to "+V[d.v].name+" cleared. Booked.","good");feed(m,t,nm(m,q.p)+"'s cheque to "+V[d.v].name+" cleared","bank");}
+  else{q.s="bounced";d.s=m.phase==="market"?"agreed":"lost";const f=r2(q.a*B.bounce);post(m,q.p,-f,"Fine: bounced cheque to "+V[d.v].name,t);
+    alertTo(m,q.p,t,"Your cheque to "+V[d.v].name+" bounced. Fine ₹"+f+" lakh. The vendor is free to sign someone else.","bad");feed(m,t,nm(m,q.p)+"'s cheque to "+V[d.v].name+" bounced","bounce");}
+  q.t=t;}
+function clearDue(m,t,all){let n=0;m.cheques.slice().sort((a,b)=>a.due-b.due).forEach(q=>{if(all&&q.s==="given"){q.s="clearing";q.due=t;}
+  if(q.s==="clearing"&&(all||q.due<=t)){clearOne(m,q,t);n++;}});return n;}
+
+/* ---- must haves ---- */
+function mustOk(m,p,id){const has=(cat,tag)=>{const v=vendorFor(m,p,cat);return !!(v&&V[v].tags.includes(tag));},cl=C[m.players[p].client];
+  const v=c=>{const x=vendorFor(m,p,c);return x?V[x]:null;};
+  switch(id){case "heritage":return has("venue","heritage");case "premium":return has("decor","premium");
+    case "seats":return !!(v("venue")&&v("venue").cap>=cl.guests);case "goodfood":return !!(v("food")&&v("food").cls!=="Basic");
+    case "eco4":return G.cats.filter(c=>has(c.id,"eco")).length>=4;case "noplastic":return !!(v("food")&&!has("food","plastic"));
+    case "celeb":return has("music","celeb");case "film":return !!(v("photo")&&v("photo").cls!=="Basic");}return false;}
+const musts=(m,p)=>{const c=C[m.players[p].client];return c?c.must.map(x=>({text:x.text,ok:mustOk(m,p,x.id)})):[];};
+
+/* ---- stage changes ---- */
+function setPlan(m,p,pl){if(!pl)return;const o={};["one","idea","more","save","how","cashWhy"].forEach(k=>o[k]=String(pl[k]||"").slice(0,600));
+  o.split={};G.cats.concat([{id:"buffer"}]).forEach(c=>o.split[c.id]=r2(Math.max(0,+(pl.split||{})[c.id]||0)));
+  o.pick={};FIXED.forEach(c=>{const v=(pl.pick||{})[c];o.pick[c]=V[v]&&V[v].cat===c?v:null;});o.borrow=r2(pl.borrow);o.at=pl.at||0;o.done=!!pl.done;m.plans[p]=o;}
+function openMarket(m,t){m.players.forEach((pl,p)=>{if(!pl.client)return;if(!m.plans[p])setPlan(m,p,{});
+    FIXED.forEach(c=>{if(!m.plans[p].pick[c]){m.plans[p].pick[c]=G.vendors.find(v=>v.cat===c&&v.cls==="Basic").id;m.plans[p].late=1;}});
+    const c=C[pl.client];if(c.upfront&&!m.paidUp)post(m,p,c.upfront,"First payment from the client",t);});m.paidUp=true;m.phase="market";}
+function settle(m,t){if(m.settled)return "Already settled.";clearDue(m,t,true);
+  m.players.forEach((pl,p)=>{if(!pl.client)return;const c=C[pl.client];
+    m.deals.forEach(d=>{if(d.p===p&&OPEN.includes(d.s))d.s="dropped";});
+    LIVE.forEach(cat=>{if(held(m,p,cat))return;const v=G.vendors.find(x=>x.cat===cat&&x.cls==="Basic");
+      m.deals.push({id:"d"+(m.n++),p,v:v.id,s:"booked",list:price(v.id,c.id),price:price(v.id,c.id),why:[],auto:1,t});
+      alertTo(m,p,t,"You had no "+CAT[cat].name.toLowerCase()+" deal, so you were given "+v.name+" at full price.","bad");});
+    post(m,p,r2(B.budget-c.upfront+c.extra),"Rest of the client's money"+(c.extra?" (with ₹"+c.extra+" lakh for paying late)":""),t);
+    let due=0;LIVE.forEach(cat=>{const d=held(m,p,cat);due+=d.price-(m.cheques.some(q=>q.d===d.id&&q.s==="cleared")?adv(d.price):0);});
+    post(m,p,-due,"Balance paid to your 5 market vendors",t);
+    post(m,p,-FIXED.reduce((s,x)=>s+costOf(m,p,x),0),"Hotel, transport and staff",t);
+    pl.must=musts(m,p);});m.settled=true;feed(m,t,"All vendors are paid","bank");}
+
+/* ---- flashes ---- */
+function amount(x,m,p){if(typeof x==="number")return r2(x);const c=C[m.players[p].client];let a=x.k||0;
+  if(x.pct)for(const k in x.pct)a+=x.pct[k]*costOf(m,p,k);
+  if(x.plates)a+=x.plates*V[vendorFor(m,p,"food")].plate/1e5;if(x.perGuest)a+=x.perGuest*(c.guests+m.fl.plus)/1e5;return r2(a);}
+function match(w,m,p){const c=C[m.players[p].client];if(w.client&&!w.client.includes(c.id))return false;
+  for(const k in (w.tag||{}))if(!V[vendorFor(m,p,k)].tags.includes(w.tag[k]))return false;
+  for(const k in (w.cls||{}))if(!w.cls[k].includes(V[vendorFor(m,p,k)].cls))return false;
+  if(w.over&&V[vendorFor(m,p,"venue")].cap>=c.guests+m.fl.plus+w.over)return false;return true;}
+const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
+const say=a=>"₹"+(Math.abs(a)>=1?r2(Math.abs(a))+" lakh":Math.round(Math.abs(a)*100000).toLocaleString("en-IN"));
+function flashFor(m,p,f){const cs=f.cases.find(c=>match(c.when||{},m,p)),c=C[m.players[p].client],auto=cs.auto?amount(cs.auto.cost,m,p):0,plus=(f.after&&f.after.guests)||0;
+  const order=[0,1,2].sort((a,b)=>hash(f.id+a+"k")-hash(f.id+b+"k"));
+  const impact=cs.impact.replace(/\{(\w+)\}/g,(_,k)=>k==="auto"?say(auto):k==="guests"?c.guests+m.fl.plus:k==="guestsNew"?c.guests+m.fl.plus+plus:k==="plates"?say(amount({plates:100},m,p)):(V[vendorFor(m,p,k)]||{name:k}).name);
+  const room=r2(bal(m,p)-auto+B.odMax);
+  return{id:f.id,title:f.title,impact,auto,autoNote:cs.auto&&cs.auto.note,opts:order.map((i,j)=>{const o=cs.opts[i],a=amount(o[1],m,p);return{i:j,label:o[0],cost:a,r:o[2],why:o[3],ok:a<=0||a<=room+1e-9};})};}
+function closeFlash(m,f,ans,t){m.players.forEach((pl,p)=>{if(!pl.client)return;const F=flashFor(m,p,f),a=ans&&ans[p],o=a==null?null:F.opts.find(x=>x.i===+a&&x.ok);
+    if(F.auto)post(m,p,-F.auto,F.autoNote,t);if(o&&o.cost)post(m,p,-o.cost,"Flash: "+f.title,t);
+    (m.fl.res[p]=m.fl.res[p]||{})[f.id]={i:o?o.i:null,label:o?o.label:"No answer in time",cost:o?o.cost:0,auto:F.auto,r:o?o.r:"N",why:o?o.why:"",impact:F.impact};});
+  if(f.after&&f.after.guests)m.fl.plus+=f.after.guests;}
+
+/* ---- marks ---- */
+const RP={S:2,A:1,W:0,N:0},RN={S:"Strong",A:"Okay",W:"Weak",N:"No answer"};
+function finalBal(m,p){return r2(bal(m,p)-loanOf(m,p)-interest(m,p)-odFee(m,p));}
+function autoMarks(m,p){const o={},pl=m.players[p],c=C[pl.client];if(!c)return o;
+  if(m.settled){const ms=pl.must||musts(m,p);o.m1=ms.reduce((t,x)=>t+(x.ok?8/ms.length:0),0);}
+  const R=m.fl.res[p]||{},ks=Object.keys(R);if(ks.length)o.f1=Math.min(20,ks.reduce((t,k)=>t+RP[R[k].r],0));
+  if(m.phase==="explain"||m.phase==="final"){const b=finalBal(m,p);o.b1=b>3?7:b>=0.5?10:b>=0?7:b>=-1?4:b>=-2?2:0;
+    const net=r2(interest(m,p)+odFee(m,p)-c.extra);o.b2=net<=0?5:net<=0.25?3:net<=0.5?1:0;
+    const n=m.cheques.filter(q=>q.p===p&&q.s==="bounced").length;o.b3=n===0?5:n===1?2:0;}
+  return o;}
+function marksOf(m,p){const a=autoMarks(m,p),j=m.marks[p]||{},o={};let t=0,miss=0;G.marks.forEach(k=>{const v=j[k.id]!=null?+j[k.id]:a[k.id];if(v==null||isNaN(v)){miss++;o[k.id]=null;}else{o[k.id]=Math.min(k.max,Math.max(0,v));t+=o[k.id];}});return{by:o,total:r2(t),miss,auto:a};}
+function mood(m,p){let x=50;const pl=m.players[p];if(pl.must)pl.must.forEach(k=>x+=k.ok?5:-5);const R=m.fl.res[p]||{};Object.values(R).forEach(q=>x+={S:4,A:1,W:-4,N:-5}[q.r]);return Math.max(0,Math.min(100,x));}
+function ranking(m){return m.players.map((pl,p)=>{const k=marksOf(m,p),b=k.by;return{p,name:pl.name,client:pl.client,total:k.total,miss:k.miss,money:(b.b1||0)+(b.b2||0)+(b.b3||0),fl:(b.f1||0)+(b.f2||0),mood:mood(m,p)};})
+  .sort((a,b)=>b.total-a.total||b.fl-a.fl||b.money-a.money||b.mood-a.mood||a.p-b.p);}
+
+/* ---- what each side may see ---- */
+function pubView(m){const o={v:1,rev:m.rev,phase:m.phase,clock:m.clock,players:m.players.map((p,i)=>({name:p.name,client:p.client,in:!!(m.plans[i]&&m.plans[i].done)})),run:m.run,
+    slots:{},deals:m.deals.filter(d=>["talk","agreed","cheque","clearing","booked"].includes(d.s)&&!d.auto).map(d=>({p:d.p,v:d.v,s:d.s})),feed:m.feed.slice(0,30),ann:m.ann,snd:m.snd,sfx:m.sfx,settled:m.settled,closed:m.closed,
+    fl:{i:m.fl.i,n:m.fl.order.length,title:m.fl.title||"",openAt:m.fl.openAt,closeAt:m.fl.closeAt,done:m.fl.done||0,nIn:m.fl.nIn||0}};
+  G.vendors.forEach(v=>{if(v.slots)o.slots[v.id]=slotsLeft(m,v.id);});
+  if(m.phase==="final"&&m.reveal>0){const r=ranking(m);o.final=r.map((x,i)=>i>=r.length-m.reveal?{name:x.name,client:x.client,total:x.total}:null);}
+  return o;}
+function acctView(m,p,script){const pl=m.players[p],R=m.fl.res[p]||{};
+  const o={rev:m.rev,p,client:pl.client,bal:bal(m,p),led:(m.led[p]||[]).slice(-60),loan:loanOf(m,p),od:!!m.od[p],odUsed:odUsed(m,p),fee:r2(interest(m,p)+odFee(m,p)),
+    deals:dealsOf(m,p).filter(d=>d.s!=="dropped").map(d=>({id:d.id,v:d.v,s:d.s,price:d.price,list:d.list,auto:d.auto||0})),cheques:m.cheques.filter(q=>q.p===p).map(q=>({a:q.a,no:q.no,s:q.s,due:q.due,v:dealById(m,q.d).v})),
+    alerts:m.alerts[p]||[],must:pl.client?musts(m,p):[],commit:pl.client?committed(m,p):0,pick:m.plans[p]?m.plans[p].pick:null,req:m.reqDone[p]||{}};
+  const f=script&&m.phase==="flash"&&m.fl.i>=0&&m.fl.order[m.fl.i]&&m.fl.openAt&&script.flashes.find(x=>x.id===m.fl.order[m.fl.i]);
+  if(f&&(m.fl.done||0)<=m.fl.i){const F=flashFor(m,p,f);o.flash={id:F.id,title:F.title,impact:F.impact,auto:F.auto,autoNote:F.autoNote||"",opts:F.opts.map(x=>({i:x.i,label:x.label,cost:x.cost,ok:x.ok}))};}
+  o.res=m.fl.order.filter(k=>R[k]).map(k=>{const q={id:k,title:(script&&(script.flashes.find(x=>x.id===k)||{}).title)||R[k].title||k,label:R[k].label,cost:R[k].cost,auto:R[k].auto};if(m.phase==="final"&&m.reveal>=NP){q.r=R[k].r;q.why=R[k].why;}return q;});
+  if(m.phase==="final"&&m.reveal>=NP){o.marks=marksOf(m,p).by;o.finalBal=finalBal(m,p);}
+  return o;}
+return{NP,V,C,CAT,LIVE,FIXED,PHASES,HOLDS,OPEN,RN,r2,clone,fresh,price,adv,needsCheque,bal,post,odUsed,loanOf,interest,odFee,feed,alertTo,giveLoan,giveOd,dealsOf,held,slotsLeft,vendorFor,costOf,committed,cheapest,roomFor,dealById,
+  talk,agree,takeCheque,dropDeal,deposit,clearDue,musts,setPlan,openMarket,settle,flashFor,closeFlash,finalBal,autoMarks,marksOf,mood,ranking,pubView,acctView,say};
+})();
+/* end of game rules */
+
+/* ================= helpers ================= */
+const NP=EN.NP,V=EN.V,C=EN.C,CAT=EN.CAT,r2=EN.r2;
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const L=x=>(r2(x)<0?"-":"")+"₹"+Math.abs(r2(x)).toLocaleString("en-IN",{maximumFractionDigits:2})+" lakh";
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+let clockOff=0;const now=()=>Date.now()+clockOff;
+const view=()=>(location.hash||"").replace("#","").split("/")[0];
+const PRACTICE=/[?&]practice\b/.test(location.search);
+const base=()=>location.origin==="null"||location.protocol==="file:"?location.href.split("#")[0]:location.origin+location.pathname+(PRACTICE?"?practice":"");
+
+/* ================= data store: Firebase, or this browser only ================= */
+const LKEY="band-baaja-budget-v1";
+let fb=null,mode="",online=false,authProblem="",organiser=false,ready=false;
+let ltree={},lsubs=[],lbc=null;
+function lload(){try{ltree=JSON.parse(localStorage.getItem(LKEY))||{};}catch(e){ltree={};}}
+function lat(p){return p.split("/").reduce((o,k)=>o==null?undefined:o[k],ltree);}
+function lfire(){lsubs.slice().forEach(s=>{const v=lat(s.p),j=JSON.stringify(v===undefined?null:v);if(j!==s.last){s.last=j;s.cb(JSON.parse(j));}});}
+function deny(){const e=new Error("PERMISSION_DENIED");e.code="PERMISSION_DENIED";throw e;}
+function lput(p,val){/* the same checks as the database rules, so practice behaves like the live page */
+  let m=p.match(/^wedding\/in\/([^/]+)\//);if(m&&lat("wedding/live/codes/"+m[1])==null)deny();
+  m=p.match(/^wedding\/in\/[^/]+\/flash\/([^/]+)$/);if(m){const w=lat("wedding/live/win")||{};if(w.f!==m[1]||now()>w.closeAt)deny();}
+  const ks=p.split("/");let o=ltree;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null||typeof o[ks[i]]!=="object")o[ks[i]]={};o=o[ks[i]];}
+  if(val==null)delete o[ks[ks.length-1]];else o[ks[ks.length-1]]=EN.clone(val);
+  localStorage.setItem(LKEY,JSON.stringify(ltree));try{lbc&&lbc.postMessage(1);}catch(e){}setTimeout(lfire,0);}
+const DB={
+  on(p,cb,err){if(mode==="live"){const r=fb.ref(fb.db,p);return fb.onValue(r,s=>cb(s.val()),err||(()=>{}));}
+    const s={p,cb,last:undefined};lsubs.push(s);setTimeout(lfire,0);return()=>{lsubs=lsubs.filter(x=>x!==s);};},
+  async set(p,val){if(mode==="live")return fb.set(fb.ref(fb.db,p),val);lput(p,val);},
+  async tx(p,fn){if(mode==="live"){const r=await fb.runTransaction(fb.ref(fb.db,p),fn,{applyLocally:false});return r.committed;}
+    lload();const v=lat(p),out=fn(v===undefined?null:EN.clone(v));if(out===undefined)return false;lput(p,out);return true;}};
+
+/* ================= shared data ================= */
+let M=null,PUB=null,ACCT=null,IN={},SCRIPT=null,scriptKnown=false,ME=null,acctOff=null;
+const parse=v=>{try{return typeof v==="string"?JSON.parse(v):null;}catch(e){return null;}};
+function build(m){const o={m:JSON.stringify(m),pub:JSON.stringify(EN.pubView(m)),acct:{},codes:{}};
+  m.players.forEach((p,i)=>{if(p.code){o.codes[p.code]=i;o.acct[p.code]=JSON.stringify(EN.acctView(m,i,SCRIPT));}});
+  o.win=m.phase==="flash"&&m.fl.openAt&&(m.fl.done||0)<=m.fl.i?{f:m.fl.order[m.fl.i],closeAt:m.fl.closeAt+1500}:{f:"none",closeAt:0};return o;}
+/* every change an organiser makes goes through here: one safe step, never two people overwriting each other */
+async function act(fn,okMsg){if(!scriptKnown)return say2("Still loading. Try again in a moment.",1);let err="";
+  try{const ok=await DB.tx("wedding/live",cur=>{err="";let m=parse(cur&&cur.m);if(!m)m=cur==null&&M?EN.clone(M):EN.fresh();
+      const r=fn(m,now());if(typeof r==="string"){err=r;return;}if(r===false)return;m.rev++;return build(m);});
+    if(err)say2(err,1);else if(ok&&okMsg)say2(okMsg);return ok&&!err;
+  }catch(e){say2("Not saved: "+((e&&e.code)||(e&&e.message)||e),1);return false;}}
+let toastT=0;
+function say2(t,bad){const d=$("#toast");d.textContent=t;d.className="on"+(bad?" bad":"");clearTimeout(toastT);toastT=setTimeout(()=>{d.className="";},bad?6000:3200);}
+
+async function connect(){
+  if(!PRACTICE){if(!window.FB_READY)await new Promise(r=>{window.addEventListener("fb-ready",r,{once:true});setTimeout(r,12000);});fb=window.FB||null;
+    /* the live page must never fall back to a private copy: say so and try again */
+    if(!fb&&location.protocol.startsWith("http")){paint(`<div class="center"><div class="gate card"><h2>No connection</h2><p>This laptop cannot reach the live round. Check the internet. The page tries again by itself every 10 seconds.</p><button class="btn gold" data-a="reload">Try again now</button></div></div>`,"nofb");setTimeout(()=>location.reload(),10000);return;}}
+  if(fb){mode="live";fb.onValue(fb.ref(fb.db,".info/connected"),s=>{online=s.val()===true;bar();});fb.onValue(fb.ref(fb.db,".info/serverTimeOffset"),s=>{clockOff=+s.val()||0;});}
+  else{mode="local";online=true;lload();try{lbc=new BroadcastChannel(LKEY);lbc.onmessage=()=>{lload();lfire();};}catch(e){}window.addEventListener("storage",e=>{if(e.key===LKEY){lload();lfire();}});}
+  if(mode==="live"){try{await new Promise(res=>{let d=0;fb.onAuthStateChanged(fb.auth,u=>{if(u&&!d){d=1;res();}});fb.signInAnonymously(fb.auth).catch(e=>{authProblem=(e&&e.code)||"auth error";if(!d){d=1;res();}});});
+      const u=fb.auth.currentUser;if(u){const s=await fb.get(fb.ref(fb.db,"organisers/"+u.uid)).catch(()=>null);organiser=!!(s&&s.exists());}}catch(e){authProblem="auth error";}}
+  else organiser=true;
+  DB.on("wedding/live/pub",v=>{PUB=parse(v)||EN.pubView(EN.fresh());ready=true;render();},e=>{ready=true;PUB=PUB||EN.pubView(EN.fresh());say2("Can't read the live data. Check the database rules.",1);render();});
+  try{ME=JSON.parse(sessionStorage.getItem("bbb-me")||localStorage.getItem("bbb-me"));}catch(e){ME=null;}
+  if(ME)watchMe();if(organiser)feeds();render();}
+let fed=false;
+function feeds(){if(fed)return;fed=true;
+  DB.on("wedding/script",v=>{SCRIPT=parse(v);scriptKnown=true;render();},()=>{scriptKnown=true;});
+  DB.on("wedding/live/m",v=>{M=parse(v)||EN.fresh();render();});
+  if(mode==="live")DB.on("wedding/live",()=>{});
+  DB.on("wedding/in",v=>{IN=v||{};render();});}
+function watchMe(){if(acctOff)acctOff();ACCT=null;acctOff=DB.on("wedding/live/acct/"+ME.code,v=>{const a=parse(v);if(a&&ACCT&&a.rev<ACCT.rev)return;ACCT=a;render();},()=>{});}
+async function unlock(pin){const u=fb&&fb.auth.currentUser;if(!u)throw new Error("Still connecting. Try again in a moment.");
+  await fb.set(fb.ref(fb.db,"organisers/"+u.uid),String(pin));organiser=true;feeds();}
+const inOf=p=>{const c=M&&M.players[p].code;return(c&&IN[c])||{};};
+const planOf=p=>parse(inOf(p).plan)||(M.plans[p]||null);
+
+/* ================= clock ================= */
+const left=c=>!c?0:c.run?Math.max(0,c.end-now()):c.left;
+const mkClock=(label,min,t)=>({label,run:true,end:t+min*60000,left:0,len:min*60000});
+const clockTag=(c,cls)=>c?`<span class="clock ${cls||""}" data-end="${c.run?c.end:""}" data-left="${c.left}">${mmss(left(c))}</span>`:"";
+const until=(t,cls)=>`<span class="clock ${cls||""}" data-end="${t}">${mmss(t-now())}</span>`;
+
+/* ================= page shell ================= */
+function brand(right){return `<header class="top"><img class="ath" src="assets/atharva.png" alt="Atharva, TAPMI"><div class="ybl"><span>YOUNG BUSINESS</span><b>LEADER</b></div>
+  <div class="topmid">${right||""}</div><div class="plate"><img src="assets/tapmi.png" alt="TAPMI"><i></i><img src="assets/aacsb.png" alt="AACSB Accredited"><i></i><img src="assets/amba.png" alt="Association of MBAs"><i></i><img src="assets/prme.png" alt="PRME Champion"></div></header><div class="toran"></div>`;}
+function bar(){const b=$("#conn");if(b){b.textContent=mode==="local"?(PRACTICE?"Practice: this computer only":"This computer only"):online?"Live":"Offline, reconnecting";b.className="pill "+(mode==="live"&&!online?"bad":"");}}
+const pill=()=>`<span id="conn" class="pill"></span>`;
+const STAGE={lobby:"Welcome",study:"Stage 1: Meet the clients",pitch:"Stage 1: Client pitch",alloc:"Stage 1: Clients are chosen",plan:"Stage 2: Plan the wedding",market:"Stage 3: The marketplace",settle:"Break and last cheques",flash:"Stage 4: Flashes",explain:"Stage 4: Explain your decisions",final:"Results"};
+let lastHTML="",lastKey="";
+function paint(html,key){/* repaint only when something changed; keep typing, focus and scroll */
+  if(html===lastHTML){bar();return;}const a=document.activeElement,id=a&&a.id,ss=id&&"selectionStart" in a?[a.selectionStart,a.selectionEnd]:null,keep={},sc={};
+  document.querySelectorAll("[data-keep]").forEach(e=>keep[e.id]=e.value);document.querySelectorAll("[data-sc]").forEach(e=>sc[e.dataset.sc]=e.scrollTop);const y=scrollY;
+  $("#app").innerHTML=html;lastHTML=html;
+  if(key===lastKey){for(const k in keep){const e=document.getElementById(k);if(e&&e.hasAttribute("data-keep")&&keep[k]!=="")e.value=keep[k];}
+    document.querySelectorAll("[data-sc]").forEach(e=>{if(sc[e.dataset.sc])e.scrollTop=sc[e.dataset.sc];});scrollTo(0,y);
+    if(id){const e=document.getElementById(id);if(e){e.focus({preventScroll:true});if(ss)try{e.setSelectionRange(ss[0],ss[1]);}catch(x){}}}}
+  else{scrollTo(0,0);document.body.classList.remove("enter");void document.body.offsetWidth;document.body.classList.add("enter");}
+  lastKey=key;bar();}
+let rq=0;
+function render(){if(rq)return;rq=1;Promise.resolve().then(()=>{rq=0;draw();});}
+function draw(){const v=view();document.body.dataset.v=v||"home";
+  if(!ready)return paint(`<div class="center"><div class="gate"><h1>Band Baaja Budget</h1><p>Connecting...</p></div></div>`,"load");
+  if(v==="play")return drawPlay();if(v==="screen")return drawScreen();
+  if(["desk","vendor","bank","judge"].includes(v)){if(!organiser)return paint(brand()+gatePin(v),"pin");if(!M)return paint(brand()+`<div class="center"><p>Loading...</p></div>`,"load2");
+    return {desk:drawDesk,vendor:drawVendor,bank:drawBank,judge:drawJudge}[v]();}
+  drawHome();}
+function gatePin(v){return `<div class="center"><form class="gate card" data-f="pin"><h2>${{desk:"Host desk",vendor:"Vendor stall",bank:"Bank desk",judge:"Judge"}[v]}</h2><p>Enter the organiser PIN once on this device.</p>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="Organiser PIN"><button class="btn gold">Open</button>${authProblem?`<p class="bad">Sign-in problem: ${esc(authProblem)}</p>`:""}</form></div>`;}
+function drawHome(){const it=[["play","Player","Your client, your plan, your bank account and the flashes"],["vendor","Vendor stall","Talk, agree a price, take the cheque"],["bank","Bank desk","Loans, overdrafts, cheques and every account"],["desk","Host desk","Runs the whole round, stage by stage"],["judge","Judge","Mark every stage and see the evidence"],["screen","Projector","The big screen for the hall"]];
+  paint(brand(pill())+`<main class="home"><div class="hero"><span class="eye">Young Business Leader · Day 2</span><h1>Band Baaja Budget</h1><p>Plan a ₹30 lakh wedding. Win the vendors. Survive the twists.</p></div>
+  <div class="doors">${it.map(([h,t,d])=>`<a class="door" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join("")}</div></main>`,"home");}
+
+/* ================= shared pieces ================= */
+const chip=(t,k)=>`<span class="chip ${k||""}">${t}</span>`;
+const cls=v=>chip(v.cls,"c-"+v.cls);
+const DS={talk:"In talks",agreed:"Price agreed",cheque:"Cheque given",clearing:"Cheque clearing",booked:"Booked",lost:"Lost",dropped:"Closed"};
+const dchip=(s,a)=>chip(a?"Given at full price":DS[s],"s-"+s);
+const pn=(m,p)=>esc(m.players[p].name);
+function clientCard(c,big){return `<article class="client ${big?"big":""}"><span class="eye">${c.tag} · ${c.city}</span><h3>${c.name}</h3><p>${c.about}</p>
+  <dl><dt>Guests</dt><dd>${c.guests}, with ${c.out} from out of town</dd><dt>Budget</dt><dd>₹30 lakh</dd>
+  <dt>Must have</dt><dd>${c.must.map(m=>m.text).join("<br>")}</dd><dt>Cares about</dt><dd>${c.prio.join(", ")}</dd>
+  <dt>Pays first</dt><dd>${c.upfront?L(c.upfront)+" before the market":"Nothing before the market"}</dd><dt>Pays later</dt><dd>${L(30-c.upfront+c.extra)} after the market${c.extra?`, including ${L(c.extra)} extra for paying late`:""}</dd></dl></article>`;}
+function catalogue(cid,pub){return G.cats.map(k=>`<section class="catg"><h4>${k.name} ${k.live?`<small>bargain at the stall</small>`:`<small>fixed price, picked in your plan</small>`}</h4><div class="vgrid">${G.vendors.filter(v=>v.cat===k.id).map(v=>{const l=pub&&pub.slots[v.id];
+  return `<div class="vend ${v.slots&&l<=0?"sold":""}"><div class="vh"><b>${v.name}</b>${cls(v)}</div><p>${v.what}${v.plate?` ₹${v.plate} a plate, 3 meals.`:""}</p><div class="vp"><b class="n">${cid?L(EN.price(v.id,cid)):""}</b><span>${v.rel} reliability${v.tags.includes("eco")?" · Eco":""}</span></div>
+  ${k.live?`<div class="vs">${v.slots?(l<=0?"Fully booked":`${l} of ${v.slots} left`):"No limit"} · ${EN.needsCheque(v.id)?"25% advance by cheque":"no advance"}</div>`:""}</div>`;}).join("")}</div></section>`).join("");}
+function statement(led){return led.length?`<table class="t"><thead><tr><th>Entry</th><th class="r">Amount</th><th class="r">Balance</th></tr></thead><tbody>${(()=>{let b=0;return led.map(e=>{b=r2(b+e.a);return `<tr><td>${esc(e.n)}</td><td class="r n ${e.a<0?"neg":"pos"}">${e.a>0?"+":""}${L(e.a)}</td><td class="r n">${L(b)}</td></tr>`;}).reverse().join("");})()}</tbody></table>`:`<p class="mute">Nothing in the account yet.</p>`;}
+const mustList=a=>`<ul class="must">${a.map(x=>`<li class="${x.ok?"ok":""}">${esc(x.text)}</li>`).join("")}</ul>`;
+const feedList=(f,n)=>`<ol class="feed">${f.slice(0,n).map(x=>`<li class="f-${x.k}">${esc(x.x)}</li>`).join("")||"<li>Nothing yet.</li>"}</ol>`;
+
+/* ================= PLAYER ================= */
+const UI={tab:"wed",pt:0,cat:false,stall:null,sel:null,ps:{},judge:0,deskTab:"run",arm:"",armT:0,jt:"marks"};
+let D=null,dKey="";/* the plan being written */
+function draft(){const k="bbb-plan-"+ME.code+"-"+(ACCT&&ACCT.client);if(dKey!==k){dKey=k;try{D=JSON.parse(localStorage.getItem(k));}catch(e){D=null;}
+    if(!D)D={one:"",idea:"",more:"",save:"",how:"",cashWhy:"",split:{},pick:{},borrow:0,done:false,at:0};}return D;}
+let sendT=0;
+function saveDraft(done){D.at=now();if(done!=null)D.done=done;localStorage.setItem(dKey,JSON.stringify(D));clearTimeout(sendT);
+  const go=()=>DB.set("wedding/in/"+ME.code+"/plan",JSON.stringify(D)).then(()=>{if(done)say2("Plan handed in. You can still change it until time is up.");}).catch(()=>say2("Your plan did not reach the desk. It is saved on this device.",1));
+  if(done!=null)go();else sendT=setTimeout(go,700);}
+const splitSum=()=>r2(G.cats.reduce((t,c)=>t+(+D.split[c.id]||0),0)+(+D.split.buffer||0));
+function signIn(){return brand(pill())+`<div class="center"><form class="gate card" data-f="join"><span class="eye">Player</span><h2>Welcome, wedding planner</h2><label>Your name<select id="who" data-keep>${PUB.players.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join("")}</select></label>
+  <label>Your code<input id="code" data-keep autocomplete="off" autocapitalize="characters" maxlength="5" placeholder="5 letters or numbers"></label><button class="btn gold">Enter</button></form></div>`;}
+function drawPlay(){if(!ME)return paint(signIn(),"join");
+  if(!ACCT)return paint(brand(pill())+`<div class="center"><div class="gate card"><h2>Opening your account</h2><p>If this takes more than a few seconds, your code may have changed.</p><button class="btn" data-a="leave">Sign in again</button></div></div>`,"wait");
+  const me=PUB.players[ACCT.p]||{},c=C[ACCT.client],ph=PUB.phase;
+  const strip=`<div class="strip"><div><span>${esc(me.name)}</span><b>${c?c.name:"No client yet"}</b></div>${["market","settle","flash","explain","final"].includes(ph)||ACCT.led.length?`<div><span>In the bank</span><b class="n ${ACCT.bal<0?"neg":""}">${L(ACCT.bal)}</b></div>`:""}
+   ${PUB.clock&&ph!=="flash"?`<div class="r"><span>${esc(PUB.clock.label)}</span><b>${clockTag(PUB.clock)}</b></div>`:""}</div>`;
+  const ann=PUB.ann?`<div class="ann">${esc(PUB.ann.x)}</div>`:"";let b="",key=ph;
+  if(ph==="lobby")b=hello("The round starts soon","Keep this page open. It will change by itself at every stage.");
+  else if(ph==="study")b=`<h2 class="ttl">Meet the four clients</h2><p class="sub">Read about all four in your Client Book, then pick the one you want. You will have 2 minutes to win them, then 3 minutes of questions.</p><div class="clients">${G.clients.map(x=>clientCard(x)).join("")}</div>`;
+  else if(ph==="pitch"){const r=PUB.run||{order:[],cur:0},on=r.order[r.cur]===ACCT.p;b=`<div class="two"><section class="card"><h3>${on?"You are on":"Pitch order"}</h3>${orderList(r)}<p class="mute">2 minutes to pitch, then 3 minutes of questions. Anyone may ask.</p></section><section><div class="clients c2">${G.clients.map(x=>clientCard(x)).join("")}</div></section></div>`;}
+  else if(ph==="alloc")b=c?`<div class="won"><span class="eye">Your client is</span>${clientCard(c,1)}</div>`:hello("The judge is choosing","Your client will appear here.");
+  else if(ph==="plan")b=planForm(c);
+  else if(ph==="market"||ph==="settle")b=marketPlay(c);
+  else if(ph==="flash")b=flashPlay();
+  else if(ph==="explain")b=explainPlay();
+  else b=finalPlay();
+  paint(brand(pill()+`<button class="link" data-a="leave">Sign out</button>`)+strip+ann+`<main class="wrap">${b}</main>`,"play"+key+(ph==="plan"?UI.pt:ph==="flash"?PUB.fl.i:UI.tab));}
+const hello=(t,s)=>`<div class="hello"><h2>${t}</h2><p>${s}</p></div>`;
+const orderList=r=>`<ol class="order">${r.order.map((p,i)=>`<li class="${i<r.cur?"past":i===r.cur?"on":""}">${esc(PUB.players[p].name)}${i===r.cur?`<small>${r.step==="qa"?"Questions":"Speaking"}</small>`:""}</li>`).join("")}</ol>`;
+
+/* ---- plan ---- */
+const ta=(k,l,h,rows)=>`<label class="fld">${l}<small>${h}</small><textarea id="pl_${k}" data-i="plan" data-k="${k}" rows="${rows||3}">${esc(D[k])}</textarea></label>`;
+function planForm(c){draft();if(!c)return hello("You have no client yet","Ask the host.");const t=UI.pt,names=["The idea","Rooms, cars, staff","Budget split","Cash plan"];let b="";
+  if(t===0)b=ta("one","Your client in one line","Who they are and what they care about most",2)+ta("idea","Theme or big idea","What will guests remember?",3)+ta("how","How you will deliver each must have",c.must.map(m=>m.text).join("; "),3)+`<div class="g2">${ta("more","Spend more on","And why",2)}${ta("save","Save on","And why",2)}</div>`;
+  if(t===1)b=`<p class="note">These three have fixed prices and no bargaining. Your choice is final when planning time ends. No choice means the Basic one.</p>`+EN.FIXED.map(k=>`<fieldset class="pick"><legend>${CAT[k].name}</legend>${G.vendors.filter(v=>v.cat===k).map(v=>`<label class="${D.pick[k]===v.id?"on":""}"><input type="radio" name="pk_${k}" id="pk_${v.id}" data-i="pick" data-k="${k}" value="${v.id}" ${D.pick[k]===v.id?"checked":""}><b>${v.name}</b> ${cls(v)}<span>${v.what}${v.tags.includes("eco")?" · Eco":""}</span><b class="n">${L(EN.price(v.id,c.id))}</b></label>`).join("")}</fieldset>`).join("");
+  if(t===2)b=`<p class="note">Set a target for every category. This is your shopping list for the market. The buffer pays for the twists later.</p><div class="split">${G.cats.concat([{id:"buffer",name:"Buffer"}]).map(k=>{const fx=EN.FIXED.includes(k.id),v=D.split[k.id]||"";return `<label for="sp_${k.id}">${k.name}</label><input id="sp_${k.id}" type="number" min="0" step="0.1" inputmode="decimal" data-i="split" data-k="${k.id}" value="${v}" ${fx?"readonly":""} placeholder="0"><span class="barr"><i id="br_${k.id}" style="width:${Math.min(100,(+v||0)/12*100)}%"></i></span>`;}).join("")}</div><div class="sum" id="sum">${sumText()}</div>`;
+  if(t===3)b=`<div class="cashbox"><div><span>${c.name} pays before the market</span><b class="n">${L(c.upfront)}</b></div><div><span>Advances you need, 25% of your market targets</span><b class="n" id="advN">${L(advNeed())}</b></div><div><span>Gap to borrow</span><b class="n" id="gapN">${L(Math.max(0,advNeed()-c.upfront))}</b></div></div>
+    <label class="fld">How much will you borrow? <small>In ₹ lakh. Loan: up to ₹6 lakh, 10% interest. Overdraft: up to ₹3 lakh, 15% on the most you use.</small><input id="pl_borrow" type="number" min="0" max="9" step="0.5" data-i="borrow" value="${D.borrow||""}" placeholder="0"></label>${ta("cashWhy","Your cash plan","How will you keep enough in the bank for every cheque?",4)}<p class="note">This is your plan only. To get the money, ask for the loan in the Bank tab once the market opens.</p>`;
+  return `<div class="planlay"><aside>${clientCard(c)}<button class="btn ghost" data-a="cat">${UI.cat?"Hide":"Show"} the catalogue</button></aside><section class="card"><nav class="tabs">${names.map((n,i)=>`<button class="${i===t?"on":""}" data-a="pt" data-x="${i}">${i+1}. ${n}</button>`).join("")}</nav>${b}
+   <footer class="row"><span class="mute">${D.done?"Handed in. Changes are saved as you type.":"Saved as you type."}</span>${t<3?`<button class="btn gold" data-a="pt" data-x="${t+1}">Next: ${names[t+1]}</button>`:`<button class="btn gold" data-a="handin">${D.done?"Hand in again":"Hand in the plan"}</button>`}</footer></section></div>${UI.cat?`<section class="card catpage">${catalogue(c.id)}</section>`:""}`;}
+const advNeed=()=>r2(EN.LIVE.reduce((t,k)=>t+(+D.split[k]||0),0)*0.25);
+function sumText(){const s=splitSum(),d=r2(30-s);return `<b class="n">${L(s)}</b> of ₹30 lakh <span class="${d===0?"pos":"neg"}">${d===0?"Balanced":d>0?L(d)+" left to place":L(-d)+" too much"}</span>`;}
+
+/* ---- market ---- */
+function marketPlay(c){const t=UI.tab,A=ACCT,st=PUB.phase==="settle";const tabs=[["wed","My wedding"],["cat","Catalogue"],["bank","My bank"],["floor","Market floor"]];let b="";
+  if(t==="wed"){const by=k=>A.deals.filter(d=>V[d.v].cat===k),plan=A.pick||{};
+    b=`<div class="two"><section class="card"><h3>Your vendors</h3><table class="t"><tbody>${G.cats.map(k=>{if(!k.live){const v=V[plan[k.id]];return `<tr><td>${k.name}</td><td>${v?v.name:"Basic one"}</td><td class="r n">${v?L(EN.price(v.id,c.id)):""}</td><td>${dchip("booked")}</td></tr>`;}
+      const ds=by(k.id);if(!ds.length)return `<tr class="open"><td>${k.name}</td><td class="mute">Not started. ${esc(G.stalls.find(s=>s.id===k.stall).name)} stall</td><td></td><td></td></tr>`;return ds.map(d=>`<tr><td>${k.name}</td><td>${V[d.v].name}</td><td class="r n">${d.price?L(d.price):""}</td><td>${dchip(d.s,d.auto)}</td></tr>`).join("");}).join("")}</tbody></table>
+      <div class="cashbox"><div><span>Promised so far</span><b class="n">${L(A.commit)}</b></div><div><span>Left of ₹30 lakh</span><b class="n">${L(30-A.commit)}</b></div></div><h4>Must haves</h4>${mustList(A.must)}</section>
+      <section class="card"><h3>Messages</h3><ol class="alerts">${A.alerts.map(x=>`<li class="${x.k}">${esc(x.x)}</li>`).join("")||"<li>Go to a stall to start your first deal.</li>"}</ol>${st?`<p class="note">The market is closed. The last cheques are clearing. When the bank pays everyone, the rest of your client's money comes in too.</p>`:""}</section></div>`;}
+  if(t==="cat")b=`<section class="card catpage">${catalogue(c.id,PUB)}</section>`;
+  if(t==="bank"){const R=A.req||{},mine=myReq();const wait=mine.filter(q=>!R[q.id]);
+    b=`<div class="two"><section class="card"><h3>Ask the bank</h3>${PUB.closed?`<p class="note">The bank has stopped giving loans.</p>`:`<div class="ask"><label>Loan in ₹ lakh<input id="loanAmt" type="number" min="0.5" max="6" step="0.5" data-keep placeholder="e.g. 3"></label><button class="btn gold" data-a="askloan">Ask for a loan</button></div><p class="mute">You have borrowed ${L(A.loan)} of ₹6 lakh. Interest is 10%, however long you keep it.</p>
+      ${A.od?`<p class="pos">Overdraft approved: your account can go down to minus ₹3 lakh.</p>`:`<button class="btn ghost" data-a="askod">Ask for an overdraft</button><p class="mute">Lets your account go down to minus ₹3 lakh. You pay 15% on the most you use.</p>`}`}
+      ${wait.length?`<p class="note">Waiting for the banker: ${wait.map(q=>q.k==="loan"?"loan of "+L(q.a):"overdraft").join(", ")}</p>`:""}
+      <h4>Your cheques</h4>${A.cheques.length?`<table class="t"><tbody>${A.cheques.map(q=>`<tr><td>${V[q.v].name}</td><td class="r n">${L(q.a)}</td><td>${q.s==="clearing"?`Clearing ${until(q.due)}`:{given:"With the vendor",cleared:"Cleared",bounced:"Bounced"}[q.s]}</td></tr>`).join("")}</tbody></table>`:`<p class="mute">No cheques yet.</p>`}</section><section class="card"><h3>Statement</h3>${statement(A.led)}</section></div>`;}
+  if(t==="floor")b=`<div class="two"><section class="card"><h3>Who is after what</h3>${floorTable()}</section><section class="card"><h3>Latest</h3>${feedList(PUB.feed,18)}</section></div>`;
+  return `<nav class="tabs big">${tabs.map(([k,n])=>`<button class="${k===t?"on":""}" data-a="tab" data-x="${k}">${n}</button>`).join("")}</nav>${A.alerts[0]&&t!=="wed"?`<div class="ann ${A.alerts[0].k}">${esc(A.alerts[0].x)}</div>`:""}${b}`;}
+function floorTable(){return `<table class="t"><thead><tr><th>Vendor</th><th>Slots left</th><th>Players</th></tr></thead><tbody>${G.vendors.filter(v=>v.slots).map(v=>`<tr class="${PUB.slots[v.id]<=0?"soldr":""}"><td>${v.name}</td><td class="n">${PUB.slots[v.id]<=0?"Full":PUB.slots[v.id]+" of "+v.slots}</td><td>${PUB.deals.filter(d=>d.v===v.id).map(d=>`<span class="who s-${d.s}">${esc(PUB.players[d.p].name)}<small>${DS[d.s]}</small></span>`).join("")}</td></tr>`).join("")}</tbody></table>`;}
+const rqKey=()=>"bbb-req-"+ME.code;
+function myReq(){try{return JSON.parse(localStorage.getItem(rqKey()))||[];}catch(e){return [];}}
+async function ask(k,a){const q={id:"r"+now().toString(36),k,a:a||0,t:now()};try{await DB.set("wedding/in/"+ME.code+"/req/"+q.id,JSON.stringify(q));localStorage.setItem(rqKey(),JSON.stringify(myReq().concat(q)));say2("Sent to the banker.");render();}catch(e){say2("Not sent. Go to the bank desk.",1);}}
+
+/* ---- flashes ---- */
+const fKey=id=>"bbb-fl-"+ME.code+"-"+id;
+function flashPlay(){const f=PUB.fl,F=ACCT.flash;if(f.i<0)return hello("Ten flashes are coming","You get 100 seconds for each. Pick one action before the time runs out. You can't go back.");
+  if(f.done>f.i||!F)return `<div class="hello"><h2>${f.i+1>=f.n?"That was the last flash":"Flash "+(f.i+1)+" is closed"}</h2><p>${lastRes()}</p>${f.i+1<f.n?"<p>The next one opens in a few seconds.</p>":"<p>Next, you explain your decisions to the judge.</p>"}</div>`;
+  let mine=null;try{mine=JSON.parse(localStorage.getItem(fKey(F.id)+"-"+f.closeAt));}catch(e){}
+  return `<section class="flash"><div class="fh"><span class="eye">Flash ${f.i+1} of ${f.n}</span>${until(f.closeAt,"huge")}</div><h2>${esc(F.title)}</h2><p class="imp">${esc(F.impact)}</p>
+   <div class="opts">${F.opts.map((o,i)=>`<button class="opt ${mine===o.i?"on":""}" data-a="pickf" data-x="${o.i}" ${o.ok?"":"disabled"}><i>${"ABC"[i]}</i><span>${esc(o.label)}${o.ok?"":"<small>You can't afford this, even with the overdraft</small>"}</span><b class="n">${o.cost<0?"Saves "+L(-o.cost):o.cost?L(o.cost):"Free"}</b></button>`).join("")}</div>
+   <p class="mute">${mine==null?"Tap one action.":"Saved. You can change it until time runs out."} In the bank: ${L(ACCT.bal)}. If you run short, the overdraft opens by itself.</p></section>`;}
+function lastRes(){const r=ACCT.res[ACCT.res.length-1];return r?`You chose: ${esc(r.label)}. ${r.cost?(r.cost>0?"Cost "+L(r.cost):"Saved "+L(-r.cost))+".":"It was free."}`:"";}
+function resTable(){return `<table class="t"><thead><tr><th></th><th>Flash</th><th>What you did</th><th class="r">Cost</th></tr></thead><tbody>${ACCT.res.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.title)}</td><td>${esc(r.label)}${r.r?`<br>${chip(EN.RN[r.r],"r-"+r.r)} <small>${esc(r.why)}</small>`:""}</td><td class="r n">${r.cost<0?"-":""}${L(Math.abs(r.cost))}</td></tr>`).join("")}</tbody></table>`;}
+function explainPlay(){const r=PUB.run||{order:[],cur:0};return `<div class="two w"><section class="card"><h3>Your ten decisions</h3><p class="mute">You get 5 minutes to explain, then 3 minutes of questions. Say one line on each, then go deeper on the ones the judge picks.</p>${resTable()}</section><section class="card"><h3>Speaking order</h3>${orderList(r)}</section></div>`;}
+function finalPlay(){const k=ACCT.marks;if(!k)return hello("The results are coming","Watch the big screen.");const parts=[...new Set(G.marks.map(x=>x.part))];const tot=r2(Object.values(k).reduce((a,b)=>a+(b||0),0));
+  return `<div class="two w"><section class="card"><h3>Your marks</h3><table class="t"><tbody>${parts.map(p=>{const ms=G.marks.filter(x=>x.part===p);return `<tr><td>${p}</td><td class="r n">${r2(ms.reduce((a,x)=>a+(k[x.id]||0),0))} of ${ms.reduce((a,x)=>a+x.max,0)}</td></tr>`;}).join("")}<tr class="tot"><td>Total</td><td class="r n">${tot} of 100</td></tr></tbody></table><p>Money left after paying the bank: <b class="n">${L(ACCT.finalBal)}</b></p></section><section class="card"><h3>How your decisions were rated</h3>${resTable()}</section></div>`;}
+
+/* ================= VENDOR STALL ================= */
+const WHY=[["bundle","Takes two deals from this stall"],["full","Will pay the full price now"],["time","Accepts a less popular time"],["other","Another good reason"]];
+function drawVendor(){const st=G.stalls.find(s=>s.id===UI.stall);
+  if(!st)return paint(brand(pill())+`<div class="center"><div class="gate card"><h2>Which stall are you running?</h2>${G.stalls.map(s=>`<button class="btn wide" data-a="stall" data-x="${s.id}"><b>${s.name}</b><small>${s.who}</small></button>`).join("")}</div></div>`,"stalls");
+  const cats=G.cats.filter(c=>c.stall===st.id).map(c=>c.id),vs=G.vendors.filter(v=>cats.includes(v.cat)),mk=M.phase==="market",open=M.deals.filter(d=>cats.includes(V[d.v].cat)&&EN.OPEN.includes(d.s)),done=M.deals.filter(d=>cats.includes(V[d.v].cat)&&EN.HOLDS.includes(d.s)&&!d.auto).reverse();
+  paint(brand(pill()+`<button class="link" data-a="stall" data-x="">Change stall</button>`)+`<div class="strip"><div><span>Stall</span><b>${st.name}</b></div><div><span>Deals signed here</span><b class="n">${done.length}</b></div>${M.clock?`<div class="r"><span>${esc(M.clock.label)}</span><b>${clockTag(M.clock)}</b></div>`:""}</div>${M.ann?`<div class="ann">${esc(M.ann.x)}</div>`:""}
+  <main class="wrap">${mk?"":`<p class="note">${M.phase==="settle"?"The market is closed. Send every cheque to the bank desk now.":"The market is not open yet. You can read your price list below."}</p>`}
+  <section class="card start"><h3>Start with a player</h3><div class="row l"><label>Player<select id="vp" data-keep>${M.players.map((p,i)=>`<option value="${i}">${esc(p.name)}${p.client?" ("+C[p.client].name+")":""}</option>`).join("")}</select></label><label>Vendor<select id="vv" data-keep>${vs.map(v=>`<option value="${v.id}" ${EN.slotsLeft(M,v.id)<=0?"disabled":""}>${v.name}${EN.slotsLeft(M,v.id)<=0?" (full)":""}</option>`).join("")}</select></label><button class="btn gold" data-a="talk" ${mk?"":"disabled"}>Start talking</button></div></section>
+  ${open.length?`<h2 class="ttl">Open talks</h2><div class="talks">${open.map(talkCard).join("")}</div>`:""}
+  <div class="two w"><section class="card"><h3>Signed at this stall</h3>${done.length?`<table class="t"><thead><tr><th>Player</th><th>Vendor</th><th class="r">Price</th><th class="r">Cheque</th><th>Status</th></tr></thead><tbody>${done.map(d=>{const q=M.cheques.filter(x=>x.d===d.id).pop();return `<tr><td>${pn(M,d.p)}</td><td>${V[d.v].name}</td><td class="r n">${L(d.price)}</td><td class="r n">${q?L(q.a)+(q.no?" no. "+esc(q.no):""):"None"}</td><td>${dchip(d.s)}${d.s==="cheque"?"<small>Send it to the bank</small>":""}</td></tr>`;}).join("")}</tbody></table>`:`<p class="mute">No deals yet.</p>`}</section>
+  <section class="card"><h3>Your price list</h3><table class="t"><thead><tr><th>Vendor</th><th>Left</th><th class="r">Lowest</th></tr></thead><tbody>${vs.map(v=>`<tr><td>${v.name} ${cls(v)}<br><small>${v.plate?"₹"+v.plate+" a plate":L(v.price)}. ${EN.needsCheque(v.id)?"25% cheque locks it":"No advance, a signed slip locks it"}</small></td><td class="n">${v.slots?EN.slotsLeft(M,v.id)+" of "+v.slots:"No limit"}</td><td class="r n">${SCRIPT?"-"+SCRIPT.floors[v.id]+"%":"Load script"}</td></tr>`).join("")}</tbody></table>
+  <p class="note">Give 5% off for each good reason, down to your lowest price. Keep the lowest price secret. One player gets 3 minutes, then goes to the back of the line.</p></section></div></main>`,"vend"+st.id);}
+function talkCard(d){const v=V[d.v],c=C[M.players[d.p].client],fl=SCRIPT?SCRIPT.floors[d.v]:0,ps=UI.ps[d.id]||(UI.ps[d.id]={off:0,why:[]}),left=EN.slotsLeft(M,d.v),riv=M.deals.filter(x=>x.v===d.v&&x!==d&&EN.OPEN.includes(x.s)),top=Math.max(0,...riv.map(x=>x.price||0));
+  const pr=ps.own!=null&&ps.own!==""?+ps.own:r2(d.list*(1-ps.off/100)),room=EN.roomFor(M,d.p,v.cat),ag=d.s==="agreed";
+  return `<article class="card talk ${ag?"ag":""}"><header><div><h3>${pn(M,d.p)}</h3><small>${c.name}, ${c.guests} guests</small></div><div class="ta"><b>${v.name}</b><small>${v.slots?left+" of "+v.slots+" left":"No limit"}</small></div></header>
+  ${riv.length&&v.slots?`<p class="note hot">${riv.length===1?pn(M,riv[0].p)+" also wants this":riv.length+" others also want this"}${top?`. Best price so far from others: ${L(top)}`:""}. First cheque wins.</p>`:""}
+  ${ag?`<div class="collect"><span>Agreed at ${L(d.price)}. Collect a cheque for</span><b class="n">${L(EN.adv(d.price))}</b><div class="row l"><input id="cq_${d.id}" data-keep placeholder="Cheque no." inputmode="numeric" aria-label="Cheque number"><button class="btn gold" data-a="cheque" data-x="${d.id}">Cheque received</button></div></div>`:""}
+  <div class="kv"><span>List price</span><b class="n">${L(d.list)}</b><span>They can afford up to</span><b class="n">${L(room)}</b></div>
+  <div class="offs" role="group" aria-label="Discount">${[0,5,10,15].filter(x=>x<=fl).map(x=>`<button class="${ps.own==null&&ps.off===x?"on":""}" data-a="off" data-x="${d.id}" data-y="${x}">${x?x+"% off":"List price"}</button>`).join("")}<label>or offer in ₹ lakh<input id="own_${d.id}" type="number" step="0.05" min="0" data-i="own" data-k="${d.id}" value="${ps.own==null?"":ps.own}"></label></div>
+  <details ${ps.det?"open":""}><summary data-a="det" data-x="${d.id}">Why the discount? ${ps.why.length?ps.why.length+" picked":""}</summary><div class="why">${WHY.map(([k,n])=>`<button class="${ps.why.includes(k)?"on":""}" data-a="why" data-x="${d.id}" data-y="${k}">${n}</button>`).join("")}</div></details>
+  <footer class="row"><button class="link" data-a="drop" data-x="${d.id}">End the talk</button><button class="btn ${ag?"ghost":"gold"}" data-a="agree" data-x="${d.id}" id="ag_${d.id}">${ag?"Change to":EN.needsCheque(d.v)?"Agree":"Sign and book"} ${L(pr)}</button></footer></article>`;}
+
+/* ================= BANK ================= */
+const requests=()=>M.players.flatMap((p,i)=>Object.values(inOf(i).req||{}).map(parse).filter(q=>q&&!((M.reqDone[i]||{})[q.id])).map(q=>({...q,p:i}))).sort((a,b)=>a.t-b.t);
+function drawBank(){const rq=requests(),qs=M.cheques,given=qs.filter(q=>q.s==="given"),clr=qs.filter(q=>q.s==="clearing").sort((a,b)=>a.due-b.due),old=qs.filter(q=>["cleared","bounced"].includes(q.s)).sort((a,b)=>b.t-a.t),vn=q=>V[EN.dealById(M,q.d).v].name,s=UI.sel;
+  const risk=q=>{const b=EN.bal(M,q.p)+(M.od[q.p]?3:0)-clr.filter(x=>x!==q&&x.p===q.p&&x.due<=(q.due||Infinity)).reduce((t,x)=>t+x.a,0);return b+1e-9>=q.a?chip("Enough money","ok"):chip("Will bounce","no");};
+  paint(brand(pill())+`<div class="strip"><div><span>Bank desk</span><b>${M.closed?"Closed for loans":"Open"}</b></div><div><span>Loans given</span><b class="n">${L(Object.values(M.loan).reduce((a,b)=>a+b,0))}</b></div><div><span>Cheques cleared</span><b class="n">${old.filter(q=>q.s==="cleared").length}</b></div><div><span>Bounced</span><b class="n">${old.filter(q=>q.s==="bounced").length}</b></div>${M.clock?`<div class="r"><span>${esc(M.clock.label)}</span><b>${clockTag(M.clock)}</b></div>`:""}</div>
+  <main class="wrap bank"><div><section class="card"><h3>Requests ${rq.length?chip(rq.length,"no"):""}</h3>${rq.map(q=>`<div class="req"><div><b>${pn(M,q.p)}</b> asks for ${q.k==="loan"?`a loan of <b class="n">${L(q.a)}</b>`:"an overdraft"}<small>In the bank ${L(EN.bal(M,q.p))}. Borrowed ${L(EN.loanOf(M,q.p))} so far.</small></div><button class="btn gold sm" data-a="reqok" data-x="${q.p}" data-y="${q.id}">Approve</button><button class="btn ghost sm" data-a="reqno" data-x="${q.p}" data-y="${q.id}">Decline</button></div>`).join("")||`<p class="mute">No one is waiting.</p>`}</section>
+  <section class="card"><h3>Cheques on the way ${given.length?chip(given.length,"no"):""}</h3>${given.map(q=>`<div class="req"><div><b>${pn(M,q.p)}</b> to ${vn(q)} <b class="n">${L(q.a)}</b>${q.no?` <small>Cheque no. ${esc(q.no)}</small>`:""}</div>${risk(q)}<button class="btn gold sm" data-a="dep" data-x="${q.id}">Cheque is here</button></div>`).join("")||`<p class="mute">Nothing to collect.</p>`}
+  <h4>Clearing now</h4>${clr.map(q=>`<div class="req"><div><b>${pn(M,q.p)}</b> to ${vn(q)} <b class="n">${L(q.a)}</b></div>${risk(q)}${until(q.due)}</div>`).join("")||`<p class="mute">Nothing is clearing.</p>`}
+  <h4>Done</h4><table class="t"><tbody>${old.slice(0,40).map(q=>`<tr><td>${pn(M,q.p)}</td><td>${vn(q)}</td><td class="r n">${L(q.a)}</td><td>${chip(q.s==="cleared"?"Cleared":"Bounced",q.s==="cleared"?"ok":"no")}</td></tr>`).join("")}</tbody></table></section></div>
+  <div><section class="card"><h3>All accounts</h3><table class="t click"><thead><tr><th>Player</th><th class="r">Balance</th><th class="r">Loan</th><th>Overdraft</th><th class="r">Promised</th></tr></thead><tbody>${M.players.map((p,i)=>`<tr class="${s===i?"on":""}" data-a="sel" data-x="${i}" tabindex="0"><td><b>${esc(p.name)}</b><br><small>${p.client?C[p.client].name:"No client"}</small></td><td class="r n ${EN.bal(M,i)<0?"neg":""}">${L(EN.bal(M,i))}</td><td class="r n">${L(EN.loanOf(M,i))}</td><td>${M.od[i]?"Yes":"No"}${EN.odUsed(M,i)?`<br><small>Used ${L(EN.odUsed(M,i))}</small>`:""}</td><td class="r n">${p.client?L(EN.committed(M,i)):""}</td></tr>`).join("")}</tbody></table></section>
+  ${s!=null?`<section class="card"><h3>${pn(M,s)}</h3><div class="row l"><label>Loan in ₹ lakh<input id="bl" type="number" step="0.5" min="0.5" max="6" data-keep></label><button class="btn gold sm" data-a="bloan" ${M.closed?"disabled":""}>Give loan</button><button class="btn ghost sm" data-a="bod" ${M.od[s]||M.closed?"disabled":""}>${M.od[s]?"Overdraft on":"Approve overdraft"}</button></div>
+  ${statement(M.led[s]||[])}<details><summary>Correct a mistake</summary><div class="row l"><label>Amount, minus to take away<input id="fxa" type="number" step="0.05" data-keep></label><label>Reason<input id="fxn" data-keep></label><button class="btn ghost sm" data-a="fix">Add entry</button></div></details></section>`:`<p class="mute">Tap a player to see their statement or give a loan.</p>`}</div></main>`,"bank");}
+
+/* ================= JUDGE ================= */
+function drawJudge(){const p=UI.judge,pl=M.players[p],c=C[pl.client],k=EN.marksOf(M,p),pn2=planOf(p),R=M.fl.res[p]||{},parts=[...new Set(G.marks.map(x=>x.part))],rk=EN.ranking(M);
+  const mk=parts.map(pt=>`<section class="card"><h3>${pt}</h3>${G.marks.filter(x=>x.part===pt).map(x=>{const j=(M.marks[p]||{})[x.id],a=k.auto[x.id],v=k.by[x.id];return `<div class="mark"><label>${x.name}<small>${x.auto?(a==null?"Worked out later":"Worked out by the app: "+r2(a)+(j!=null?", changed by you":"")):"Your mark"}</small></label><div class="step"><button data-a="mk" data-x="${x.id}" data-y="-1" aria-label="Less">-</button><b class="n">${v==null?"?":r2(v)}</b><button data-a="mk" data-x="${x.id}" data-y="1" aria-label="More">+</button><span>of ${x.max}</span></div></div>`;}).join("")}</section>`).join("");
+  const ev=`<section class="card"><h3>${esc(pl.name)}: the evidence</h3>${c?`<p><b>${c.name}</b>. ${c.about}</p>${mustList(pl.must||EN.musts(M,p))}`:"<p>No client yet.</p>"}
+   ${pn2?`<h4>The plan</h4>${[["one","Client in one line"],["idea","Big idea"],["how","Must haves"],["more","Spend more on"],["save","Save on"],["cashWhy","Cash plan"]].filter(x=>pn2[x[0]]).map(x=>`<p><span class="eye">${x[1]}</span><br>${esc(pn2[x[0]])}</p>`).join("")}<table class="t"><thead><tr><th>Category</th><th class="r">Target</th><th class="r">Paid</th><th>Vendor</th><th class="r">Off list</th></tr></thead><tbody>${G.cats.map(x=>{const d=c&&x.live?EN.held(M,p,x.id):null,v=c&&EN.vendorFor(M,p,x.id);return `<tr><td>${x.name}</td><td class="r n">${L((pn2.split||{})[x.id]||0)}</td><td class="r n">${c&&EN.costOf(M,p,x.id)?L(EN.costOf(M,p,x.id)):""}</td><td>${v?V[v].name:""}</td><td class="r n">${d&&d.list?(d.price>d.list?Math.round((d.price/d.list-1)*100)+"% over":Math.round((1-d.price/d.list)*100)+"%"):""}</td></tr>`;}).join("")}<tr><td>Buffer</td><td class="r n">${L((pn2.split||{}).buffer||0)}</td><td></td><td></td><td></td></tr></tbody></table>`:""}
+   ${Object.keys(R).length?`<h4>Flash decisions</h4><table class="t"><tbody>${M.fl.order.filter(x=>R[x]).map((x,i)=>`<tr><td class="n">${i+1}</td><td><b>${esc(R[x].title||flashTitle(x))}</b><br><small>${esc(R[x].impact)}</small><br>${esc(R[x].label)}<br><small>${esc(R[x].why)}</small></td><td>${chip(EN.RN[R[x].r],"r-"+R[x].r)}</td></tr>`).join("")}</tbody></table>`:""}
+   <h4>Bank</h4><p>Balance ${L(EN.bal(M,p))}. Loan ${L(EN.loanOf(M,p))}. Overdraft used ${L(EN.odUsed(M,p))}. Bounced cheques: ${M.cheques.filter(q=>q.p===p&&q.s==="bounced").length}.</p></section>`;
+  const twin=M.players.findIndex((x,i)=>i!==p&&x.client&&x.client===pl.client);
+  paint(brand(pill())+`<main class="wrap"><nav class="tabs people">${M.players.map((x,i)=>`<button class="${i===p&&UI.jt!=="rank"?"on":""}" data-a="jp" data-x="${i}">${esc(x.name)}<small>${x.client?C[x.client].name:""}</small></button>`).join("")}<button class="${UI.jt==="rank"?"on":""}" data-a="jrank">Table<small>All players</small></button></nav>
+  ${UI.jt==="rank"?`<section class="card"><h3>Standing</h3>${rankTable(rk)}<p class="note">Ties: flashes first, then money, then the client's mood.</p></section>`:`<div class="row jt"><b class="score n">${k.total}<small> of 100${k.miss?`, ${k.miss} marks to go`:""}</small></b>${twin>=0?`<button class="btn ghost" data-a="jp" data-x="${twin}">Compare with ${pn(M,twin)}, same client</button>`:""}</div><div class="two j"><div class="marks">${mk}</div>${ev}</div>`}</main>`,"judge"+UI.jt+p);}
+const flashTitle=id=>{const f=SCRIPT&&SCRIPT.flashes.find(x=>x.id===id);return f?f.title:id;};
+function rankTable(rk){return `<table class="t"><thead><tr><th></th><th>Player</th><th>Client</th>${["Pitch","Plan","Market","Flashes","Money"].map(x=>`<th class="r">${x}</th>`).join("")}<th class="r">Total</th></tr></thead><tbody>${rk.map((x,i)=>{const b=EN.marksOf(M,x.p).by;return `<tr><td class="n">${i+1}</td><td><b>${esc(x.name)}</b></td><td>${x.client?C[x.client].name:""}</td>${["Pitch","Plan","Market","Flashes","Money"].map(pt=>`<td class="r n">${r2(G.marks.filter(q=>q.part===pt).reduce((t,q)=>t+(b[q.id]||0),0))}</td>`).join("")}<td class="r n"><b>${x.total}</b></td></tr>`;}).join("")}</tbody></table>`;}
+
+/* ================= HOST DESK ================= */
+const STEPS=[["lobby","Welcome",10],["study","Client study",30],["pitch","Pitches",40],["alloc","Clients chosen",8],["plan","Planning",20],["market","Market",60],["settle","Break",10],["flash","Flashes",19],["explain","Explanations",64],["final","Results",15]];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const all8=()=>Array.from({length:NP},(_,i)=>i);
+function clearStage(m,ph){m.phase=ph;m.clock=null;m.ann=null;}
+const GO={
+  study:(m,t)=>{clearStage(m,"study");m.clock=mkClock("Client study",G.time.study,t);},
+  pitch:(m,t)=>{clearStage(m,"pitch");m.run={order:shuffle(all8()),cur:0,step:"wait"};},
+  alloc:m=>{clearStage(m,"alloc");m.run=null;},
+  plan:(m,t)=>{for(const c of G.clients)if(m.players.filter(p=>p.client===c.id).length!==2)return "Every client needs exactly 2 players first.";clearStage(m,"plan");m.clock=mkClock("Planning time",G.time.plan,t);},
+  market:(m,t)=>{all8().forEach(p=>{const x=parse((IN[m.players[p].code]||{}).plan);if(x)EN.setPlan(m,p,x);});clearStage(m,"market");EN.openMarket(m,t);m.clock=mkClock("Market closes in",G.time.market,t);EN.feed(m,t,"The market is open","");},
+  settle:(m,t)=>{clearStage(m,"settle");m.clock=mkClock("Break",G.time.break,t);m.deals.forEach(d=>{if(EN.OPEN.includes(d.s))d.s="dropped";});EN.feed(m,t,"The market is closed","");},
+  flash:(m,t)=>{if(!m.settled)return "Pay all vendors first.";if(!SCRIPT)return "Load the script under Setup first.";clearStage(m,"flash");m.closed=true;m.fl.order=SCRIPT.flashes.filter(f=>!f.backup).map(f=>f.id);m.fl.i=-1;m.fl.done=0;m.fl.openAt=0;},
+  explain:(m,t)=>{if((m.fl.done||0)<m.fl.order.length)return "Finish all the flashes first.";clearStage(m,"explain");m.run={order:shuffle(all8()),cur:0,step:"wait"};},
+  final:m=>{clearStage(m,"final");m.run=null;m.reveal=0;}};
+function openFlash(m,i,t){m.fl.i=i;m.fl.openAt=t;m.fl.closeAt=t+G.time.flash*1000;m.fl.title=flashTitle(m.fl.order[i]);m.fl.nIn=0;m.fl.nextAt=0;}
+let busy=false;
+async function drive(){if(!organiser||!M||!scriptKnown||busy)return;const v=view(),t=now();if(v!=="desk"&&v!=="bank")return;
+  if(M.cheques.some(q=>q.s==="clearing"&&q.due<=t)){busy=true;await act((m,t)=>EN.clearDue(m,t)>0);busy=false;return;}
+  if(v!=="desk")return;
+  if(M.phase==="plan"){for(let p=0;p<NP;p++){const x=parse(inOf(p).plan);if(x&&x.done&&(!M.plans[p]||M.plans[p].at!==x.at)){busy=true;await act(m=>EN.setPlan(m,p,x));busy=false;return;}}}
+  if(M.phase==="flash"&&M.fl.i>=0){const id=M.fl.order[M.fl.i],f=SCRIPT&&SCRIPT.flashes.find(x=>x.id===id);if(!f)return;
+    if((M.fl.done||0)<=M.fl.i){const ans=all8().map(p=>{const q=parse((inOf(p).flash||{})[id]);return q&&q.w===M.fl.closeAt?q.i:null;}),n=ans.filter(x=>x!=null).length;
+      if(t>M.fl.closeAt+2500){busy=true;await act((m,t)=>{if((m.fl.done||0)>m.fl.i||m.fl.order[m.fl.i]!==id)return false;EN.closeFlash(m,f,ans,t);all8().forEach(p=>{if(m.fl.res[p]&&m.fl.res[p][id])m.fl.res[p][id].title=f.title;});m.fl.done=m.fl.i+1;m.fl.nextAt=t+G.time.gap*1000;});busy=false;}
+      else if(n!==M.fl.nIn){busy=true;await act(m=>{if(m.fl.order[m.fl.i]!==id)return false;m.fl.nIn=n;});busy=false;}}
+    else if(M.fl.auto&&M.fl.done<M.fl.order.length&&t>=(M.fl.nextAt||0)){busy=true;await act((m,t)=>{if(m.fl.done!==m.fl.i+1)return false;openFlash(m,m.fl.i+1,t);});busy=false;}}}
+const goBtn=(k,t,g)=>`<button class="btn ${g===0?"ghost":"gold"}" data-a="go" data-x="${k}">${t}</button>`;
+function sure(k,t,c){return `<button class="btn ${UI.arm===k?"danger":c||"ghost"}" data-a="arm" data-x="${k}">${UI.arm===k?"Click again to confirm":t}</button>`;}
+function clockCtl(){const c=M.clock;return c?`<div class="ctl"><div><span class="eye">${esc(c.label)}</span>${clockTag(c,"huge")}</div><div class="row l"><button class="btn sm ghost" data-a="ck" data-x="${c.run?"pause":"run"}">${c.run?"Pause":"Continue"}</button><button class="btn sm ghost" data-a="ck" data-x="-1">1 min less</button><button class="btn sm ghost" data-a="ck" data-x="1">1 min more</button></div></div>`:"";}
+function turnCtl(kind){const r=M.run,p=r.order[r.cur],a=kind==="pitch"?[G.time.talk,G.time.qa]:[G.time.explain,G.time.explainQa],last=r.cur>=NP-1;
+  return `<div class="now"><span class="eye">Number ${r.cur+1} of ${NP}</span><h3>${pn(M,p)}</h3>${clockCtl()}<div class="row l">${r.step==="wait"?`<button class="btn gold" data-a="turn" data-x="talk">Start ${a[0]} minutes to speak</button>`:r.step==="talk"?`<button class="btn gold" data-a="turn" data-x="qa">Start ${a[1]} minutes of questions</button>`:last?"":`<button class="btn gold" data-a="turn" data-x="next">Next player</button>`}${r.cur>0||r.step!=="wait"?`<button class="btn ghost" data-a="turn" data-x="back">Go back</button>`:""}</div>
+  ${kind==="pitch"?`<label>Pitching for<select id="want" data-i="want">${`<option value="">Pick the client</option>`+G.clients.map(c=>`<option value="${c.id}" ${M.players[p].want===c.id?"selected":""}>${c.name}</option>`).join("")}</select></label>`:""}</div>`;}
+function stageBody(){const ph=M.phase,q=M.cheques.filter(x=>["given","clearing"].includes(x.s)).length,nd=M.players.filter((p,i)=>M.plans[i]&&M.plans[i].done).length;
+  switch(ph){
+  case "lobby":return `<p>Welcome everyone, explain the rules and hand out the cheque books. Check that all 8 players have signed in.</p>${M.players.some(p=>!p.code)?`<p class="note hot">The players have no codes yet. Go to Setup and make them.</p>`:""}${SCRIPT?"":`<p class="note hot">The flash script is not loaded. Go to Setup.</p>`}<div class="row l">${goBtn("study",`Start the ${G.time.study} minute client study`)}</div>`;
+  case "study":return clockCtl()+`<p>Hand out the Client Books now. Players read all four clients and choose who to pitch for.</p><div class="row l">${goBtn("pitch","Draw the order and start pitches")}</div>`;
+  case "pitch":return turnCtl("pitch")+`<div class="row l">${goBtn("alloc","All pitches done: choose clients",M.run.cur>=NP-1&&M.run.step==="qa"?1:0)}</div>`;
+  case "alloc":return `<p>The judge gives each client to 2 players. Use the draw for the places that are still open.</p><table class="t"><thead><tr><th>Player</th><th>Pitched for</th><th>Gets</th></tr></thead><tbody>${M.players.map((p,i)=>`<tr><td><b>${esc(p.name)}</b></td><td>${p.want?C[p.want].name:""}</td><td><select id="al_${i}" data-i="alloc" data-k="${i}"><option value="">Not chosen</option>${G.clients.map(c=>`<option value="${c.id}" ${p.client===c.id?"selected":""}>${c.name}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table><p>${G.clients.map(c=>{const n=M.players.filter(p=>p.client===c.id).length;return chip(c.name+": "+n+" of 2",n===2?"ok":n>2?"no":"");}).join(" ")}</p><div class="row l"><button class="btn ghost" data-a="lots">Draw the rest by lot</button>${goBtn("plan",`Start ${G.time.plan} minutes of planning`)}</div>`;
+  case "plan":return clockCtl()+`<p><b class="n">${nd}</b> of ${NP} plans handed in. ${M.players.map((p,i)=>chip(esc(p.name),M.plans[i]&&M.plans[i].done?"ok":"")).join(" ")}</p><p>Set up the four stalls while they plan. Opening the market saves every plan as it is and pays in the clients' first payments.</p><div class="row l">${left(M.clock)>0&&nd<NP?sure("market","Open the market now"):goBtn("market","Open the market")}</div>`;
+  case "market":return clockCtl()+`<p>${q} cheques on their way through the bank.</p>${dealGrid()}<div class="row l">${left(M.clock)>0?sure("settle","Close the market early"):goBtn("settle","Close the market")}</div>`;
+  case "settle":return clockCtl()+`<ol class="steps"><li class="${q?"":"ok"}">Take every cheque to the bank desk. ${q?`${q} still not cleared.`:"All cleared."}</li><li class="${M.settled?"ok":""}">Pay all vendors: the rest of each client's money comes in, and every vendor balance is paid.</li></ol>${dealGrid()}<div class="row l">${M.settled?goBtn("flash","Start the flashes"):q?sure("pay","Clear the last cheques now and pay all vendors"):`<button class="btn gold" data-a="pay">Pay all vendors</button>`}</div>`;
+  case "flash":{const f=M.fl,on=f.i>=0&&(f.done||0)<=f.i;return f.i<0?`<p>Ten flashes, 100 seconds each, for everyone at the same time. They run by themselves from here. Keep this page open.</p><div class="row l"><button class="btn gold" data-a="fl1">Open flash 1</button></div>`:`<div class="now"><span class="eye">Flash ${f.i+1} of ${f.order.length}</span><h3>${esc(f.title)}</h3>${on?until(f.closeAt,"huge"):`<p>${f.done<f.order.length?f.auto?`The next one opens in ${until(f.nextAt)}`:"Waiting for you.":"All flashes are done."}</p>`}<p><b class="n">${f.nIn||0}</b> of ${NP} have answered.</p></div>${f.done<f.order.length?`<div class="row l"><button class="btn ghost" data-a="flauto">${f.auto?"Pause after this flash":"Run by itself again"}</button>${!on&&!f.auto?`<button class="btn gold" data-a="flnext">Open the next flash</button>`:""}</div>`:`<div class="row l">${goBtn("explain","Draw the order and start explanations")}</div>`}`;}
+  case "explain":return turnCtl("explain")+`<div class="row l">${goBtn("final","All done: go to results",M.run.cur>=NP-1&&M.run.step==="qa"?1:0)}</div>`;
+  case "final":{const miss=EN.ranking(M).filter(x=>x.miss).length;return `${miss?`<p class="note hot">The judge still has marks to give for ${miss} players. Wait before you reveal.</p>`:`<p class="note">All marks are in.</p>`}${rankTable(EN.ranking(M))}<p>The big screen shows places from 8th up to the winner, one click at a time. The last click also shows each player their own marks.</p><div class="row l">${M.reveal<NP?`<button class="btn gold" data-a="rev" ${miss?"disabled":""}>Reveal place ${NP-M.reveal}</button>`:chip("Everything is revealed","ok")}${M.reveal?`<button class="btn ghost" data-a="revback">Hide the last one</button>`:""}</div>`;}}return "";}
+function dealGrid(){return `<div class="sx"><table class="t grid"><thead><tr><th>Player</th>${EN.LIVE.map(k=>`<th>${CAT[k].name}</th>`).join("")}<th class="r">Bank</th></tr></thead><tbody>${M.players.map((p,i)=>`<tr><td><b>${esc(p.name)}</b></td>${EN.LIVE.map(k=>{const d=EN.held(M,i,k)||M.deals.find(x=>x.p===i&&V[x.v].cat===k&&EN.OPEN.includes(x.s));return `<td>${d?`<small>${V[d.v].name}</small>${dchip(d.s,d.auto)}`:""}</td>`;}).join("")}<td class="r n ${EN.bal(M,i)<0?"neg":""}">${L(EN.bal(M,i))}</td></tr>`).join("")}</tbody></table></div>`;}
+function drawDesk(){const at=STEPS.findIndex(s=>s[0]===M.phase);let b="";
+  if(UI.deskTab==="run")b=`<div class="deskgrid"><ol class="stages">${STEPS.map((s,i)=>`<li class="${i<at?"past":i===at?"on":""}"><b>${s[1]}</b><small>${s[2]} min</small></li>`).join("")}</ol><section class="card stage"><h2>${STAGE[M.phase]}</h2>${stageBody()}</section>
+   <aside><section class="card"><h3>Message to everyone</h3><input id="annx" data-keep placeholder="e.g. 10 minutes left" aria-label="Message"><div class="row l"><button class="btn gold sm" data-a="ann">Show</button>${M.ann?`<button class="btn ghost sm" data-a="annoff">Take it down</button>`:""}</div></section><section class="card"><h3>Sound on the projector</h3><div class="row l"><button class="btn ghost sm" data-a="snd">${M.snd?"On. Turn off":"Off. Turn on"}</button><button class="btn ghost sm" data-a="sndtest">Test</button></div></section><section class="card"><h3>Latest</h3>${feedList(M.feed,10)}</section></aside></div>`;
+  else if(UI.deskTab==="setup")b=`<div class="two"><section class="card"><h3>Players</h3><div class="names">${M.players.map((p,i)=>`<label>${i+1}<input id="nm_${i}" value="${esc(p.name)}" data-i="name" data-k="${i}" maxlength="24"></label><b class="n code">${p.code||"No code"}</b>`).join("")}</div><div class="row l">${M.players.some(p=>p.code)?sure("codes","Make new codes"):`<button class="btn gold" data-a="codes">Make the codes</button>`}<button class="btn ghost" data-a="cards" ${M.players.some(p=>!p.code)?"disabled":""}>Print player cards</button></div><p class="mute">New codes sign everyone out. Make them before the round only.</p></section>
+   <section class="card"><h3>Flash script</h3><p>${SCRIPT?chip("Loaded","ok")+" "+SCRIPT.flashes.length+" flashes and the lowest prices":chip("Not loaded","no")}</p><label class="file">Choose wedding-script.json<input type="file" accept=".json,application/json" data-i="script"></label><p class="mute">It holds every flash, the ratings and the vendors' lowest prices. Keep it off the internet.</p>
+   <h3>Links</h3><table class="t"><tbody>${[["play","Players"],["vendor","Vendor stalls"],["bank","Bank desk"],["judge","Judge"],["screen","Projector"]].map(([h,n])=>`<tr><td>${n}</td><td><a href="#${h}" target="_blank">${esc(base())}#${h}</a></td></tr>`).join("")}</tbody></table>
+   <h3>Start again</h3><p class="mute">Clears the whole round but keeps names, codes and the script.</p>${sure("reset","Reset the round")}</section></div>${mode==="local"?`<section class="card"><h3>Practice</h3><p>Fills the round with made up players so you can see any stage. It only works on this computer, never on the live page.</p><div class="row l wrapit">${STEPS.map(s=>`<button class="btn ghost sm" data-a="demo" data-x="${s[0]}">${s[1]}</button>`).join("")}</div></section>`:""}`;
+  else b=`<section class="card"><h3>Fix a mistake</h3><p class="mute">Use this only when something was typed wrong. To correct money, open the bank desk and tap the player.</p><table class="t"><thead><tr><th>Player</th><th>Vendor</th><th class="r">Price</th><th>Status</th><th></th></tr></thead><tbody>${M.deals.filter(d=>EN.HOLDS.includes(d.s)&&!d.auto).map(d=>`<tr><td>${pn(M,d.p)}</td><td>${V[d.v].name}</td><td class="r n">${L(d.price)}</td><td>${dchip(d.s)}</td><td>${M.settled?"":sure("undo:"+d.id,"Cancel this deal")}</td></tr>`).join("")||"<tr><td>No signed deals.</td></tr>"}</tbody></table>${M.phase==="settle"&&!M.settled?`<div class="row l">${sure("reopen","Open the market again for 5 minutes")}</div>`:""}</section><section class="card"><h3>Everything that happened</h3>${feedList(M.feed,60)}</section>`;
+  paint(brand(pill())+`<nav class="tabs big desk">${[["run","Run the round"],["setup","Setup"],["fix","Fix and log"]].map(([k,n])=>`<button class="${UI.deskTab===k?"on":""}" data-a="dtab" data-x="${k}">${n}</button>`).join("")}</nav><main class="wrap">${b}</main>`,"desk"+UI.deskTab+M.phase);}
+function newCodes(m){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",u=new Set();m.players.forEach(p=>{let c;do{c=Array.from(crypto.getRandomValues(new Uint32Array(5)),x=>A[x%A.length]).join("");}while(u.has(c));u.add(c);p.code=c;});}
+function printCards(){const w=open("","_blank");if(!w)return say2("Allow pop-ups to print the cards.",1);w.document.write(`<title>Player cards</title><style>@page{size:A4;margin:12mm}body{font-family:Helvetica,Arial,sans-serif;margin:0;color:#2a0a13}.g{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.c{border:.5mm solid #9c6c16;border-radius:3mm;padding:6mm;height:56mm;break-inside:avoid}.c small{color:#6f4e58}.c h2{margin:1mm 0 3mm;font-size:18pt}.k{font:700 26pt/1 Menlo,monospace;letter-spacing:.2em;margin:2mm 0 4mm}</style><div class="g">${M.players.map(p=>`<div class="c"><small>Band Baaja Budget</small><h2>${esc(p.name)}</h2><small>Your code</small><div class="k">${p.code}</div><small>Open ${esc(base())}#play on your laptop. Keep this code to yourself.</small></div>`).join("")}</div>`);w.document.close();setTimeout(()=>w.print(),400);}
+
+/* ---- practice data, this computer only ---- */
+async function demo(to){if(mode!=="local")return;const ORD=STEPS.map(s=>s[0]),n=ORD.indexOf(to),names=["Aarav","Bhavna","Charu","Dev","Esha","Farhan","Gauri","Harsh"];
+  const cl=["C1","C2","C3","C4","C4","C3","C2","C1"],W={C1:[["palace",5],["floral",5],["seasonal",5],["photo2",5],["dj",10]],C2:[["banquet",10],["simple",10],["seasonal",10],["photo2",5],["band",5]],C3:[["ecofarm",5],["natural",10],["seasonal",5],["photo2",10],["band",5]],C4:[["banquet",5],["simple",10],["rasoi",5],["cine",0],["celeb",0]]},W2={C1:[["haveli",5],["floral",0],["rasoi",0],["solo",10],["dj",15]],C4:[["lawn",15],["natural",5],["bhoj",10],["cine",5],["reality",5]]};
+  await DB.set("wedding/in",null);const keepC=M.players.map(p=>p.code);
+  await act((m,t)=>{const f=EN.fresh();Object.assign(m,f,{rev:m.rev});m.players.forEach((p,i)=>{p.name=names[i];p.code=keepC[i];});if(!keepC[0])newCodes(m);if(n>=1)GO.study(m,t);if(n>=2){GO.pitch(m,t);m.run.step="talk";m.clock=mkClock("Pitch",2,t);}
+    if(n>=3){m.players.forEach((p,i)=>{p.want=i%3?cl[i]:"C1";if(n>3)p.client=cl[i];});GO.alloc(m,t);}
+    if(n>=4)GO.plan(m,t);if(n>=5){all8().forEach(p=>{const c=m.players[p].client,s={};(p===7&&W2[c]||p===4&&W2[c]||W[c]).forEach(([v])=>s[V[v].cat]=Math.round(EN.price(v,c)*10)/10);Object.assign(s,{hotel:EN.price("hg",c),cars:1.2,staff:1.2});s.buffer=r2(30-Object.values(s).reduce((a,b)=>a+b,0));
+        EN.setPlan(m,p,{one:"A family that wants a warm, well run wedding.",idea:"Every function told as one story, from the first song to the farewell.",how:"Book the must haves in the first 15 minutes.",more:"The must haves",save:"Transport and invites",cashWhy:"Borrow only the gap, and pay the biggest advance first.",split:s,pick:{hotel:"hg",cars:"ev",staff:"s25"},borrow:3,done:true,at:1});});
+      const mine=IN;EN.openMarket(m,t);clearStage(m,"market");m.clock=mkClock("Market closes in",60,t-21*60000);
+      all8().forEach(p=>{const c=m.players[p].client,need=r2(6.5-C[c].upfront);if(need>0)EN.giveLoan(m,p,Math.min(6,Math.ceil(need*2)/2),t);if(p%3===1)EN.giveOd(m,p,t);
+        (p===7&&W2[c]||p===4&&W2[c]||W[c]).forEach(([v,o],i)=>{if(n===5&&i>(p%4)+1)return;const e=EN.talk(m,p,v,t);if(e)return;const d=m.deals[m.deals.length-1];if(n===5&&i===(p%4)+1&&p%2)return;const x=EN.agree(m,d.id,r2(d.list*(1-o/100)),["other"],15,t);if(x||d.s!=="agreed"||(n===5&&i===(p%4)+1))return;
+          EN.takeCheque(m,d.id,1001+m.cheques.length,t);const q=m.cheques[m.cheques.length-1];if(q&&(n>5||i<2)){EN.deposit(m,q.id,t-(n>5||i===0?9:2)*60000,.5);}});});EN.clearDue(m,t);}
+    if(n>=6)GO.settle(m,t);if(n>=7){EN.settle(m,t);const e=GO.flash(m,t);if(e)return e;}
+    if(n>=8){m.fl.order.forEach((id,i)=>{const f=SCRIPT.flashes.find(x=>x.id===id);openFlash(m,i,t);const a={};all8().forEach(p=>{const F=EN.flashFor(m,p,f),w=["S","A","S","W","S","A","S","S"][(p*3+i)%8],o=F.opts.find(o=>o.r===w&&o.ok);a[p]=o?o.i:null;});EN.closeFlash(m,f,a,t);all8().forEach(p=>m.fl.res[p][id].title=f.title);m.fl.done=i+1;});GO.explain(m,t);m.run.step="talk";m.clock=mkClock("Explaining",5,t);}
+    if(n>=9){GO.final(m,t);all8().forEach(p=>{m.marks[p]={};G.marks.filter(k=>!k.auto).forEach((k,i)=>m.marks[p][k.id]=Math.max(1,k.max-((p*2+i)%3)));});}
+  },"Practice round ready: "+STAGE[to]);}
+
+/* ================= PROJECTOR ================= */
+let seenFeed=null,seenSfx=null,seenFl="",seenRev=0;
+function drawScreen(){const P=PUB,ph=P.phase,c=P.clock,big=(e,t,s,x)=>`<div class="sbig"><span class="eye">${e}</span><h1>${t}</h1>${s?`<p>${s}</p>`:""}${x||""}</div>`;let b="",key=ph;
+  if(ph==="lobby")b=big("Young Business Leader · Day 2","Band Baaja Budget","8 planners. 4 clients. ₹30 lakh each. One wedding that must not go wrong.",mandala());
+  if(ph==="study")b=`<div class="shead"><h1>Meet the clients</h1>${clockTag(c,"huge")}</div><div class="clients c4">${G.clients.map(x=>clientCard(x)).join("")}</div>`;
+  if(ph==="pitch"||ph==="explain"){const r=P.run,p=P.players[r.order[r.cur]],cl=C[p.client];key+=r.cur+r.step;b=`<div class="duo">${big(ph==="pitch"?"The client pitch":"Explain your decisions",esc(p.name),r.step==="wait"?"Up next":r.step==="talk"?(ph==="pitch"?"Pitching now":cl?cl.name:""):"Questions from the floor",r.step==="wait"?"":clockTag(c,"mega"))}<aside>${orderList(r)}</aside></div>`;}
+  if(ph==="alloc")b=`<div class="shead"><h1>Who gets which client?</h1></div><div class="clients c4">${G.clients.map(x=>`<article class="client"><span class="eye">${x.tag} · ${x.city}</span><h3>${x.name}</h3>${[0,1].map(i=>{const q=P.players.filter(p=>p.client===x.id)[i];return `<div class="seat ${q?"on":""}">${q?esc(q.name):"Open"}</div>`;}).join("")}</article>`).join("")}</div>`;
+  if(ph==="plan")b=big("Stage 2","Plan the wedding","Split ₹30 lakh. Keep a buffer. Know what you must borrow.",clockTag(c,"mega")+`<div class="seats">${P.players.map(p=>`<span class="seat ${p.in?"on":""}">${esc(p.name)}</span>`).join("")}</div>`);
+  if(ph==="market")b=`<div class="shead"><h1>The Marketplace</h1>${clockTag(c,"huge")}</div><div class="mkt">${EN.LIVE.map(k=>`<section><h3>${CAT[k].name}</h3>${G.vendors.filter(v=>v.cat===k&&v.slots).map(v=>{const l=P.slots[v.id],ds=P.deals.filter(d=>d.v===v.id),n=ds.filter(d=>EN.OPEN.includes(d.s)).length;return `<div class="mv ${l<=0?"full":n>l?"hot":""}"><b>${v.name}</b><span class="dots">${Array.from({length:v.slots},(_,i)=>`<i class="${i<v.slots-l?"on":""}"></i>`).join("")}</span><small>${l<=0?ds.filter(d=>EN.HOLDS.includes(d.s)).map(d=>esc(P.players[d.p].name)).join(", "):n>l?"Rivals are bidding":n?n+" talking":l+" open"}</small></div>`;}).join("")}</section>`).join("")}</div><div class="ticks">${P.feed.slice(0,5).map(f=>`<span class="f-${f.k}">${esc(f.x)}</span>`).join("")}</div>`;
+  if(ph==="settle")b=big("The market is closed",P.settled?"Every vendor is paid":"Last cheques are clearing",P.settled?"Take a breath. The twists are next.":"Bank desk: 8 minutes to clear the last ones.",clockTag(c,"mega"));
+  if(ph==="flash"){const f=P.fl,on=f.i>=0&&f.done<=f.i;key+=f.i+(on?"a":"b");b=f.i<0?big("Stage 4","Shaadi mein twist hai","Ten flashes. 100 seconds each. No going back."):on?`<div class="fscreen"><span class="eye">Flash ${f.i+1} of ${f.n}</span><h1>${esc(f.title)}</h1>${until(f.closeAt,"mega")}<div class="seats">${Array.from({length:NP},(_,i)=>`<span class="dot ${i<f.nIn?"on":""}"></span>`).join("")}</div><p>${f.nIn} of ${NP} have decided</p></div>`:big("Flash "+(f.i+1)+" of "+f.n,"Time is up",f.done<f.n?"Get ready for the next one.":"All ten are done. Now explain yourselves.");}
+  if(ph==="final"){const F=P.final||[];key+="f";b=F.length&&F[0]?`<div class="sbig win"><span class="eye">Winner of Band Baaja Budget</span><h1>${esc(F[0].name)}</h1><p>${F[0].total} of 100 · ${C[F[0].client].name}</p></div>`:`<div class="shead"><h1>The results</h1></div>`;b+=`<ol class="board ${F.length&&F[0]?"sm":""}">${Array.from({length:NP},(_,i)=>{const x=F[i];return `<li class="${x?"on":""}${x&&!F[0]&&!F[i-1]?" new":""}"><b>${i+1}</b><span>${x?esc(x.name):""}</span><em>${x?x.total:""}</em></li>`;}).join("")}</ol>`;}
+  paint(brand(`<b class="stg">${STAGE[ph]}</b>`)+(P.ann?`<div class="ann">${esc(P.ann.x)}</div>`:"")+`<main class="scr">${b}</main><button class="fs" data-a="full">Full screen</button>`,"scr"+key);screenSounds();}
+const mandala=()=>`<svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true">${[0,1,2].map(r=>Array.from({length:[8,16,24][r]},(_,i)=>`<path d="M0 ${-24-r*24} q ${10-r} -14 0 -26 q ${-10+r} 12 0 26" transform="rotate(${i*360/[8,16,24][r]})"/>`).join("")).join("")}<circle r="18"/><circle r="50"/><circle r="74"/><circle r="98"/></svg>`;
+function screenSounds(){const P=PUB,top=P.feed[0]?P.feed[0].t+P.feed[0].x:"";
+  if(seenFeed!=null&&top&&top!==seenFeed){const k=P.feed[0].k;SFX[k==="deal"?"deal":k==="sold"?"sold":k==="bounce"?"bounce":"tap"]();}seenFeed=top||"";
+  const fk=P.phase+P.fl.i+"/"+P.fl.done;if(seenFl&&fk!==seenFl&&P.phase==="flash"&&P.fl.i>=0)(P.fl.done>P.fl.i?SFX.gong:SFX.flash)();seenFl=fk;
+  const rv=(P.final||[]).filter(Boolean).length;if(rv>seenRev)(rv>=NP?SFX.win:SFX.deal)();seenRev=rv;
+  if(P.sfx!==seenSfx){if(seenSfx!==null&&P.sfx)SFX.win();seenSfx=P.sfx;}}
+
+/* ---- sounds, made by the browser, projector only ---- */
+let ac=null;const aud=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();}catch(e){}return PUB&&PUB.snd?ac:null;};
+function tone(f,at,d,type,vol,to){const a=aud();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.2,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+0.05);}
+const dha=(t,v)=>{tone(150,t,0.28,"sine",v||0.5,58);tone(900,t,0.05,"square",0.05,300);},tin=(t,v)=>tone(520,t,0.12,"triangle",v||0.25,430);
+const SFX={tap(){tin(0,.12);},deal(){dha(0);tin(.14);tin(.24);dha(.36);tone(1046,.42,.5,"triangle",.12);},sold(){dha(0);dha(.16);dha(.32,.6);tone(784,.4,.6,"triangle",.14);tone(1175,.5,.7,"triangle",.12);},bounce(){tone(300,0,.35,"sawtooth",.12,120);tone(200,.3,.5,"sawtooth",.12,70);},
+  flash(){[0,.18,.36].forEach(t=>{tone(880,t,.12,"square",.1);tone(660,t+.09,.1,"square",.1);});dha(.56,.6);},gong(){tone(110,0,2.2,"sine",.45,98);tone(220,0,1.6,"triangle",.14,196);},tick(){tone(1200,0,.04,"square",.05);},
+  win(){[0,.15,.3,.38,.53,.68,.83,.91].forEach((t,i)=>i%3===2?tin(t):dha(t));[523,659,784,1046].forEach((f,i)=>tone(f,.95+i*.14,.9,"triangle",.18));}};
+
+/* ================= clicks, typing and timers ================= */
+const A={
+  reload(){location.reload();},
+  leave(){ME=null;ACCT=null;if(acctOff)acctOff();acctOff=null;sessionStorage.removeItem("bbb-me");localStorage.removeItem("bbb-me");render();},
+  pt(x){UI.pt=+x;render();},tab(x){UI.tab=x;render();},cat(){UI.cat=!UI.cat;render();},handin(){const s=splitSum();if(r2(30-s)!==0)return say2("Your budget split must add up to exactly ₹30 lakh. It is "+L(s)+" now.",1);saveDraft(true);render();},
+  askloan(){const a=+$("#loanAmt").value;if(!(a>0)||r2(ACCT.loan+a)>6)return say2("Type an amount. You can borrow ₹"+r2(6-ACCT.loan)+" lakh more.",1);$("#loanAmt").value="";ask("loan",a);},askod(){ask("od");},
+  async pickf(x){const F=ACCT.flash,w=PUB.fl.closeAt;if(!F||now()>w)return;const k=fKey(F.id)+"-"+w,old=localStorage.getItem(k);localStorage.setItem(k,x);render();try{await DB.set("wedding/in/"+ME.code+"/flash/"+F.id,JSON.stringify({i:+x,w}));}catch(e){if(old==null)localStorage.removeItem(k);else localStorage.setItem(k,old);say2("Not saved. Try again.",1);render();}},
+  stall(x){UI.stall=x||null;try{localStorage.setItem("bbb-stall",x||"");}catch(e){}render();},
+  talk(){const p=+$("#vp").value,v=$("#vv").value;act((m,t)=>EN.talk(m,p,v,t));},
+  off(id,y){const s=UI.ps[id];s.off=+y;s.own=null;const e=$("#own_"+id);if(e)e.value="";render();},det(id){const s=UI.ps[id];s.det=!s.det;},why(id,y){const s=UI.ps[id];s.why=s.why.includes(y)?s.why.filter(k=>k!==y):s.why.concat(y);render();},
+  agree(id){const d=EN.dealById(M,id),s=UI.ps[id];if(!SCRIPT)return say2("The lowest prices are not loaded yet. Ask the host.",1);const pr=s.own!=null&&s.own!==""?+s.own:r2(d.list*(1-s.off/100));act((m,t)=>EN.agree(m,id,pr,s.why,SCRIPT.floors[d.v],t),EN.needsCheque(d.v)?"Agreed. Now collect the cheque.":"Booked.");},
+  cheque(id){const n=$("#cq_"+id).value.trim();act((m,t)=>EN.takeCheque(m,id,n,t),"Signed. Send the cheque to the bank desk.");},drop(id){act((m,t)=>EN.dropDeal(m,id,t));},
+  reqok(p,id){const q=requests().find(x=>x.id===id);if(q)act((m,t)=>{const e=q.k==="loan"?EN.giveLoan(m,q.p,q.a,t):EN.giveOd(m,q.p,t);if(e)return e;(m.reqDone[q.p]=m.reqDone[q.p]||{})[id]="yes";},"Approved.");},
+  reqno(p,id){act((m,t)=>{(m.reqDone[p]=m.reqDone[p]||{})[id]="no";EN.alertTo(m,+p,t,"The bank said no to your request. Talk to the banker.","bad");},"Declined.");},
+  dep(id){const r=Math.random();act((m,t)=>EN.deposit(m,id,t,r),"Clearing has started.");},sel(x){UI.sel=UI.sel===+x?null:+x;render();},
+  bloan(){const a=+$("#bl").value,p=UI.sel;$("#bl").value="";act((m,t)=>EN.giveLoan(m,p,a,t),"Loan given.");},bod(){const p=UI.sel;act((m,t)=>EN.giveOd(m,p,t),"Overdraft approved.");},
+  fix(){const a=+$("#fxa").value,n=$("#fxn").value.trim(),p=UI.sel;if(!a||!n)return say2("Type an amount and a reason.",1);$("#fxa").value="";$("#fxn").value="";act((m,t)=>{EN.post(m,p,a,"Correction: "+n,t);},"Entry added.");},
+  jp(x){UI.judge=+x;UI.jt="marks";render();},jrank(){UI.jt="rank";render();},
+  mk(id,y){const p=UI.judge,k=G.marks.find(x=>x.id===id);act(m=>{const v=EN.marksOf(m,p).by[id];(m.marks[p]=m.marks[p]||{})[id]=Math.min(k.max,Math.max(0,(v==null?(+y>0?0:1):Math.round(v))+ +y));});},
+  dtab(x){UI.deskTab=x;render();},go(x){act((m,t)=>GO[x](m,t),STAGE[x]);},
+  arm(x){if(UI.arm!==x){UI.arm=x;clearTimeout(UI.armT);UI.armT=setTimeout(()=>{UI.arm="";render();},5000);return render();}UI.arm="";clearTimeout(UI.armT);
+    if(GO[x])return A.go(x);if(x==="pay")return A.pay();if(x==="codes")return A.codes();
+    if(x==="reopen")return act((m,t)=>{if(m.settled)return "Vendors are already paid.";clearStage(m,"market");m.clock=mkClock("Market closes in",5,t);});
+    if(x==="reset")return act(m=>{const f=EN.fresh();f.rev=m.rev;f.snd=m.snd;f.players.forEach((p,i)=>{p.name=m.players[i].name;p.code=m.players[i].code;});for(const k in m)delete m[k];Object.assign(m,f);},"The round is reset.").then(ok=>{if(ok){DB.set("wedding/in",null).catch(()=>{});UI.deskTab="run";render();}});
+    if(x.startsWith("undo:"))return act((m,t)=>{const d=EN.dealById(m,x.slice(5));if(!d)return false;m.cheques.forEach(q=>{if(q.d!==d.id)return;if(q.s==="cleared")EN.post(m,d.p,q.a,"Cheque returned: "+V[d.v].name,t);q.s="void";});d.s="dropped";EN.alertTo(m,d.p,t,"Your deal with "+V[d.v].name+" was cancelled by the organisers.","warn");},"Deal cancelled.");render();},
+  pay(){act((m,t)=>EN.settle(m,t),"All vendors are paid.");},codes(){act(newCodes,"New codes are ready.");},cards:printCards,
+  lots(){act(m=>{const open=G.clients.flatMap(c=>Array(Math.max(0,2-m.players.filter(p=>p.client===c.id).length)).fill(c.id));const o=shuffle(open);m.players.forEach(p=>{if(!p.client)p.client=o.pop()||null;});},"Drawn by lot.");},
+  ck(x){act((m,t)=>{const c=m.clock;if(!c)return false;if(x==="pause"){c.left=Math.max(0,c.end-t);c.run=false;}else if(x==="run"){c.end=t+c.left;c.run=true;}else{const d=+x*60000;if(c.run)c.end=Math.max(t,c.end+d);else c.left=Math.max(0,c.left+d);}});},
+  turn(x){act((m,t)=>{const r=m.run,pit=m.phase==="pitch";if(!r)return false;if(x==="talk"){r.step="talk";m.clock=mkClock(pit?"Pitch":"Explaining",pit?G.time.talk:G.time.explain,t);}
+    else if(x==="qa"){r.step="qa";m.clock=mkClock("Questions",pit?G.time.qa:G.time.explainQa,t);}else if(x==="next"&&r.cur<NP-1){r.cur++;r.step="wait";m.clock=null;}
+    else if(x==="back"){if(r.step!=="wait"){r.step="wait";}else if(r.cur>0){r.cur--;}m.clock=null;}});},
+  fl1(){act((m,t)=>{if(m.fl.i>=0)return false;openFlash(m,0,t);});},flauto(){act((m,t)=>{m.fl.auto=!m.fl.auto;if(m.fl.auto&&m.fl.nextAt<t)m.fl.nextAt=t+3000;});},flnext(){act((m,t)=>{if(m.fl.done!==m.fl.i+1||m.fl.done>=m.fl.order.length)return false;openFlash(m,m.fl.i+1,t);});},
+  ann(){const x=$("#annx").value.trim();if(!x)return;$("#annx").value="";act((m,t)=>{m.ann={x,t};});},annoff(){act(m=>{m.ann=null;});},snd(){act(m=>{m.snd=!m.snd;});},sndtest(){act((m,t)=>{m.sfx=t;});},
+  rev(){act(m=>{m.reveal=Math.min(NP,m.reveal+1);});},revback(){act(m=>{m.reveal=Math.max(0,m.reveal-1);});},demo(x){demo(x);},
+  full(){aud();const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():d.requestFullscreen&&d.requestFullscreen().catch(()=>{});}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=A[b.dataset.a];if(a)a(b.dataset.x,b.dataset.y);});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("tr[data-a]")){e.preventDefault();e.target.click();}});
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target.dataset.f;
+  if(f==="join"){const p=+$("#who").value,code=$("#code").value.trim().toUpperCase();if(code.length!==5)return say2("Your code has 5 letters or numbers.",1);
+    const off=DB.on("wedding/live/acct/"+code,v=>{const a=parse(v);setTimeout(()=>off(),0);if(!a||a.p!==p)return say2("That code does not match this name.",1);ME={p,code};const j=JSON.stringify(ME);sessionStorage.setItem("bbb-me",j);localStorage.setItem("bbb-me",j);watchMe();render();},()=>say2("Could not check the code. Try again.",1));}
+  if(f==="pin"){const v=$("#pin").value;try{await unlock(v);render();}catch(x){say2(x&&x.code?"That PIN is not right.":(x.message||"Try again."),1);}}});
+document.addEventListener("input",e=>{const i=e.target.dataset.i,k=e.target.dataset.k,v=e.target.value;
+  if(i==="plan"){D[k]=v;saveDraft();}if(i==="borrow"){D.borrow=+v||0;saveDraft();}
+  if(i==="split"){D.split[k]=v===""?0:Math.max(0,+v||0);const b=$("#br_"+k);if(b)b.style.width=Math.min(100,(+v||0)/12*100)+"%";$("#sum").innerHTML=sumText();saveDraft();}
+  if(i==="own"){const s=UI.ps[k];s.own=v===""?null:v;const d=EN.dealById(M,k),b=$("#ag_"+k);if(b)b.textContent=b.textContent.replace(/₹.*/,L(s.own==null?r2(d.list*(1-s.off/100)):+s.own));}});
+document.addEventListener("change",async e=>{const i=e.target.dataset.i,k=e.target.dataset.k,v=e.target.value;
+  if(i==="pick"){D.pick[k]=v;D.split[k]=EN.price(v,ACCT.client);saveDraft();render();}
+  if(i==="name")act(m=>{m.players[+k].name=v.trim()||"Player "+(+k+1);});
+  if(i==="want")act(m=>{m.players[m.run.order[m.run.cur]].want=v||null;});
+  if(i==="alloc")act(m=>{m.players[+k].client=v||null;});
+  if(i==="script"){const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(s.kind!=="band-baaja-budget-script"||!s.flashes||!s.floors)throw 0;await DB.set("wedding/script",JSON.stringify(s));say2("Script loaded.");}catch(x){say2("That is not the wedding script file, or it could not be saved.",1);}}});
+let lastTick="";
+setInterval(()=>{const t=now();document.querySelectorAll(".clock").forEach(e=>{if(!e.dataset.end)return;const l=Math.max(0,e.dataset.end-t);const s=mmss(l);if(e.textContent!==s)e.textContent=s;e.classList.toggle("low",l<30000);e.classList.toggle("zero",l<=0);});
+  if(view()==="screen"&&PUB&&PUB.phase==="flash"&&PUB.fl.done<=PUB.fl.i){const s=Math.ceil((PUB.fl.closeAt-t)/1000);if(s<=10&&s>0&&s!==lastTick){lastTick=s;SFX.tick();}}
+  drive();},250);
+window.addEventListener("hashchange",()=>{lastKey="";render();});
+try{UI.stall=localStorage.getItem("bbb-stall")||null;}catch(e){}
+connect();
+</script>
+</body>
+</html>
