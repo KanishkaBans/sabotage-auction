@@ -80,6 +80,87 @@ body[data-v=screen] .client{color:var(--ink);font-size:1.12rem}.seats{display:fl
 @media(max-width:1000px){.two,.two.w,.two.j,.bank,.planlay,.deskgrid,.duo{grid-template-columns:minmax(0,1fr)}.clients.c4,.clients.c2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.mkt{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 @media(max-width:640px){.card>.t,.card .sx>.t{display:block;overflow-x:auto}.t{font-size:.86rem}.t th,.t td{padding:6px 5px}.req{flex-wrap:wrap}.mark{flex-wrap:wrap}.talk header{flex-wrap:wrap}.offs input{width:84px}.collect input{width:110px}.top{padding:8px 12px;gap:10px;flex-wrap:wrap}.plate{order:5}.plate img{height:16px}.wrap{padding:12px 12px 60px}.strip{padding:8px 14px;gap:18px}.pick,.g2{grid-template-columns:1fr}.split{grid-template-columns:120px 1fr}.barr{display:none}.talks{grid-template-columns:minmax(0,1fr)}.opt{grid-template-columns:34px 1fr}.opt b{grid-column:2}.flash{padding:16px}.flash h2{font-size:1.55rem}.card{padding:14px}.offs label{margin-left:0}.start .row label{min-width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ================= the look: scene, curtains, moments (fx.js draws them) ================= */
+.th-C1{--c:#7a1432;--cd:#4c0a1e;--cl:#e9b84a}.th-C2{--c:#a5480c;--cd:#642904;--cl:#ffd27a}.th-C3{--c:#1f5b39;--cd:#0e3420;--cl:#bfe08a}.th-C4{--c:#2f2a72;--cd:#17143f;--cl:#f4cf6a}
+body{background:#1d040d}
+#app{position:relative;z-index:1}#scene{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(90% 62% at 50% 100%,#7d2430 0%,transparent 70%),radial-gradient(120% 90% at 50% -10%,#6d1531 0%,#45091d 42%,#2a0713 78%)}
+#scene>*{position:absolute}#fxb,#fxf{inset:0;width:100%;height:100%;pointer-events:none}#fxf{position:fixed;z-index:12}
+.ico{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:.4em;flex:none}
+.emb{display:block;fill:none;stroke:var(--cl,#e9b84a);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.emb .f{fill:rgba(255,240,200,.13)}.emb .d{fill:var(--cl,#e9b84a);stroke:none;opacity:.9}
+/* palace */
+.palace{left:0;right:0;bottom:0;width:100%;height:auto;max-height:none;opacity:.95;transition:opacity 1.2s}.palace .fa,.palace .bf{fill:#4d1024}.palace .b{fill:#2c0713;stroke:#79304a;stroke-width:1}.palace .fin{stroke:#c9973a;stroke-width:2}.palace .tip{fill:#f0c766}.palace .ln{stroke:#8d5a2c;stroke-width:1.5;fill:none}.palace .gr{stroke:#c9973a;stroke-width:2}
+.palace .w{fill:#160208;stroke:#6b2c3e;stroke-width:1.2;transition:fill 1.2s,stroke 1.2s}.palace .w.on{fill:#ffc65a;stroke:#ffe8a8}.palace .door1{fill:#8a3b12;stroke:#e9b84a;stroke-width:2}.palace .door2{fill:#ffcf6b}
+.palace .wire{fill:none;stroke:#6b2c3e;stroke-width:1}.palace .lt{fill:#ffd978}.palace .l1{fill:#ff9d3c}.palace .l2{fill:#ff6f9d}
+body[data-ph=lobby] .palace .w.on{animation:glow 5s ease-in-out infinite}body[data-ph=lobby] .palace .w.on:nth-child(3n){animation-delay:-2s}body[data-ph=lobby] .palace .w.on:nth-child(3n+1){animation-delay:-3.6s}@keyframes glow{50%{fill:#f2953a}}
+body[data-fl=on] .palace .w.on{animation:flick 1.7s steps(1) infinite}body[data-fl=on] .palace .w.on:nth-child(2n){animation-delay:-.7s}@keyframes flick{0%,100%{fill:#ffc65a}12%{fill:#5a1420}18%{fill:#ffc65a}61%{fill:#a03a20}66%{fill:#ffc65a}}
+/* garland and rangoli */
+.garland{top:50px;left:0;filter:drop-shadow(0 5px 5px rgba(0,0,0,.35))}
+.rangoli{width:min(86vh,60vw);aspect-ratio:1;left:50%;top:44%;translate:-50% -50%;opacity:.5;transition:left 1.4s ease,top 1.4s ease,scale 1.4s ease,opacity 1.4s ease}.rl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:turn 140s linear infinite;will-change:transform}.r1{animation-duration:100s;animation-direction:reverse}.r2{animation-duration:80s}.r3{animation-duration:60s;animation-direction:reverse}
+.rl path,.rl circle{stroke:none}.rl .k{fill:#b81d58}.rl .o{fill:#e27a12}.rl .g{fill:#e9b84a}.rl .l{fill:none;stroke:#d9a93f;stroke-width:.8}
+body[data-ph=study] .rangoli,body[data-ph=alloc] .rangoli{opacity:.16;scale:1.5}body[data-ph=market] .rangoli{opacity:.1;scale:1.6}body[data-ph=pitch] .rangoli,body[data-ph=explain] .rangoli{left:38%;top:50%;opacity:.24;scale:1.25}body[data-ph=plan] .rangoli,body[data-ph=flash] .rangoli{opacity:.2;scale:1.3}body[data-ph=final] .rangoli{opacity:.24;scale:1.3}body[data-won="1"] .rangoli{opacity:.5;scale:1.1;top:34%}
+/* spotlights, for the results only */
+.beams{inset:0;opacity:0;transition:opacity 1.5s}.beams i{position:absolute;bottom:-12vh;width:26vw;height:135vh;transform-origin:50% 100%;background:linear-gradient(0deg,rgba(255,214,120,.34),rgba(255,214,120,0) 82%);clip-path:polygon(47% 100%,53% 100%,100% 0,0 0);animation:beam 9s ease-in-out infinite alternate}.beams i:nth-child(1){left:-6vw}.beams i:nth-child(2){left:20vw;animation-duration:11s}.beams i:nth-child(3){right:20vw;animation-duration:8s;animation-direction:alternate-reverse}.beams i:nth-child(4){right:-6vw;animation-duration:12s;animation-direction:alternate-reverse}@keyframes beam{from{rotate:-24deg}to{rotate:24deg}}body[data-ph=final] .beams{opacity:.5}body[data-won="1"] .beams{opacity:1}
+body[data-ph=market] .garland,body[data-won="1"] .garland{transform:translateY(-56px)}.garland{transition:transform 1.2s}@media(max-height:800px){.garland{transform:translateY(-56px)}}
+/* which screens show what */
+body:is([data-v=desk],[data-v=vendor],[data-v=bank],[data-v=judge]) #scene>:not(.palace){display:none}body:is([data-v=desk],[data-v=vendor],[data-v=bank],[data-v=judge],[data-v=play]) .palace{opacity:.55}
+body[data-v=play] :is(.beams,.garland){display:none}body[data-v=play] .rangoli{opacity:.12;scale:1.2;left:50%;top:50%}body[data-v=screen] .toran,body[data-v=home] .toran{visibility:hidden;height:0}
+/* clocks: every digit keeps its own space */
+.clock{white-space:nowrap}.clock i{font-style:normal;display:inline-block;width:.62em;text-align:center}.clock i.c{width:.5em}
+body[data-v=screen] .clock,.ring .clock{font-family:var(--fd);font-weight:400}body[data-v=screen] .clock i.c,.ring .clock i.c{width:.32em}
+/* ring of lamps */
+.ring{position:relative;display:grid;place-items:center;width:min(56vh,40vw);aspect-ratio:1}.ring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ring .in{display:grid;justify-items:center;gap:.3em;text-align:center}.ring .in p{font-size:clamp(1rem,1.7vw,1.7rem);color:#f3e3cf}.ring .mega{font-size:clamp(3.4rem,min(9vw,14.5vh),9rem)}
+.lamp .dy{fill:#a8571f}.lamp .fl{fill:#ffcb5c;opacity:0;transition:opacity .5s}.lamp.on .fl{opacity:1}.lamp.on:nth-child(3n) .fl{animation:lampf 1.3s ease-in-out infinite}.lamp.on:nth-child(3n+1) .fl{fill:#ffb03a}@keyframes lampf{50%{fill:#ff8a2a}}.ring.sm{width:150px}.ring.sm .huge{font-size:2rem}.flash .lamp:not(.on) .dy{fill:#d9bf98}.flash .lamp.on .fl{fill:#ef8a14}
+/* projector type */
+.scr{min-height:calc(100vh - 62px);padding:70px 40px 20px;position:relative}.stg{color:var(--gold2)}
+.sbig h1,.fscreen h1,.stand h1{color:#fbe3a2;text-shadow:0 1px 0 #b98324,0 3px 0 #7d5312,0 16px 34px rgba(0,0,0,.6)}.sbig p{color:#f7e6cd;max-width:min(60ch,88vw)}
+.s-lobby{align-content:start;padding-top:15vh}.title h1{font-size:clamp(3.4rem,10.4vw,11rem);line-height:.98}.title h1 span{display:inline-block}.title p{font-size:clamp(1.1rem,1.75vw,1.8rem);max-width:none;background:rgba(29,4,13,.55);border-radius:99px;padding:6px 26px}
+body.enter .title h1 span{animation:drop .9s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*.16s)}@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-4deg)}}
+.mid.mid{font-size:clamp(2.2rem,4.6vw,4.6rem)}.s-plan .seat{background:#2a0713}.s-plan .seat.on{background:linear-gradient(180deg,#ffd978,#d9a33a);color:#33100a}.s-plan .ring{width:min(50vh,36vw)}.s-plan .sbig,.s-flash .sbig{gap:10px}
+.duo{grid-template-columns:1fr minmax(260px,24vw)}.stand{display:grid;justify-items:center;gap:12px;text-align:center}.stand h1{font-size:clamp(3rem,7.4vw,7.4rem)}.stand .eye{font-size:clamp(1rem,1.6vw,1.6rem);color:var(--gold)}.stand .ring{width:min(47vh,36vw)}.nextup{font-size:clamp(1.6rem,3vw,3rem);color:#f7e6cd}.duo .order{background:rgba(29,4,13,.72);border:1px solid var(--gold3);border-radius:14px;padding:12px}.own{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:62vw}.own span{background:rgba(29,4,13,.8);border:1px solid var(--gold3);border-radius:99px;padding:4px 16px;color:#fff3d8;font-weight:600;font-size:clamp(.95rem,1.25vw,1.3rem)}
+body.enter .stand h1{animation:slam .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes slam{from{opacity:0;transform:scale(1.7)}}
+/* client windows: each family has its own colour and picture */
+.client{border-radius:150px 150px 14px 14px;padding:0 0 18px;overflow:hidden;box-shadow:0 0 0 1px var(--gold),0 16px 34px rgba(10,0,4,.5);border:4px solid #fffaf0}.client>:not(.pic){margin-left:20px;margin-right:20px}.client .pic{background:radial-gradient(80% 100% at 50% 100%,var(--c),var(--cd));padding:26px 0 14px;border-bottom:3px solid var(--gold);display:grid;place-items:center}.client .emb{width:118px}.client h3{color:var(--c)}.client .seat{border-color:var(--line)}.client .seat.on{border-color:var(--gold3)}
+body[data-v=screen] .client .emb{width:min(11vw,20vh)}body[data-v=screen] .client .pic{padding-top:min(26px,3vh)}body.enter .clients .client{animation:risein .8s cubic-bezier(.2,1.1,.4,1) both}.clients .client:nth-child(2){animation-delay:.14s!important}.clients .client:nth-child(3){animation-delay:.28s!important}.clients .client:nth-child(4){animation-delay:.42s!important}@keyframes risein{from{opacity:0;transform:translateY(70px)}}
+body[data-v=screen]:not(.enter) .tour .client{animation:look 32s ease-in-out infinite}body:not(.enter) .tour .client:nth-child(2){animation-delay:8s!important}body:not(.enter) .tour .client:nth-child(3){animation-delay:16s!important}body:not(.enter) .tour .client:nth-child(4){animation-delay:24s!important}@keyframes look{0%,24%,100%{transform:none}3%,21%{transform:translateY(-10px) scale(1.055);box-shadow:0 0 0 3px #ffd978,0 26px 50px rgba(10,0,4,.7)}}
+/* market */
+.s-market{align-content:start;gap:12px;padding-top:58px}.s-market .shead h1{font-size:clamp(2rem,3.6vw,3.8rem)}.s-market .huge{font-size:clamp(2.6rem,4.8vw,5rem)}.lit{display:flex;gap:12px;align-items:center;color:#f3e3cf;line-height:1.2;font-size:clamp(.9rem,1.1vw,1.15rem)}.lit b{font:400 clamp(2.4rem,4vw,4rem)/1 var(--fd);color:#ffcf6b}
+.mkt{gap:14px}.mkt section{gap:8px;align-content:start}.mkt h3{font-size:clamp(1.15rem,1.5vw,1.6rem)}.awn{height:26px;margin-bottom:2px;background:repeating-linear-gradient(90deg,#d6246e 0 22px,#ffe9b8 22px 44px);-webkit-mask:radial-gradient(circle at 11px 13px,#000 11px,transparent 11.5px) 0 0/22px 26px repeat-x,linear-gradient(#000,#000) 0 0/100% 13px no-repeat;mask:radial-gradient(circle at 11px 13px,#000 11px,transparent 11.5px) 0 0/22px 26px repeat-x,linear-gradient(#000,#000) 0 0/100% 13px no-repeat}.mkt section:nth-child(even) .awn{background:repeating-linear-gradient(90deg,#e27a12 0 22px,#ffe9b8 22px 44px)}
+.mv{min-height:0;padding:9px 14px;gap:4px;background:linear-gradient(180deg,#6b1530,#3f0a1d);box-shadow:0 6px 14px rgba(10,0,4,.4)}.mv b{font-size:clamp(1rem,1.25vw,1.3rem)}.mv small{font-size:clamp(.88rem,1.05vw,1.1rem)}.mv.hot{animation:hot 1.4s ease-in-out infinite}@keyframes hot{50%{box-shadow:0 0 0 5px rgba(255,138,60,.35)}}.mv .dots i.on{background:#ffcf6b}.mv.full .dots i{border-color:#5a2a0a}.mv.full .dots i.on{background:#5a1024}
+.s-market .ticks{grid-column:2/5;grid-row:1;align-self:end;border:1px solid var(--gold3);background:rgba(29,4,13,.86);border-radius:12px;padding:12px 20px;font-size:clamp(1rem,1.3vw,1.4rem);gap:4px;max-height:none}.mkt section{grid-row:1;min-width:0}.mkt section:nth-child(1){grid-column:1}.mkt section:nth-child(2){grid-column:2}.mkt section:nth-child(3){grid-column:3}.mkt section:nth-child(4){grid-column:4}.mkt section:nth-child(5){grid-column:5}
+/* flash on the projector */
+.s-flash .fscreen{grid-template-columns:1fr auto;align-items:center;gap:40px;text-align:left}.ftxt{display:grid;gap:20px;justify-items:start}.s-flash .fscreen h1{font-size:clamp(2.6rem,5.4vw,5.8rem);max-width:15ch}.s-flash .seats{justify-content:flex-start}.dot.on{animation:slam .35s}
+body[data-fl=on] #scene:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 22vh 4vh rgba(214,30,60,.62);animation:alarm 2.4s ease-in-out infinite}@keyframes alarm{50%{opacity:.35}}body[data-v=play][data-fl=on] #scene:after{opacity:.8}
+/* results */
+.board li{background:rgba(29,4,13,.6);opacity:1;color:#b99a72}.board li.on{color:#fff3d8}.s-final{align-content:center}.win .emb{width:min(17vw,20vh)}.win h1{font-size:clamp(4rem,12vw,12rem)}.win{gap:4px}.board.sm li{background:rgba(29,4,13,.78)}
+/* curtain */
+#over{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}#curtain{position:absolute;inset:0;visibility:hidden;z-index:2}#curtain i{position:absolute;top:-2vh;bottom:-2vh;width:51.5%;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 16% 78%,rgba(0,0,0,.5)),repeating-linear-gradient(90deg,#4d0819 0,#8f1734 3.200vw,#c02a4c 4.400vw,#7c102b 6.200vw,#4d0819 8vw);transition:transform .95s cubic-bezier(.7,0,.25,1)}#curtain i:nth-child(1){left:0;transform:translateX(-104%);border-right:10px solid #e2ae42}#curtain i:nth-child(2){right:0;transform:translateX(104%);border-left:10px solid #e2ae42}
+#curtain.shut,#curtain.open{visibility:visible}#curtain.shut i{transform:none;animation:none}#curtain.open i{transition-duration:1.25s}#curtain.open i:nth-child(1){transform:translateX(-104%)}#curtain.open i:nth-child(2){transform:translateX(104%)}
+#ctitle{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:92vw;display:grid;text-align:center;gap:6px;background:radial-gradient(100% 120% at 50% 0,#6d1531,#3b0919);border:3px solid #e2ae42;outline:1px solid #e2ae42;outline-offset:-12px;border-radius:26px;padding:34px 4vw 38px;box-shadow:0 24px 60px rgba(0,0,0,.6);opacity:0;transition:opacity .3s;color:#ffe9b8}#curtain.shut #ctitle{opacity:1;transition:opacity .5s .75s}#ctitle span{font-weight:700;letter-spacing:.06em;font-size:clamp(1rem,2vw,2rem);color:#f7c95f}#ctitle b{font:400 clamp(2.6rem,8vw,8.500rem)/1 var(--fd);text-shadow:0 3px 0 #6b0f26,0 14px 30px rgba(0,0,0,.6);text-wrap:balance;padding:0 4vw}
+/* moments */
+#moment{position:absolute;inset:0;display:none;place-items:center;transition:opacity .3s}#moment.on,#moment.off{display:grid}#moment.off{opacity:0}.mo{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 50%,rgba(29,4,13,.9),rgba(29,4,13,.55))}.mo.solid{background:radial-gradient(80% 80% at 50% 40%,#8a1b3c,#3b0919 60%,#1d040d)}.mo.red{background:radial-gradient(70% 70% at 50% 50%,#d61e3c,#6d0a1c 70%,#2a0713)}
+#moment .deal{position:relative;background:linear-gradient(180deg,#fffaf0,#fbeed4);border:4px solid #fff;outline:2px solid var(--gold);border-top:18px solid var(--c);border-radius:14px;padding:26px 60px 30px;text-align:center;display:grid;gap:4px;min-width:min(620px,80vw);box-shadow:0 30px 70px rgba(0,0,0,.6);animation:card .55s cubic-bezier(.2,1.3,.4,1) both}@keyframes card{from{opacity:0;transform:translateY(-60vh) rotate(-9deg)}}#moment .deal .cat{color:var(--c);font-weight:700;font-size:1.3rem}#moment .deal>b{font:400 clamp(2.4rem,4.8vw,4.6rem)/1.05 var(--fd);color:var(--ink)}#moment .deal p{font-size:clamp(1.5rem,2.4vw,2.3rem);font-weight:700;color:var(--c)}#moment .deal p small{display:block;font-size:.6em;font-weight:600}
+#moment .stamp{position:absolute;right:-34px;bottom:-26px;font:400 clamp(2rem,3.4vw,3.4rem)/1 var(--fd);color:#14713f;background:rgba(255,250,240,.94);border:6px double #14713f;border-radius:12px;padding:12px 24px;rotate:-10deg;animation:stamp .3s .42s cubic-bezier(.3,0,.6,1) both}@keyframes stamp{from{opacity:0;transform:scale(3.4)}}
+#moment .full{text-align:center;display:grid;gap:8px;padding:30px 60px;border:8px solid #ffcf6b;outline:4px dotted #fff3d8;outline-offset:-20px;border-radius:18px;background:#b3123b;color:#fff3d8;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:swing 1s cubic-bezier(.3,1.5,.5,1) both;transform-origin:50% -40vh}@keyframes swing{from{opacity:0;transform:rotate(-24deg)}}#moment .full i{font-style:normal;font-weight:700;font-size:clamp(1.3rem,2.2vw,2.2rem)}#moment .full b{font:400 clamp(4rem,11vw,11rem)/.95 var(--fd);color:#ffdf8a}#moment .full span{font-size:1.4rem}
+#moment .torn{text-align:center;color:#fff3d8;display:grid;grid-template-columns:auto auto;justify-content:center;gap:0 20px;font-size:1.5rem}#moment .torn b{font:400 clamp(3rem,8vw,8rem)/1.1 var(--fd);background:#fbeed4;color:var(--bad);padding:12px 34px}#moment .torn b:nth-child(1){clip-path:polygon(0 0,100% 0,95% 18%,100% 36%,94% 55%,99% 74%,95% 100%,0 100%);animation:tearl .7s .35s both}#moment .torn b:nth-child(2){clip-path:polygon(5% 0,100% 0,100% 100%,5% 100%,9% 74%,4% 55%,10% 36%,5% 18%);animation:tearr .7s .35s both}#moment .torn span{grid-column:1/-1;margin-top:24px;font-size:clamp(1.3rem,2.2vw,2.2rem)}@keyframes tearl{from{transform:translateX(18px)}to{transform:rotate(-7deg)}}@keyframes tearr{from{transform:translateX(-18px)}to{transform:rotate(6deg) translateY(16px)}}
+#moment .twist{display:grid;justify-items:center;color:#fff3d8;animation:slam .4s both}#moment .twist span,#moment .twist i{font:400 clamp(2rem,5vw,5rem)/1 var(--fd)}#moment .twist b{font:400 clamp(12rem,46vh,34rem)/.9 var(--fd);color:#ffdf8a;text-shadow:0 10px 0 #5a0817}
+#moment .warn{text-align:center;color:#fff3d8;display:grid;justify-items:center;animation:slam .5s both}#moment .warn b{font:400 clamp(9rem,40vh,28rem)/.9 var(--fd);color:#ffcf6b}#moment .warn span{font:400 clamp(2rem,4.4vw,4.4rem)/1 var(--fd)}#moment .warn i{font-style:normal;font-size:clamp(1.2rem,2vw,2rem);margin-top:14px}
+#moment .tie{display:grid;justify-items:center;gap:4px;text-align:center;color:#fff3d8;background:linear-gradient(180deg,var(--c),var(--cd));border:5px solid #f0c766;border-radius:26px;padding:26px 80px 34px;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:slam .5s cubic-bezier(.2,1.3,.4,1) both}#moment .tie .emb{width:min(22vw,26vh)}#moment .tie span{font:400 clamp(3rem,7vw,7rem)/1 var(--fd);color:#ffe9b8}#moment .tie i{font-style:normal;font-size:clamp(1.2rem,2vw,2rem)}#moment .tie b{font:400 clamp(2rem,4.4vw,4.2rem)/1.05 var(--fd);color:var(--cl)}
+#moment .place{display:grid;justify-items:center;gap:10px;text-align:center;color:#fff3d8}#moment .place>span{font:400 clamp(2rem,5vw,5rem)/1 var(--fd);color:#ffcf6b}#moment .place .nm{display:grid;justify-items:center;gap:6px;animation:slam .5s .35s cubic-bezier(.2,1.4,.4,1) both}#moment .place.podium .nm{animation-delay:1.9s}#moment .place.first .nm{animation-delay:3.3s}#moment .place.podium>span{animation:beat .5s ease-in-out 4}#moment .place.first>span{animation-iteration-count:7}@keyframes beat{50%{transform:scale(1.13)}}#moment .place .emb{width:min(24vw,26vh)}#moment .place b{font:400 clamp(3.4rem,11vw,11rem)/1 var(--fd);color:#ffe9b8;text-shadow:0 3px 0 #8e5a10,0 16px 34px rgba(0,0,0,.6)}#moment .place em{font-style:normal;font-size:clamp(1.5rem,3vw,3rem);font-weight:700}#moment .place.first b{font-size:clamp(4rem,15vw,15rem)}
+/* the sealed invitation on each player's laptop */
+#moment .env{position:relative;width:min(560px,86vw);aspect-ratio:1.5;perspective:1200px;animation:card .8s cubic-bezier(.2,1.1,.4,1) both}#moment .env>*{position:absolute}#moment .env .back{inset:0;background:#8f1734;border-radius:10px}#moment .env .front{inset:0;background:linear-gradient(180deg,#b3264a,#8f1734);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:10px}#moment .env .flap{inset:0 0 auto 0;height:62%;background:linear-gradient(180deg,#d13a60,#a81f41);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;animation:flap .8s 1.7s ease-in both}@keyframes flap{60%{z-index:3}to{transform:rotateX(180deg);z-index:0}}
+#moment .env .seal{left:50%;top:58%;width:84px;height:84px;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;font:400 1.4rem var(--fd);color:#6b430b;background:radial-gradient(circle at 36% 30%,#ffe9a8,#d9a33a 60%,#a8741a);box-shadow:0 4px 10px rgba(0,0,0,.4);animation:seal .5s 1.25s ease-in both;z-index:4}@keyframes seal{30%{transform:scale(1.2)}to{opacity:0;transform:scale(.3) rotate(40deg)}}
+#moment .env .letter{left:5%;right:5%;top:6%;bottom:6%;background:linear-gradient(180deg,#fffaf0,#fbeed4);border:3px solid var(--c);outline:1px solid var(--gold);outline-offset:-10px;border-radius:8px;display:grid;align-content:center;justify-items:center;gap:3px;text-align:center;color:var(--ink);animation:letter 1.1s 2.4s cubic-bezier(.3,1,.4,1) both;z-index:1}@keyframes letter{45%{transform:translateY(-86%);z-index:1}46%{z-index:5}to{transform:translateY(0) scale(1.24);z-index:5}}#moment .env .front{z-index:2}#moment .env .flap{z-index:3}#moment .env .letter .emb{width:40%;background:radial-gradient(80% 100% at 50% 100%,var(--c),var(--cd));border-radius:80px 80px 8px 8px;padding:12px 16px}#moment .env .letter span{font-weight:600;margin-top:6px}#moment .env .letter b{font:400 clamp(1.8rem,5vw,3rem)/1.05 var(--fd);color:var(--c)}#moment .env .letter i{font-style:normal;color:var(--mute)}#moment .env>p{left:0;right:0;bottom:-86px;text-align:center;color:#ffe9b8;font:400 1.5rem var(--fd)}
+/* player laptops */
+.strip{background:linear-gradient(90deg,var(--c,#5b1029),var(--cd,#3b0919));border-bottom:2px solid var(--gold);min-height:66px}.strip>.emb{width:66px;margin:-4px -14px -4px 0}.strip>div{position:relative}.delta{position:absolute;left:0;top:100%;margin-top:4px;z-index:5;font:700 1rem var(--fn);white-space:nowrap;border-radius:8px;padding:3px 10px;background:var(--good);color:#fff;animation:delta 2.6s both}.delta.down{background:var(--bad)}@keyframes delta{0%{opacity:0;transform:translateY(-14px)}12%,75%{opacity:1;transform:none}to{opacity:0;transform:translateY(16px)}}
+.trail{padding-bottom:14px}.trail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.trail li{display:grid;justify-items:center;gap:6px;text-align:center;font-size:.84rem;font-weight:600;color:var(--mute);position:relative}.trail li:not(:first-child):before{content:"";position:absolute;top:29px;right:calc(50% + 34px);width:calc(100% - 62px);border-top:3px dotted #d9bf98}.trail .ico{width:60px;height:60px;margin:0;padding:15px;border-radius:50% 50% 12px 12px;border:2px dashed #cbb087;color:#b39a76;background:#fff}.trail li.on{color:var(--c)}.trail li.on .ico{color:#ffe9b8;border:2px solid var(--gold);background:linear-gradient(180deg,var(--c),var(--cd));box-shadow:0 0 0 4px rgba(255,207,107,.45)}.trail li.on:not(:first-child):before{border-color:var(--gold)}
+#pop{position:fixed;right:22px;top:148px;z-index:11;width:min(400px,88vw);transform:translateX(120%);transition:transform .45s cubic-bezier(.2,1.2,.4,1);pointer-events:none;visibility:hidden}#pop.on{transform:none;visibility:visible}#pop>div{background:linear-gradient(180deg,#fffaf0,#fbeed4);border:2px solid var(--gold);border-left:12px solid var(--warn);border-radius:12px;padding:14px 18px;font-weight:600;font-size:1.05rem;box-shadow:0 16px 40px rgba(10,0,4,.55)}#pop .good{border-left-color:var(--good)}#pop .bad{border-left-color:var(--bad);animation:shake .5s .3s}#pop .fam{border-left-color:#d6246e;font-size:1.2rem;font-family:Georgia,serif;font-weight:400}#pop .fam b{display:block;font:700 .95rem var(--fb);color:#b81d58}@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.flash{border-width:3px}.flash .fh{margin:-8px 0 -14px}.tw{font:400 1.7rem var(--fd);color:var(--mute)}.tw b{font-weight:400;font-size:3.4rem;color:var(--bad)}body.enter .flash{animation:slam .45s cubic-bezier(.2,1.2,.4,1) both}body.enter .opt{animation:risein .5s both}.opt:nth-child(1){animation-delay:.25s!important}.opt:nth-child(2){animation-delay:.37s!important}.opt:nth-child(3){animation-delay:.49s!important}
+.meter{display:block;height:10px;border-radius:9px;background:#efdfc1;overflow:hidden;margin-top:4px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#d6246e,#f08a12,#f7b52a)}body.enter .meter i{animation:grow 1.4s ease-out both}@keyframes grow{from{width:0}}.wonit{padding:30px 20px 10px}.wonit h2{font-size:3.6rem}.hello{padding:10vh 20px}
+.home{padding-top:15vh}.door{padding:16px 18px;grid-template-columns:auto 1fr;column-gap:14px;background:linear-gradient(180deg,#6b1530,#3f0a1d)}.door .ico{grid-row:span 2;width:44px;height:44px;padding:9px;margin:0;border-radius:50% 50% 8px 8px;background:var(--plate);color:#33100a}.door span{grid-column:2}.hero h1{text-shadow:0 1px 0 #b98324,0 3px 0 #7d5312,0 16px 34px rgba(0,0,0,.6)}
+.wcard{max-width:760px;margin:0 auto;text-align:center;color:var(--ink);background:linear-gradient(180deg,#fffaf0,#fbeed4);border:8px solid var(--c);outline:2px solid var(--gold);outline-offset:-18px;border-radius:220px 220px 18px 18px;overflow:hidden;padding-bottom:26px;box-shadow:0 26px 60px rgba(10,0,4,.6)}.wcard .pic{background:radial-gradient(80% 100% at 50% 100%,var(--c),var(--cd));padding:24px 0 10px;border-bottom:3px solid var(--gold);margin-bottom:10px}.wcard .emb{width:118px;margin:0 auto}.wcard h2{font:400 2.7rem/1.1 var(--fd);color:var(--c)}.wcard h3{font:400 2.1rem/1.15 var(--fd);color:var(--ink)}.wcard ul{list-style:none;margin:10px 44px 12px;padding:12px 0;border:solid var(--line);border-width:1px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 12px}.wcard li{display:grid;justify-items:center;gap:2px;line-height:1.2;align-content:start}.wcard li .ico{width:34px;height:34px;margin:0 0 4px;color:var(--c)}.wcard li small{color:var(--mute)}.wcard footer{display:flex;justify-content:center;align-items:center;gap:22px;font-weight:600;padding:0 40px}.wcard footer b{font:400 1.7rem var(--fd);color:var(--c)}.keep{text-align:center;color:#f3e3cf;margin:12px 0 26px}
+@media(max-width:700px){.wcard ul{grid-template-columns:1fr 1fr;margin:14px 26px}.wcard footer{flex-wrap:wrap;gap:4px 16px}.wcard{border-radius:120px 120px 18px 18px}.wcard h2{font-size:2.3rem}}
+@media(max-width:1000px){.trail ol{grid-template-columns:repeat(4,1fr)}.trail li:before{display:none}.s-flash .fscreen{grid-template-columns:1fr;justify-items:center}}
+@media(prefers-reduced-motion:reduce){#fxb,#fxf,#moment .env .front,#moment .env .flap,#moment .env .seal{display:none}}
 </style>
 </head>
 <body>
@@ -116,8 +197,8 @@ window.dispatchEvent(new Event("fb-ready"));
 <!-- every public number of the round: clients, vendors, bank rules, timings, marks. The rule sheet builder reads this block. -->
 <script id="game" type="application/json">
 {
-"bank":{"budget":30,"loanMax":6,"loanRate":0.10,"odMax":3,"odRate":0.15,"bounce":0.05,"advance":0.25,"clearMin":5,"clearMax":8},
-"time":{"study":30,"talk":2,"qa":3,"alloc":8,"plan":20,"market":60,"break":10,"flash":100,"gap":12,"explain":5,"explainQa":3,"turn":3,"judge":15},
+"bank":{"budget":30,"loanMax":6,"loanRate":0.10,"odMax":3,"odRate":0.15,"bounce":0.05,"advance":0.25},
+"time":{"study":10,"talk":2,"qa":3,"alloc":8,"plan":20,"market":60,"break":10,"flash":100,"gap":12,"explain":5,"explainQa":3,"turn":3,"judge":15},
 "cats":[
 {"id":"venue","name":"Venue","live":1,"stall":"venue"},
 {"id":"decor","name":"Decor","live":1,"stall":"venue"},
@@ -202,7 +283,7 @@ const V={},C={},CAT={};G.vendors.forEach(v=>V[v.id]=v);G.clients.forEach(c=>C[c.
 const LIVE=G.cats.filter(c=>c.live).map(c=>c.id),FIXED=G.cats.filter(c=>!c.live).map(c=>c.id);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const PHASES=["lobby","study","pitch","alloc","plan","market","settle","flash","explain","final"];
-const HOLDS=["cheque","clearing","booked"];           /* a deal in one of these states holds a slot */
+const HOLDS=["cheque","booked"];           /* a deal in one of these states holds a slot */
 const OPEN=["talk","agreed"];
 
 function fresh(){return{v:1,rev:0,phase:"lobby",clock:null,
@@ -275,18 +356,19 @@ function takeCheque(m,id,no,t){const d=dealById(m,id);if(d&&d.s==="lost")return 
   if(slotsLeft(m,d.v)<=0)return V[d.v].name+" is fully booked.";
   const cat=V[d.v].cat;if(held(m,d.p,cat))return nm(m,d.p)+" already has a "+CAT[cat].name.toLowerCase()+" deal.";
   const room=roomFor(m,d.p,cat);if(d.price>room+1e-9)return "Over budget now. "+nm(m,d.p)+" can only go up to ₹"+room+" lakh here.";
-  const q={id:"q"+(m.n++),d:d.id,p:d.p,a:adv(d.price),no:String(no||""),s:"given",t,due:0};m.cheques.push(q);
-  lock(m,d,"cheque",t);feed(m,t,nm(m,d.p)+" signed "+V[d.v].name,"deal");alertTo(m,d.p,t,V[d.v].name+" took your cheque for ₹"+q.a+" lakh. Keep that much in the bank.","good");}
+  const q={id:"q"+(m.n++),d:d.id,p:d.p,a:adv(d.price),no:String(no||""),s:"given",t};m.cheques.push(q);
+  lock(m,d,"cheque",t);feed(m,t,nm(m,d.p)+" signed "+V[d.v].name,"deal");alertTo(m,d.p,t,V[d.v].name+" took your cheque for ₹"+q.a+" lakh. Keep that much in the bank until the banker approves it.","good");}
 function dropDeal(m,id,t){const d=dealById(m,id);if(!d||!OPEN.includes(d.s))return "Only open talks can be closed.";d.s="dropped";}
-function deposit(m,qid,t,rnd){const q=m.cheques.find(x=>x.id===qid);if(!q||q.s!=="given")return "This cheque is already in.";
-  q.s="clearing";q.t=t;q.due=t+Math.round((B.clearMin+(B.clearMax-B.clearMin)*rnd)*60000);const d=dealById(m,q.d);d.s="clearing";}
-function clearOne(m,q,t){const d=dealById(m,q.d),b=bal(m,q.p),room=r2(b+(m.od[q.p]?B.odMax:0));
-  if(room+1e-9>=q.a){q.s="cleared";d.s="booked";post(m,q.p,-q.a,"Cheque to "+V[d.v].name,t);alertTo(m,q.p,t,"Your cheque to "+V[d.v].name+" cleared. Booked.","good");feed(m,t,nm(m,q.p)+"'s cheque to "+V[d.v].name+" cleared","bank");}
-  else{q.s="bounced";d.s=m.phase==="market"?"agreed":"lost";const f=r2(q.a*B.bounce);post(m,q.p,-f,"Fine: bounced cheque to "+V[d.v].name,t);
-    alertTo(m,q.p,t,"Your cheque to "+V[d.v].name+" bounced. Fine ₹"+f+" lakh. The vendor is free to sign someone else.","bad");feed(m,t,nm(m,q.p)+"'s cheque to "+V[d.v].name+" bounced","bounce");}
-  q.t=t;}
-function clearDue(m,t,all){let n=0;m.cheques.slice().sort((a,b)=>a.due-b.due).forEach(q=>{if(all&&q.s==="given"){q.s="clearing";q.due=t;}
-  if(q.s==="clearing"&&(all||q.due<=t)){clearOne(m,q,t);n++;}});return n;}
+/* A cheque waits at the bank until the banker decides. Only an approved cheque pays the vendor. */
+const canSpend=(m,p)=>r2(bal(m,p)+(m.od[p]?B.odMax:0));
+const waiting=m=>m.cheques.filter(q=>q.s==="given");
+function approve(m,qid,t){const q=m.cheques.find(x=>x.id===qid);if(!q||q.s!=="given")return "This cheque is already decided.";
+  if(canSpend(m,q.p)+1e-9<q.a)return nm(m,q.p)+" does not have enough money for this cheque.";const d=dealById(m,q.d);
+  q.s="paid";q.t=t;d.s="booked";post(m,q.p,-q.a,"Cheque to "+V[d.v].name,t);alertTo(m,q.p,t,"The banker approved your cheque. "+V[d.v].name+" is paid ₹"+q.a+" lakh and booked.","good");feed(m,t,"The bank paid "+V[d.v].name+" for "+nm(m,q.p),"bank");}
+function bounce(m,qid,t){const q=m.cheques.find(x=>x.id===qid);if(!q||q.s!=="given")return "This cheque is already decided.";
+  if(canSpend(m,q.p)+1e-9>=q.a)return "There is enough money for this cheque. Approve it.";const d=dealById(m,q.d),f=r2(q.a*B.bounce);
+  q.s="bounced";q.t=t;d.s=m.phase==="market"?"agreed":"lost";post(m,q.p,-f,"Fine: bounced cheque to "+V[d.v].name,t);
+  alertTo(m,q.p,t,"Your cheque to "+V[d.v].name+" bounced. Fine ₹"+f+" lakh. The vendor is free to sign someone else.","bad");feed(m,t,nm(m,q.p)+"'s cheque to "+V[d.v].name+" bounced","bounce");}
 
 /* ---- must haves ---- */
 function mustOk(m,p,id){const has=(cat,tag)=>{const v=vendorFor(m,p,cat);return !!(v&&V[v].tags.includes(tag));},cl=C[m.players[p].client];
@@ -304,14 +386,14 @@ function setPlan(m,p,pl){if(!pl)return;const o={};["one","idea","more","save","h
 function openMarket(m,t){m.players.forEach((pl,p)=>{if(!pl.client)return;if(!m.plans[p])setPlan(m,p,{});
     FIXED.forEach(c=>{if(!m.plans[p].pick[c]){m.plans[p].pick[c]=G.vendors.find(v=>v.cat===c&&v.cls==="Basic").id;m.plans[p].late=1;}});
     const c=C[pl.client];if(c.upfront&&!m.paidUp)post(m,p,c.upfront,"First payment from the client",t);});m.paidUp=true;m.phase="market";}
-function settle(m,t){if(m.settled)return "Already settled.";clearDue(m,t,true);
+function settle(m,t){if(m.settled)return "Already settled.";if(waiting(m).length)return "Approve or bounce every waiting cheque first.";
   m.players.forEach((pl,p)=>{if(!pl.client)return;const c=C[pl.client];
     m.deals.forEach(d=>{if(d.p===p&&OPEN.includes(d.s))d.s="dropped";});
     LIVE.forEach(cat=>{if(held(m,p,cat))return;const v=G.vendors.find(x=>x.cat===cat&&x.cls==="Basic");
       m.deals.push({id:"d"+(m.n++),p,v:v.id,s:"booked",list:price(v.id,c.id),price:price(v.id,c.id),why:[],auto:1,t});
       alertTo(m,p,t,"You had no "+CAT[cat].name.toLowerCase()+" deal, so you were given "+v.name+" at full price.","bad");});
     post(m,p,r2(B.budget-c.upfront+c.extra),"Rest of the client's money"+(c.extra?" (with ₹"+c.extra+" lakh for paying late)":""),t);
-    let due=0;LIVE.forEach(cat=>{const d=held(m,p,cat);due+=d.price-(m.cheques.some(q=>q.d===d.id&&q.s==="cleared")?adv(d.price):0);});
+    let due=0;LIVE.forEach(cat=>{const d=held(m,p,cat);due+=d.price-(m.cheques.some(q=>q.d===d.id&&q.s==="paid")?adv(d.price):0);});
     post(m,p,-due,"Balance paid to your 5 market vendors",t);
     post(m,p,-FIXED.reduce((s,x)=>s+costOf(m,p,x),0),"Hotel, transport and staff",t);
     pl.must=musts(m,p);});m.settled=true;feed(m,t,"All vendors are paid","bank");}
@@ -353,14 +435,14 @@ function ranking(m){return m.players.map((pl,p)=>{const k=marksOf(m,p),b=k.by;re
 
 /* ---- what each side may see ---- */
 function pubView(m){const o={v:1,rev:m.rev,phase:m.phase,clock:m.clock,players:m.players.map((p,i)=>({name:p.name,client:p.client,in:!!(m.plans[i]&&m.plans[i].done)})),run:m.run,
-    slots:{},deals:m.deals.filter(d=>["talk","agreed","cheque","clearing","booked"].includes(d.s)&&!d.auto).map(d=>({p:d.p,v:d.v,s:d.s})),feed:m.feed.slice(0,30),ann:m.ann,snd:m.snd,sfx:m.sfx,settled:m.settled,closed:m.closed,
+    slots:{},deals:m.deals.filter(d=>["talk","agreed","cheque","booked"].includes(d.s)&&!d.auto).map(d=>({p:d.p,v:d.v,s:d.s})),feed:m.feed.slice(0,30),ann:m.ann,snd:m.snd,sfx:m.sfx,settled:m.settled,closed:m.closed,
     fl:{i:m.fl.i,n:m.fl.order.length,title:m.fl.title||"",openAt:m.fl.openAt,closeAt:m.fl.closeAt,done:m.fl.done||0,nIn:m.fl.nIn||0}};
   G.vendors.forEach(v=>{if(v.slots)o.slots[v.id]=slotsLeft(m,v.id);});
   if(m.phase==="final"&&m.reveal>0){const r=ranking(m);o.final=r.map((x,i)=>i>=r.length-m.reveal?{name:x.name,client:x.client,total:x.total}:null);}
   return o;}
 function acctView(m,p,script){const pl=m.players[p],R=m.fl.res[p]||{};
   const o={rev:m.rev,p,client:pl.client,bal:bal(m,p),led:(m.led[p]||[]).slice(-60),loan:loanOf(m,p),od:!!m.od[p],odUsed:odUsed(m,p),fee:r2(interest(m,p)+odFee(m,p)),
-    deals:dealsOf(m,p).filter(d=>d.s!=="dropped").map(d=>({id:d.id,v:d.v,s:d.s,price:d.price,list:d.list,auto:d.auto||0})),cheques:m.cheques.filter(q=>q.p===p).map(q=>({a:q.a,no:q.no,s:q.s,due:q.due,v:dealById(m,q.d).v})),
+    deals:dealsOf(m,p).filter(d=>d.s!=="dropped").map(d=>({id:d.id,v:d.v,s:d.s,price:d.price,list:d.list,auto:d.auto||0})),cheques:m.cheques.filter(q=>q.p===p).map(q=>({a:q.a,no:q.no,s:q.s,v:dealById(m,q.d).v})),
     alerts:m.alerts[p]||[],must:pl.client?musts(m,p):[],commit:pl.client?committed(m,p):0,pick:m.plans[p]?m.plans[p].pick:null,req:m.reqDone[p]||{}};
   const f=script&&m.phase==="flash"&&m.fl.i>=0&&m.fl.order[m.fl.i]&&m.fl.openAt&&script.flashes.find(x=>x.id===m.fl.order[m.fl.i]);
   if(f&&(m.fl.done||0)<=m.fl.i){const F=flashFor(m,p,f);o.flash={id:F.id,title:F.title,impact:F.impact,auto:F.auto,autoNote:F.autoNote||"",opts:F.opts.map(x=>({i:x.i,label:x.label,cost:x.cost,ok:x.ok}))};}
@@ -368,7 +450,7 @@ function acctView(m,p,script){const pl=m.players[p],R=m.fl.res[p]||{};
   if(m.phase==="final"&&m.reveal>=NP){o.marks=marksOf(m,p).by;o.finalBal=finalBal(m,p);}
   return o;}
 return{NP,V,C,CAT,LIVE,FIXED,PHASES,HOLDS,OPEN,RN,r2,clone,fresh,price,adv,needsCheque,bal,post,odUsed,loanOf,interest,odFee,feed,alertTo,giveLoan,giveOd,dealsOf,held,slotsLeft,vendorFor,costOf,committed,cheapest,roomFor,dealById,
-  talk,agree,takeCheque,dropDeal,deposit,clearDue,musts,setPlan,openMarket,settle,flashFor,closeFlash,finalBal,autoMarks,marksOf,mood,ranking,pubView,acctView,say};
+  talk,agree,takeCheque,dropDeal,canSpend,waiting,approve,bounce,musts,setPlan,openMarket,settle,flashFor,closeFlash,finalBal,autoMarks,marksOf,mood,ranking,pubView,acctView,say};
 })();
 /* end of game rules */
 
@@ -448,8 +530,8 @@ const planOf=p=>parse(inOf(p).plan)||(M.plans[p]||null);
 /* ================= clock ================= */
 const left=c=>!c?0:c.run?Math.max(0,c.end-now()):c.left;
 const mkClock=(label,min,t)=>({label,run:true,end:t+min*60000,left:0,len:min*60000});
-const clockTag=(c,cls)=>c?`<span class="clock ${cls||""}" data-end="${c.run?c.end:""}" data-left="${c.left}">${mmss(left(c))}</span>`:"";
-const until=(t,cls)=>`<span class="clock ${cls||""}" data-end="${t}">${mmss(t-now())}</span>`;
+const clockTag=(c,cls)=>c?`<span class="clock ${cls||""}" data-end="${c.run?c.end:""}" data-left="${c.left}" data-s="${mmss(left(c))}">${digits(mmss(left(c)))}</span>`:"";
+const until=(t,cls)=>`<span class="clock ${cls||""}" data-end="${t}" data-s="${mmss(t-now())}">${digits(mmss(t-now()))}</span>`;
 
 /* ================= page shell ================= */
 function brand(right){return `<header class="top"><img class="ath" src="assets/atharva.png" alt="Atharva, TAPMI"><div class="ybl"><span>YOUNG BUSINESS</span><b>LEADER</b></div>
@@ -463,15 +545,15 @@ let lastHTML="",lastKey="";
 function paint(html,key){/* repaint only when something changed; keep typing, focus and scroll */
   if(html===lastHTML){bar();return;}const a=document.activeElement,id=a&&a.id,ss=id&&"selectionStart" in a?[a.selectionStart,a.selectionEnd]:null,keep={},sc={};
   document.querySelectorAll("[data-keep]").forEach(e=>keep[e.id]=e.value);document.querySelectorAll("[data-sc]").forEach(e=>sc[e.dataset.sc]=e.scrollTop);const y=scrollY;
-  $("#app").innerHTML=html;lastHTML=html;
+  if(key===lastKey)document.body.classList.remove("enter");$("#app").innerHTML=html;lastHTML=html;
   if(key===lastKey){for(const k in keep){const e=document.getElementById(k);if(e&&e.hasAttribute("data-keep")&&keep[k]!=="")e.value=keep[k];}
     document.querySelectorAll("[data-sc]").forEach(e=>{if(sc[e.dataset.sc])e.scrollTop=sc[e.dataset.sc];});scrollTo(0,y);
     if(id){const e=document.getElementById(id);if(e){e.focus({preventScroll:true});if(ss)try{e.setSelectionRange(ss[0],ss[1]);}catch(x){}}}}
-  else{scrollTo(0,0);document.body.classList.remove("enter");void document.body.offsetWidth;document.body.classList.add("enter");}
+  else{scrollTo(0,0);document.body.classList.remove("enter");void document.body.offsetWidth;document.body.classList.add("enter");clearTimeout(paint.t);paint.t=setTimeout(()=>document.body.classList.remove("enter"),2600);}
   lastKey=key;bar();}
 let rq=0;
 function render(){if(rq)return;rq=1;Promise.resolve().then(()=>{rq=0;draw();});}
-function draw(){const v=view();document.body.dataset.v=v||"home";
+function draw(){const v=view();document.body.dataset.v=v||"home";setScene(PUB);
   if(!ready)return paint(`<div class="center"><div class="gate"><h1>Band Baaja Budget</h1><p>Connecting...</p></div></div>`,"load");
   if(v==="play")return drawPlay();if(v==="screen")return drawScreen();
   if(["desk","vendor","bank","judge"].includes(v)){if(!organiser)return paint(brand()+gatePin(v),"pin");if(!M)return paint(brand()+`<div class="center"><p>Loading...</p></div>`,"load2");
@@ -481,24 +563,153 @@ function gatePin(v){return `<div class="center"><form class="gate card" data-f="
   <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="Organiser PIN"><button class="btn gold">Open</button>${authProblem?`<p class="bad">Sign-in problem: ${esc(authProblem)}</p>`:""}</form></div>`;}
 function drawHome(){const it=[["play","Player","Your client, your plan, your bank account and the flashes"],["vendor","Vendor stall","Talk, agree a price, take the cheque"],["bank","Bank desk","Loans, overdrafts, cheques and every account"],["desk","Host desk","Runs the whole round, stage by stage"],["judge","Judge","Mark every stage and see the evidence"],["screen","Projector","The big screen for the hall"]];
   paint(brand(pill())+`<main class="home"><div class="hero"><span class="eye">Young Business Leader · Day 2</span><h1>Band Baaja Budget</h1><p>Plan a ₹30 lakh wedding. Win the vendors. Survive the twists.</p></div>
-  <div class="doors">${it.map(([h,t,d])=>`<a class="door" href="#${h}"><b>${t}</b><span>${d}</span></a>`).join("")}</div></main>`,"home");}
+  <div class="doors">${it.map(([h,t,d])=>`<a class="door" href="#${h}">${icon({play:"decor",vendor:"food",bank:"coin",desk:"music",judge:"star",screen:"photo"}[h])}<b>${t}</b><span>${d}</span></a>`).join("")}</div></main>`,"home");}
 
 /* ================= shared pieces ================= */
 const chip=(t,k)=>`<span class="chip ${k||""}">${t}</span>`;
 const cls=v=>chip(v.cls,"c-"+v.cls);
-const DS={talk:"In talks",agreed:"Price agreed",cheque:"Cheque given",clearing:"Cheque clearing",booked:"Booked",lost:"Lost",dropped:"Closed"};
+const DS={talk:"In talks",agreed:"Price agreed",cheque:"At the bank",booked:"Booked",lost:"Lost",dropped:"Closed"};
 const dchip=(s,a)=>chip(a?"Given at full price":DS[s],"s-"+s);
 const pn=(m,p)=>esc(m.players[p].name);
-function clientCard(c,big){return `<article class="client ${big?"big":""}"><span class="eye">${c.tag} · ${c.city}</span><h3>${c.name}</h3><p>${c.about}</p>
+function clientCard(c,big){return `<article class="client th-${c.id} ${big?"big":""}"><div class="pic">${emblem(c.id)}</div><span class="eye">${c.tag} · ${c.city}</span><h3>${c.name}</h3><p>${c.about}</p>
   <dl><dt>Guests</dt><dd>${c.guests}, with ${c.out} from out of town</dd><dt>Budget</dt><dd>₹30 lakh</dd>
   <dt>Must have</dt><dd>${c.must.map(m=>m.text).join("<br>")}</dd><dt>Cares about</dt><dd>${c.prio.join(", ")}</dd>
   <dt>Pays first</dt><dd>${c.upfront?L(c.upfront)+" before the market":"Nothing before the market"}</dd><dt>Pays later</dt><dd>${L(30-c.upfront+c.extra)} after the market${c.extra?`, including ${L(c.extra)} extra for paying late`:""}</dd></dl></article>`;}
 function catalogue(cid,pub){return G.cats.map(k=>`<section class="catg"><h4>${k.name} ${k.live?`<small>bargain at the stall</small>`:`<small>fixed price, picked in your plan</small>`}</h4><div class="vgrid">${G.vendors.filter(v=>v.cat===k.id).map(v=>{const l=pub&&pub.slots[v.id];
-  return `<div class="vend ${v.slots&&l<=0?"sold":""}"><div class="vh"><b>${v.name}</b>${cls(v)}</div><p>${v.what}${v.plate?` ₹${v.plate} a plate, 3 meals.`:""}</p><div class="vp"><b class="n">${cid?L(EN.price(v.id,cid)):""}</b><span>${v.rel} reliability${v.tags.includes("eco")?" · Eco":""}</span></div>
+  return `<div class="vend ${v.slots&&l<=0?"sold":""}"><div class="vh"><b>${icon(v.cat)}${v.name}</b>${cls(v)}</div><p>${v.what}${v.plate?` ₹${v.plate} a plate, 3 meals.`:""}</p><div class="vp"><b class="n">${cid?L(EN.price(v.id,cid)):""}</b><span>${v.rel} reliability${v.tags.includes("eco")?" · Eco":""}</span></div>
   ${k.live?`<div class="vs">${v.slots?(l<=0?"Fully booked":`${l} of ${v.slots} left`):"No limit"} · ${EN.needsCheque(v.id)?"25% advance by cheque":"no advance"}</div>`:""}</div>`;}).join("")}</div></section>`).join("");}
 function statement(led){return led.length?`<table class="t"><thead><tr><th>Entry</th><th class="r">Amount</th><th class="r">Balance</th></tr></thead><tbody>${(()=>{let b=0;return led.map(e=>{b=r2(b+e.a);return `<tr><td>${esc(e.n)}</td><td class="r n ${e.a<0?"neg":"pos"}">${e.a>0?"+":""}${L(e.a)}</td><td class="r n">${L(b)}</td></tr>`;}).reverse().join("");})()}</tbody></table>`:`<p class="mute">Nothing in the account yet.</p>`;}
 const mustList=a=>`<ul class="must">${a.map(x=>`<li class="${x.ok?"ok":""}">${esc(x.text)}</li>`).join("")}</ul>`;
 const feedList=(f,n)=>`<ol class="feed">${f.slice(0,n).map(x=>`<li class="f-${x.k}">${esc(x.x)}</li>`).join("")||"<li>Nothing yet.</li>"}</ol>`;
+
+/* ================= the look: palace, curtains, big moments =================
+   Looks only. Nothing here changes the round: it reads PUB and draws on its own layers, outside #app. */
+const STILL=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const ICO={coin:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M8.500 8h7M8.500 11h7M8.500 8h2.500q3 0 3 3t-3 3H9l5 4",star:"m12 3 2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L12 16.900 6.400 20l1.300-6.200L3 9.500l6.300-.7Z",venue:"M4 21V11q0-6 8-8 8 2 8 8v10M8 21v-7q0-3 4-4 4 1 4 4v7M2 21h20",decor:"M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 9q-3-6 0-7 3 1 0 7M12 15q-3 6 0 7 3-1 0-7M9 12q-6-3-7 0 1 3 7 0M15 12q6-3 7 0-1 3-7 0M9.8 9.8Q5 7 6 5.500 8 4 9.800 9.800M14.200 9.800Q19 7 18 5.500 16 4 14.200 9.800M9.800 14.200Q5 17 6 18.500 8 20 9.800 14.200M14.200 14.200Q19 17 18 18.500 16 20 14.200 14.200",
+  food:"M3 17q0-9 9-9t9 9ZM2 20h20M12 8V5.500M10.500 5.500h3M7 14q1-3 4-3.500",photo:"M3 7h4l2-3h6l2 3h4v13H3ZM12 9.500a4 4 0 1 0 0 8 4 4 0 0 0 0-8M18 10h.5",music:"M6 5q6-3 12 0v14q-6 3-12 0ZM6 5q6 3 12 0M6 19q6-3 12 0M6 7l12 10M18 7 6 17M2 4l4 4M22 4l-4 4",
+  hotel:"M3 20V6M3 17h18v3M21 17v-3q0-3-3-3H9v6M6 11.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3",cars:"M3 16v-3l2.500-1L8 7.500h7L18.500 12l2.500 1v3H3ZM7 14.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4M17 14.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4M11.500 7.500V12",staff:"M4 18q0-8 8-8t8 8ZM2.500 21h19M12 10V7.500M12 4.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3"};
+const icon=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
+/* one picture for each client, drawn on a 120 x 80 plate */
+const EMB={C1:`<path class="f" d="M18 74V40q0-6 5-6V28q3-8 6 0v6h7q0-22 24-30 24 8 24 30h7v-6q3-8 6 0v6q5 0 5 6v34Z"/><path d="M60 4V-1M60 74V52q-9-14-18-4v26M60 52q9-14 18-4v26M36 34h48M18 50h12v24M102 50H90v24"/>`,
+  C2:`<ellipse class="f" cx="60" cy="40" rx="50" ry="33"/><ellipse cx="60" cy="40" rx="44" ry="28"/><g><ellipse class="d" cx="60" cy="22" rx="11" ry="6"/><ellipse class="d" cx="34" cy="31" rx="10" ry="6"/><ellipse class="d" cx="86" cy="31" rx="10" ry="6"/><ellipse class="d" cx="34" cy="50" rx="10" ry="6"/><ellipse class="d" cx="86" cy="50" rx="10" ry="6"/><path class="d" d="M46 46q14-12 28 0-4 12-14 12T46 46Z"/></g>`,
+  C3:`<path class="f" d="M60 6q34 6 34 32 0 20-28 20h-12q-28 0-28-20Q26 12 60 6Z"/><path d="M60 76V26M60 50 42 36M60 44l17-13M60 60l-24-8M60 60l24-8M40 76h40"/><path class="d" d="M34 34q8-12 16 0-8 8-16 0M70 28q9-11 17 1-9 8-17-1M52 20q8-11 16 0-8 8-16 0"/>`,
+  C4:`<path class="f" d="M22 74 44 6h32l22 68Z" opacity=".35"/><path class="f" d="M48 24a12 12 0 0 1 24 0v14a12 12 0 0 1-24 0Z"/><path d="M42 34v5a18 18 0 0 0 36 0v-5M60 57v13M46 72h28M48 27h24M48 34h24"/><path class="d" d="m24 14 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1ZM98 26l2 5 5 1-4 3 1 6-4-3-5 3 1-6-3-3 5-1Z"/>`};
+const emblem=id=>`<svg class="emb" viewBox="0 -4 120 82" aria-hidden="true">${EMB[id]}</svg>`;
+
+/* ---- the scene behind the page: drawn once, so it never jumps when the page repaints ---- */
+const flower=(x,y,r,i)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="${i%2?"#f7b52a":"#ef7d10"}" stroke="${i%2?"#ffd566":"#ffa437"}" stroke-width="${r*.42}" stroke-dasharray="${r*.52} ${r*.26}"/><circle r="${r*.38}" fill="${i%2?"#d98208":"#c2540a"}"/></g>`;
+function garland(){let s="";for(let i=0;i<=14;i++){const t=i/14;s+=flower(t*220,6+4*46*t*(1-t),7.4,i);}
+  for(const [x,n] of [[0,6],[110,3],[220,6]]){const y0=x===110?56:10;for(let i=0;i<n;i++)s+=flower(x,y0+i*14,6.6,i+1);s+=`<path d="M${x} ${y0+n*14-7}q9 9 0 24-9-15 0-24" fill="#4a9a50"/>`;}
+  return `<svg class="garland" width="100%" height="140" aria-hidden="true"><defs><pattern id="gl" width="220" height="140" patternUnits="userSpaceOnUse">${s}</pattern></defs><rect width="100%" height="140" fill="url(#gl)"/></svg>`;}
+function rangoli(){const ring=(n,d,cls)=>Array.from({length:n},(_,i)=>`<path class="${cls}" d="${d}" transform="rotate(${i*360/n})"/>`).join("");
+  const L1=ring(8,"M0-14q13-16 0-34-13 18 0 34","k")+ring(8,"M0-20q6-9 0-20-6 11 0 20","o")+`<circle r="13" class="g"/><circle r="6" class="o"/>`;
+  const L2=ring(16,"M0-52q10-11 0-27-10 16 0 27","o")+ring(16,"M0-57q4-6 0-15-4 9 0 15","g")+`<circle r="50" class="l"/>`;
+  const L3=ring(24,"M0-84q9-9 0-24-9 15 0 24","k")+ring(24,"M0-111l3 5-3 5-3-5Z","g")+`<circle r="82" class="l"/><circle r="116" class="l"/>`;
+  const L4=ring(32,"M-12-120q12-26 24 0","l")+ring(32,"M0-124q5-6 0-13-5 7 0 13","o")+ring(32,"M0-141a2 2 0 1 0 0 4 2 2 0 0 0 0-4","g");
+  return `<div class="rangoli">${[L4,L3,L2,L1].map((g,i)=>`<svg class="rl r${i}" viewBox="-146 -146 292 292" aria-hidden="true">${g}</svg>`).join("")}</div>`;}
+const WINS=[];
+function palace(){const r=x=>Math.round(x*10)/10,dome=(x,y,q,f)=>`<path class="b${f||""}" d="M${r(x-q)} ${y}C${r(x-q*1.34)} ${r(y-q*.86)} ${r(x-q*.3)} ${r(y-q*1.12)} ${x} ${r(y-q*1.72)}C${r(x+q*.3)} ${r(y-q*1.12)} ${r(x+q*1.34)} ${r(y-q*.86)} ${r(x+q)} ${y}Z"/><path class="fin" d="M${x} ${r(y-q*1.68)}v${r(-q*.5-5)}"/><circle class="tip" cx="${x}" cy="${r(y-q*2.18-6)}" r="2.600"/>`;
+  const arch=(x,y,w,h)=>`M${x} ${y+h}V${r(y+h*.42)}Q${x} ${r(y+h*.14)} ${r(x+w/2)} ${y}Q${x+w} ${r(y+h*.14)} ${x+w} ${r(y+h*.42)}V${y+h}Z`;
+  const H=360;let far="",near="",win="",wi=0;
+  const block=(x,w,h)=>{let c="";for(let i=x+3;i<x+w-6;i+=13)c+=`M${i} ${H-h}v-6q4.500-7 9 0v6Z`;near+=`<path class="b" d="M${x} ${H}V${H-h}h${w}V${H}Z${c}"/><path class="ln" d="M${x} ${H-h+9}h${w}"/>`;};
+  const chh=(x,h,q)=>{near+=`<path class="b" d="M${x-q} ${H-h}h${q*2}v-5h${-q*2}ZM${x-q} ${H-h-4}v-26h5v26ZM${x+q-5} ${H-h-4}v-26h5v26ZM${x-2} ${H-h-4}v-26h4v26ZM${x-q-4} ${H-h-30}h${q*2+8}v-5h${-q*2-8}Z"/>`+dome(x,H-h-34,q);};
+  const wn=(x,y,w,h)=>{WINS.push(wi);win+=`<path class="w" data-w="${wi++}" d="${arch(x,y,w,h)}"/>`;};
+  for(const [x,h,q] of [[210,150,34],[520,215,44],[1080,215,44],[1390,150,34],[800,290,60]])far+=`<path class="fa" d="M${x-q*1.500} ${H}V${H-h}h${q*3}V${H}Z"/>`+dome(x,H-h,q,"f");
+  block(60,250,96);block(1290,250,96);block(400,250,146);block(950,250,146);block(640,320,186);block(310,92,196);block(1198,92,196);block(18,52,136);block(1530,52,136);
+  chh(356,196,30);chh(1244,196,30);chh(44,136,18);chh(1556,136,18);chh(470,146,20);chh(580,146,20);chh(1020,146,20);chh(1130,146,20);chh(120,96,15);chh(250,96,15);chh(1350,96,15);chh(1480,96,15);chh(676,186,22);chh(924,186,22);near+=dome(800,H-186,56);
+  for(const x of [664,700,866,902]){wn(x,H-160,22,40);wn(x,H-100,22,40);}for(const x of [752,825])wn(x,H-166,22,34);
+  for(const b of [418,968])for(let i=0;i<4;i++){wn(b+i*56,H-120,24,36);wn(b+i*56,H-66,24,40);}
+  wn(343,H-160,26,44);wn(1231,H-160,26,44);wn(343,H-90,26,44);wn(1231,H-90,26,44);
+  for(const b of [84,1314])for(let i=0;i<5;i++)wn(b+i*44,H-68,20,38);
+  const door=`<path class="door1" d="${arch(752,H-118,96,118)}"/><path class="door2" d="${arch(768,H-100,64,100)}"/>`;
+  let lights="";for(const [a,b,y,s] of [[356,676,H-232,70],[924,1244,H-232,70],[44,356,H-196,58],[1244,1556,H-196,58]]){lights+=`<path class="wire" d="M${a} ${y}Q${(a+b)/2} ${y+s*2} ${b} ${y}"/>`;for(let i=1;i<18;i++){const t=i/18;lights+=`<path class="lt l${i%3}" d="M${r(a+(b-a)*t)} ${r(y+4*s*t*(1-t))}l3 5-3 4-3-4Z"/>`;}}
+  return `<svg class="palace" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g>${far}</g><g>${near}</g>${door}${win}${lights}<path class="gr" d="M0 359h1600"/></svg>`;}
+function buildScene(){const s=document.createElement("div");s.id="scene";s.innerHTML=`<div class="beams"><i></i><i></i><i></i><i></i></div>${rangoli()}${palace()}${garland()}<canvas id="fxb"></canvas>`;document.body.prepend(s);
+  const o=document.createElement("div");o.id="over";o.innerHTML=`<div id="moment"></div><div id="curtain"><i></i><i></i><div id="ctitle"></div></div><div id="pop" role="status"></div><canvas id="fxf"></canvas>`;document.body.append(o);}
+/* the order in which windows light up: spread out, but always the same */
+const ORDW=()=>WINS.map(i=>[(i*17+5)%WINS.length,i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);let ordw=null,litN=-1;
+function lightWindows(n){if(!ordw)ordw=ORDW();n=Math.max(0,Math.min(WINS.length,n));if(n===litN)return;litN=n;const on=new Set(ordw.slice(0,n));document.querySelectorAll("#scene .w").forEach(e=>e.classList.toggle("on",on.has(+e.dataset.w)));}
+const signedN=P=>P.deals.filter(d=>EN.HOLDS.includes(d.s)).length;
+function setScene(P){const ph=P?P.phase:"";document.body.dataset.ph=ph;const fin=P&&P.final?P.final.filter(Boolean).length:0;
+  document.body.dataset.fl=ph==="flash"&&P.fl.i>=0&&P.fl.done<=P.fl.i?"on":"";document.body.dataset.won=fin>=NP?"1":"";
+  lightWindows(!P||ph==="lobby"?16:["study","pitch","alloc","plan"].includes(ph)?8:ph==="final"?Math.max(10,fin*WINS.length/NP):signedN(P));
+  const v=view();ambient=STILL?0:v==="screen"?(fin>=NP?60:ph==="lobby"?26:["study","alloc","settle","final"].includes(ph)?10:0):!v?16:0;fxGo();}
+
+/* ---- petals, sparks and fireworks ---- */
+let ambient=0,parts=[],fxRun=0,fxT=0,shellT=0;
+const PET=["#f08a12","#f7b52a","#ffd566","#d6246e","#f05a8c"];
+const petal=(o)=>Object.assign({k:"p",x:Math.random()*innerWidth,y:-20,vx:(Math.random()-.5)*20,vy:38+Math.random()*42,r:5+Math.random()*7,a:Math.random()*6,s:(Math.random()-.5)*3,ph:Math.random()*6,c:PET[Math.floor(Math.random()*5)],life:99,front:0},o);
+function burst(x,y,n,pow){if(STILL)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(.3+Math.random()*.7)*(pow||520);parts.push(petal({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-160,g:1,life:2.6+Math.random()*1.4,front:1}));}fxGo();}
+function shower(n){if(STILL)return;for(let i=0;i<n;i++)parts.push(petal({y:-20-Math.random()*innerHeight*.9,vy:150+Math.random()*170,life:9,front:1}));fxGo();}
+function shell(){parts.push({k:"s",x:innerWidth*(.12+Math.random()*.76),y:innerHeight*.78,vx:(Math.random()-.5)*50,vy:-innerHeight*(.72+Math.random()*.25),life:.9,front:0,c:["#ffd566","#ff8a3c","#ff5c93","#fff3d8","#8fe0b0"][Math.floor(Math.random()*5)]});}
+let born=[];function boom(p){const n=70,R=innerHeight*(.26+Math.random()*.16);for(let i=0;i<n;i++){const a=i/n*6.28,v=R*(i%2?1:.62)*(.9+Math.random()*.2);born.push({k:"f",x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1.5+Math.random()*.6,max:2,c:p.c,front:0});}SFX.pop();}
+let fireTo=0;const fireworks=ms=>{if(STILL)return;fireTo=performance.now()+ms;fxGo();};
+function fxGo(){if(fxRun||STILL||(!ambient&&!parts.length&&performance.now()>fireTo))return;fxRun=1;fxT=performance.now();requestAnimationFrame(fxStep);}
+function fxStep(t){const dt=Math.min(.05,(t-fxT)/1000);fxT=t;const cs=[$("#fxb"),$("#fxf")],W=innerWidth,H=innerHeight;
+  const cx=cs.map(c=>{if(c.width!==W||c.height!==H){c.width=W;c.height=H;}const x=c.getContext("2d");x.clearRect(0,0,W,H);return x;});
+  let amb=0;for(const p of parts)if(p.amb)amb++;if(amb<ambient&&Math.random()<dt*ambient/6)parts.push(petal({amb:1}));
+  if(t<fireTo&&t>shellT){shellT=t+260+Math.random()*520;shell();}
+  const next=[];for(const p of parts){p.life-=dt;if(p.k==="p"){if(p.g){p.vx*=1-1.5*dt;p.vy+=(130-p.vy)*1.5*dt;}p.ph+=dt*1.7;p.x+=(p.vx+Math.sin(p.ph)*26)*dt;p.y+=p.vy*dt;p.a+=p.s*dt;}
+      else{const d=p.k==="f"?1.7:.9;p.vx*=1-d*dt;p.vy=p.vy*(1-d*dt)+(p.k==="f"?95:0)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}
+      if(p.k==="s"&&p.life<=0){boom(p);continue;}if(p.life<=0||p.y>H+30)continue;next.push(p);const x=cx[p.front?1:0];
+      if(p.k==="p"){x.save();x.globalAlpha=Math.min(1,p.life)*(p.front?1:.8);x.translate(p.x,p.y);x.rotate(p.a);x.scale(1,.45+.5*Math.abs(Math.sin(p.ph*1.3)));x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.r);x.quadraticCurveTo(p.r*1.1,-p.r*.2,0,p.r);x.quadraticCurveTo(-p.r*1.1,-p.r*.2,0,-p.r);x.fill();x.restore();}
+      else{x.globalAlpha=p.k==="f"?Math.min(1,p.life/1.1):1;x.strokeStyle=p.c;x.lineWidth=p.k==="f"?2.4:3;x.lineCap="round";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*.045,p.y-p.vy*.045);x.stroke();x.globalAlpha=1;}}
+  parts=next.concat(born);born=[];
+  if(parts.length||ambient||t<fireTo)requestAnimationFrame(fxStep);else{fxRun=0;cx.forEach(x=>x.clearRect(0,0,W,H));}}
+
+/* ---- the curtain: closes on every big screen and player laptop when the stage changes ---- */
+const CUR={lobby:["Young Business Leader","Band Baaja Budget"],study:["Stage 1","Meet the clients"],pitch:["Stage 1","Win your client"],alloc:["Stage 1","Who gets which client?"],plan:["Stage 2","Plan the wedding"],market:["Stage 3","The market is open"],settle:["Stage 3","The market is closed"],flash:["Stage 4","Shaadi mein twist hai"],explain:["Stage 4","Explain your decisions"],final:["The moment of truth","The results"]};
+let stageNow="",curt=0;
+/* true = go ahead and paint. While the curtain is closing the old page stays, and the new one is painted behind it. */
+function stageReady(ph){if(!stageNow||stageNow===ph||STILL||document.hidden){stageNow=ph;return true;}if(curt===2){stageNow=ph;return true;}if(curt===1)return false;
+  curt=1;const c=$("#curtain"),big=view()==="screen";$("#ctitle").innerHTML=`<span>${CUR[ph][0]}</span><b>${CUR[ph][1]}</b>`;c.className="shut";clearMoments();SFX.curtain();
+  setTimeout(()=>{curt=2;stageNow=PUB.phase;$("#ctitle").innerHTML=`<span>${CUR[stageNow][0]}</span><b>${CUR[stageNow][1]}</b>`;render();
+    setTimeout(()=>{c.className="open";if(big)SFX.reveal();setTimeout(()=>{curt=0;c.className="";nextMoment();},1300);},big?2100:1300);},950);return false;}
+
+/* ---- big moments: one at a time, over the page ---- */
+let mq=[],mOn=0,mT=0;
+function moment(html,ms,o){o=o||{};if(document.hidden)return;mq.push({html,ms,cls:o.cls||"",go:o.go,hold:o.hold});if(mq.length>8)mq.splice(0,mq.length-8);nextMoment();}
+function clearMoments(){mq=[];clearTimeout(mT);mOn=0;const e=$("#moment");e.className="";e.innerHTML="";}
+function nextMoment(){if(mOn||curt||!mq.length)return;const q=mq.shift(),e=$("#moment");mOn=1;e.innerHTML=`<div class="mo ${q.cls}">${q.html}</div>`;e.className="on";e.querySelectorAll(".place b,.tie span,.tie b").forEach(x=>fitName(x,innerWidth*(x.closest(".tie")?.72:.92)));if(q.go)q.go();
+  mT=setTimeout(()=>{e.className="off";mT=setTimeout(()=>{e.className="";e.innerHTML="";mOn=0;nextMoment();},q.hold?20:320);},mq.length>2?Math.min(q.ms,1700):q.ms);}
+const mid=()=>[innerWidth/2,innerHeight*.45];
+
+/* what changed since the last picture: turned into moments on the projector */
+let seen=null;
+function watchScreen(P){const s={ph:P.phase,h:{},cl:P.players.map(p=>p.client),fk:P.fl.i+"/"+P.fl.done,rv:(P.final||[]).filter(Boolean).length,b:P.feed.filter(f=>f.k==="bounce").map(f=>f.t+f.x)};
+  P.deals.forEach(d=>{if(EN.HOLDS.includes(d.s))s.h[d.p+d.v]=d;});const o=seen;seen=s;if(!o||o.ph!==s.ph)return;
+  if(s.ph==="alloc")s.cl.forEach((c,p)=>{if(c&&c!==o.cl[p])moment(`<div class="tie th-${c}">${emblem(c)}<span>${esc(P.players[p].name)}</span><i>will plan</i><b>${C[c].name}</b></div>`,3000,{go(){SFX.deal();burst(...mid(),46);}});});
+  if(s.ph==="market"){for(const k in s.h)if(!o.h[k]){const d=s.h[k],v=V[d.v],full=v.slots&&P.slots[d.v]<=0;
+      moment(`<div class="deal th-${P.players[d.p].client}"><span class="cat">${icon(v.cat)}${CAT[v.cat].name}</span><b>${v.name}</b><p>${esc(P.players[d.p].name)}<small>${C[P.players[d.p].client].name}</small></p><em class="stamp">Signed</em></div>`,3300,{go(){SFX.stamp();setTimeout(()=>burst(innerWidth/2,innerHeight*.5,34,430),420);}});
+      if(full)moment(`<div class="full"><i>${v.name}</i><b>Housefull</b><span>No places left</span></div>`,2800,{go(){SFX.sold();}});}
+    s.b.filter(x=>!o.b.includes(x)).forEach(()=>moment(`<div class="torn"><b>Cheque</b><b>bounced</b><span>That vendor is free again</span></div>`,2900,{go(){SFX.bounce();}}));}
+  if(s.ph==="flash"&&s.fk!==o.fk&&P.fl.i>=0){if(P.fl.done>P.fl.i){clearMoments();SFX.gong();}else{clearMoments();moment(`<div class="twist"><span>Flash</span><b>${P.fl.i+1}</b><i>of ${P.fl.n}</i></div>`,1900,{cls:"red",go(){SFX.flash();}});}}
+  if(s.ph==="final"&&s.rv===o.rv+1){const i=NP-s.rv,x=P.final[i],top=i<3;clearMoments();
+    moment(`<div class="place ${top?"podium":""} ${i?"":"first"} th-${x.client}"><span>${i?["","2nd","3rd"][i]||i+1+"th":"The winner"}${i?" place":" is"}</span><div class="nm">${emblem(x.client)}<b>${esc(x.name)}</b><em>${x.total} of 100</em></div></div>`,top?(i?6200:8200):3300,{cls:"solid",go(){if(top){SFX.roll(i?1.8:3.2);setTimeout(()=>{(i?SFX.sold:SFX.win)();burst(...mid(),i?90:190,i?620:900);if(!i){fireworks(26000);shower(170);}},i?1900:3300);}else SFX.deal();}});}}
+/* time warnings in the long stages, called four times a second */
+const WARN={study:{5:"Which family would you fight for?",2:"Write down your pitch."},plan:{10:"Does your budget add up to ₹30 lakh?",5:"Is every must have covered?",1:"Hand in your plan now."},market:{10:"Is every must have signed?",5:"Close your deals.",1:"Last cheques, now."}};
+let mkLeft=null;function warnTime(P){const W=WARN[P.phase];if(!W||!P.clock){mkLeft=null;return;}const l=left(P.clock),o=mkLeft;mkLeft=l;if(o==null)return;
+  for(const m of [10,5,2,1])if(W[m]&&o>m*60000&&l<=m*60000&&o-l<5000)moment(`<div class="warn"><b>${m}</b><span>minute${m>1?"s":""} left</span><i>${W[m]}</i></div>`,3000,{go(){SFX.gong();}});}
+
+/* ---- the ring of lamps: they go out one by one as time runs down ---- */
+function ring(c,inner,cls){const n=48,len=c.len||(c.end-(c.from||0)),f=Math.max(0,Math.min(1,left(c)/len)),on=Math.ceil(f*n);
+  return `<div class="ring ${cls||""}" data-end="${c.run?c.end:""}" data-len="${len}"><svg viewBox="-116 -116 232 232" aria-hidden="true">${Array.from({length:n},(_,i)=>`<g class="lamp ${i<on?"on":""}" transform="rotate(${-i*360/n}) translate(0 -101)"><path class="fl" d="M0-9C4-3 4.500 2 0 4-4.500 2-4-3 0-9Z"/><path class="dy" d="M-5.500 3.500h11q-1.500 5-5.500 5t-5.500-5Z"/></g>`).join("")}</svg><div class="in">${inner}</div></div>`;}
+function tickRings(t){document.querySelectorAll(".ring").forEach(e=>{if(!e.dataset.end)return;const l=Math.max(0,e.dataset.end-t),g=e.querySelectorAll(".lamp"),on=Math.ceil(l/e.dataset.len*g.length);if(e.dataset.on==on)return;e.dataset.on=on;g.forEach((x,i)=>x.classList.toggle("on",i<on));});}
+const digits=s=>s.split("").map(c=>`<i${c===":"?` class="c"`:""}>${c}</i>`).join("");
+
+/* ---- player laptops ---- */
+function popup(x,k,who){const e=$("#pop");e.innerHTML=`<div class="${k}">${who?`<b>${who} says</b>`:""}${esc(x)}</div>`;e.className="";void e.offsetWidth;e.className="on";clearTimeout(popup.t);popup.t=setTimeout(()=>{e.className="";},who?7500:5200);if(k==="good"||who)burst(innerWidth-190,180,26,330);}
+const FAM={heritage:["Kamla","These walls have seen weddings before. Now they will see ours."],premium:["Meera","Real flowers and good light. This is what I had in my head."],seats:["Pooja","500 chairs. I counted twice. Nobody will stand."],goodfood:["Sushila","I will still taste the dal myself. But good choice."],
+  eco4:["Ananya","Four green vendors, and all of them real. Thank you."],noplastic:["Narayan","Real plates. Now people will eat properly."],celeb:["Rhea","A real star on our stage! I am already practising the steps."],film:["Kabir","This time somebody will catch the night."]};
+let mine=null,balWas=null;
+function watchMine(P,A){const a=A.alerts[0],s={ph:P.phase,c:A.client,a:a?a.t+a.x:"",m:(A.must||[]).map(x=>x.ok)},o=mine;mine=s;if(!o)return;
+  if(s.ph==="alloc"&&s.c&&s.c!==o.c)moment(`<div class="env th-${s.c}"><div class="back"></div><div class="letter">${emblem(s.c)}<span>You are planning</span><b>${C[s.c].name}</b><i>${C[s.c].city}</i></div><div class="front"></div><div class="flap"></div><div class="seal">YBL</div><p>An invitation for ${esc(P.players[A.p].name)}</p></div>`,5600,{cls:"solid",go(){setTimeout(()=>burst(...mid(),110,700),2500);}});
+  if(a&&s.a!==o.a&&["market","settle"].includes(s.ph)&&o.ph===s.ph)popup(a.x,a.k||"");
+  if(["market","settle"].includes(s.ph)&&o.ph===s.ph&&o.c===s.c)s.m.forEach((ok,i)=>{if(ok&&!o.m[i]){const f=FAM[C[s.c].must[i].id];setTimeout(()=>popup(f[1],"fam",f[0]),s.a!==o.a?3600:200);}});}
+/* money counts up or down when it changes */
+function countMoney(){const e=$("#balN");if(!e||!ACCT)return;const to=ACCT.bal,from=balWas;balWas=to;if(from==null||from===to||STILL)return;const t0=performance.now(),d=document.createElement("em");d.className="delta "+(to>from?"up":"down");d.textContent=(to>from?"+":"")+L(r2(to-from));e.parentNode.append(d);setTimeout(()=>d.remove(),2600);
+  const go=t=>{const n=$("#balN");if(!n||balWas!==to)return;const k=Math.min(1,(t-t0)/900),v=from+(to-from)*(1-Math.pow(1-k,3));n.textContent=L(k===1?to:v);if(k<1)requestAnimationFrame(go);};requestAnimationFrame(go);}
+buildScene();
 
 /* ================= PLAYER ================= */
 const UI={tab:"wed",pt:0,cat:false,stall:null,sel:null,ps:{},judge:0,deskTab:"run",arm:"",armT:0,jt:"marks"};
@@ -514,12 +725,12 @@ function signIn(){return brand(pill())+`<div class="center"><form class="gate ca
   <label>Your code<input id="code" data-keep autocomplete="off" autocapitalize="characters" maxlength="5" placeholder="5 letters or numbers"></label><button class="btn gold">Enter</button></form></div>`;}
 function drawPlay(){if(!ME)return paint(signIn(),"join");
   if(!ACCT)return paint(brand(pill())+`<div class="center"><div class="gate card"><h2>Opening your account</h2><p>If this takes more than a few seconds, your code may have changed.</p><button class="btn" data-a="leave">Sign in again</button></div></div>`,"wait");
-  const me=PUB.players[ACCT.p]||{},c=C[ACCT.client],ph=PUB.phase;
-  const strip=`<div class="strip"><div><span>${esc(me.name)}</span><b>${c?c.name:"No client yet"}</b></div>${["market","settle","flash","explain","final"].includes(ph)||ACCT.led.length?`<div><span>In the bank</span><b class="n ${ACCT.bal<0?"neg":""}">${L(ACCT.bal)}</b></div>`:""}
+  const me=PUB.players[ACCT.p]||{},c=C[ACCT.client],ph=PUB.phase;if(!stageReady(ph))return;document.body.dataset.cl=c?c.id:"";
+  const strip=`<div class="strip ${c?"th-"+c.id:""}">${c?emblem(c.id):""}<div><span>${esc(me.name)}</span><b>${c?c.name:"No client yet"}</b></div>${["market","settle","flash","explain","final"].includes(ph)||ACCT.led.length?`<div><span>In the bank</span><b id="balN" class="n ${ACCT.bal<0?"neg":""}">${L(ACCT.bal)}</b></div>`:""}
    ${PUB.clock&&ph!=="flash"?`<div class="r"><span>${esc(PUB.clock.label)}</span><b>${clockTag(PUB.clock)}</b></div>`:""}</div>`;
   const ann=PUB.ann?`<div class="ann">${esc(PUB.ann.x)}</div>`:"";let b="",key=ph;
   if(ph==="lobby")b=hello("The round starts soon","Keep this page open. It will change by itself at every stage.");
-  else if(ph==="study")b=`<h2 class="ttl">Meet the four clients</h2><p class="sub">Read about all four in your Client Book, then pick the one you want. You will have 2 minutes to win them, then 3 minutes of questions.</p><div class="clients">${G.clients.map(x=>clientCard(x)).join("")}</div>`;
+  else if(ph==="study")b=`<h2 class="ttl">Meet the four clients</h2><p class="sub">You have ${G.time.study} minutes. Start with page 19 of your Client Book, which shows all four side by side. Then pick the one you want. You will have ${G.time.talk} minutes to win them, then ${G.time.qa} minutes of questions.</p><div class="clients">${G.clients.map(x=>clientCard(x)).join("")}</div>`;
   else if(ph==="pitch"){const r=PUB.run||{order:[],cur:0},on=r.order[r.cur]===ACCT.p;b=`<div class="two"><section class="card"><h3>${on?"You are on":"Pitch order"}</h3>${orderList(r)}<p class="mute">2 minutes to pitch, then 3 minutes of questions. Anyone may ask.</p></section><section><div class="clients c2">${G.clients.map(x=>clientCard(x)).join("")}</div></section></div>`;}
   else if(ph==="alloc")b=c?`<div class="won"><span class="eye">Your client is</span>${clientCard(c,1)}</div>`:hello("The judge is choosing","Your client will appear here.");
   else if(ph==="plan")b=planForm(c);
@@ -527,7 +738,7 @@ function drawPlay(){if(!ME)return paint(signIn(),"join");
   else if(ph==="flash")b=flashPlay();
   else if(ph==="explain")b=explainPlay();
   else b=finalPlay();
-  paint(brand(pill()+`<button class="link" data-a="leave">Sign out</button>`)+strip+ann+`<main class="wrap">${b}</main>`,"play"+key+(ph==="plan"?UI.pt:ph==="flash"?PUB.fl.i:UI.tab));}
+  paint(brand(pill()+`<button class="link" data-a="leave">Sign out</button>`)+strip+ann+`<main class="wrap">${b}</main>`,"play"+key+(ph==="plan"?UI.pt:ph==="flash"?PUB.fl.i:UI.tab));watchMine(PUB,ACCT);countMoney();}
 const hello=(t,s)=>`<div class="hello"><h2>${t}</h2><p>${s}</p></div>`;
 const orderList=r=>`<ol class="order">${r.order.map((p,i)=>`<li class="${i<r.cur?"past":i===r.cur?"on":""}">${esc(PUB.players[p].name)}${i===r.cur?`<small>${r.step==="qa"?"Questions":"Speaking"}</small>`:""}</li>`).join("")}</ol>`;
 
@@ -547,16 +758,17 @@ function sumText(){const s=splitSum(),d=r2(30-s);return `<b class="n">${L(s)}</b
 /* ---- market ---- */
 function marketPlay(c){const t=UI.tab,A=ACCT,st=PUB.phase==="settle";const tabs=[["wed","My wedding"],["cat","Catalogue"],["bank","My bank"],["floor","Market floor"]];let b="";
   if(t==="wed"){const by=k=>A.deals.filter(d=>V[d.v].cat===k),plan=A.pick||{};
-    b=`<div class="two"><section class="card"><h3>Your vendors</h3><table class="t"><tbody>${G.cats.map(k=>{if(!k.live){const v=V[plan[k.id]];return `<tr><td>${k.name}</td><td>${v?v.name:"Basic one"}</td><td class="r n">${v?L(EN.price(v.id,c.id)):""}</td><td>${dchip("booked")}</td></tr>`;}
+    const got=k=>!k.live||by(k.id).some(d=>EN.HOLDS.includes(d.s)),nGot=G.cats.filter(got).length;
+    b=`<section class="card th-${c.id} trail"><h3>${nGot===8?"Your wedding is ready":"Your wedding so far"}</h3><ol>${G.cats.map(k=>`<li class="${got(k)?"on":""}">${icon(k.id)}<span>${k.name}</span></li>`).join("")}</ol></section><div class="two"><section class="card"><h3>Your vendors</h3><table class="t"><tbody>${G.cats.map(k=>{if(!k.live){const v=V[plan[k.id]];return `<tr><td>${k.name}</td><td>${v?v.name:"Basic one"}</td><td class="r n">${v?L(EN.price(v.id,c.id)):""}</td><td>${dchip("booked")}</td></tr>`;}
       const ds=by(k.id);if(!ds.length)return `<tr class="open"><td>${k.name}</td><td class="mute">Not started. ${esc(G.stalls.find(s=>s.id===k.stall).name)} stall</td><td></td><td></td></tr>`;return ds.map(d=>`<tr><td>${k.name}</td><td>${V[d.v].name}</td><td class="r n">${d.price?L(d.price):""}</td><td>${dchip(d.s,d.auto)}</td></tr>`).join("");}).join("")}</tbody></table>
       <div class="cashbox"><div><span>Promised so far</span><b class="n">${L(A.commit)}</b></div><div><span>Left of ₹30 lakh</span><b class="n">${L(30-A.commit)}</b></div></div><h4>Must haves</h4>${mustList(A.must)}</section>
-      <section class="card"><h3>Messages</h3><ol class="alerts">${A.alerts.map(x=>`<li class="${x.k}">${esc(x.x)}</li>`).join("")||"<li>Go to a stall to start your first deal.</li>"}</ol>${st?`<p class="note">The market is closed. The last cheques are clearing. When the bank pays everyone, the rest of your client's money comes in too.</p>`:""}</section></div>`;}
+      <section class="card"><h3>Messages</h3><ol class="alerts">${A.alerts.map(x=>`<li class="${x.k}">${esc(x.x)}</li>`).join("")||"<li>Go to a stall to start your first deal.</li>"}</ol>${st?`<p class="note">The market is closed. The banker is deciding the last cheques. When the banker approves the final payments, the rest of your client's money comes in too.</p>`:""}</section></div>`;}
   if(t==="cat")b=`<section class="card catpage">${catalogue(c.id,PUB)}</section>`;
   if(t==="bank"){const R=A.req||{},mine=myReq();const wait=mine.filter(q=>!R[q.id]);
     b=`<div class="two"><section class="card"><h3>Ask the bank</h3>${PUB.closed?`<p class="note">The bank has stopped giving loans.</p>`:`<div class="ask"><label>Loan in ₹ lakh<input id="loanAmt" type="number" min="0.5" max="6" step="0.5" data-keep placeholder="e.g. 3"></label><button class="btn gold" data-a="askloan">Ask for a loan</button></div><p class="mute">You have borrowed ${L(A.loan)} of ₹6 lakh. Interest is 10%, however long you keep it.</p>
       ${A.od?`<p class="pos">Overdraft approved: your account can go down to minus ₹3 lakh.</p>`:`<button class="btn ghost" data-a="askod">Ask for an overdraft</button><p class="mute">Lets your account go down to minus ₹3 lakh. You pay 15% on the most you use.</p>`}`}
       ${wait.length?`<p class="note">Waiting for the banker: ${wait.map(q=>q.k==="loan"?"loan of "+L(q.a):"overdraft").join(", ")}</p>`:""}
-      <h4>Your cheques</h4>${A.cheques.length?`<table class="t"><tbody>${A.cheques.map(q=>`<tr><td>${V[q.v].name}</td><td class="r n">${L(q.a)}</td><td>${q.s==="clearing"?`Clearing ${until(q.due)}`:{given:"With the vendor",cleared:"Cleared",bounced:"Bounced"}[q.s]}</td></tr>`).join("")}</tbody></table>`:`<p class="mute">No cheques yet.</p>`}</section><section class="card"><h3>Statement</h3>${statement(A.led)}</section></div>`;}
+      <h4>Your cheques</h4>${A.cheques.length?`<table class="t"><tbody>${A.cheques.map(q=>`<tr><td>${V[q.v].name}</td><td class="r n">${L(q.a)}</td><td>${{given:"Waiting for the banker",paid:"Approved and paid",bounced:"Bounced"}[q.s]||"Cancelled"}</td></tr>`).join("")}</tbody></table>`:`<p class="mute">No cheques yet.</p>`}</section><section class="card"><h3>Statement</h3>${statement(A.led)}</section></div>`;}
   if(t==="floor")b=`<div class="two"><section class="card"><h3>Who is after what</h3>${floorTable()}</section><section class="card"><h3>Latest</h3>${feedList(PUB.feed,18)}</section></div>`;
   return `<nav class="tabs big">${tabs.map(([k,n])=>`<button class="${k===t?"on":""}" data-a="tab" data-x="${k}">${n}</button>`).join("")}</nav>${A.alerts[0]&&t!=="wed"?`<div class="ann ${A.alerts[0].k}">${esc(A.alerts[0].x)}</div>`:""}${b}`;}
 function floorTable(){return `<table class="t"><thead><tr><th>Vendor</th><th>Slots left</th><th>Players</th></tr></thead><tbody>${G.vendors.filter(v=>v.slots).map(v=>`<tr class="${PUB.slots[v.id]<=0?"soldr":""}"><td>${v.name}</td><td class="n">${PUB.slots[v.id]<=0?"Full":PUB.slots[v.id]+" of "+v.slots}</td><td>${PUB.deals.filter(d=>d.v===v.id).map(d=>`<span class="who s-${d.s}">${esc(PUB.players[d.p].name)}<small>${DS[d.s]}</small></span>`).join("")}</td></tr>`).join("")}</tbody></table>`;}
@@ -566,28 +778,35 @@ async function ask(k,a){const q={id:"r"+now().toString(36),k,a:a||0,t:now()};try
 
 /* ---- flashes ---- */
 const fKey=id=>"bbb-fl-"+ME.code+"-"+id;
-function flashPlay(){const f=PUB.fl,F=ACCT.flash;if(f.i<0)return hello("Ten flashes are coming","You get 100 seconds for each. Pick one action before the time runs out. You can't go back.");
+function flashPlay(){const f=PUB.fl,F=ACCT.flash;if(f.i<0)return hello("Shaadi mein twist hai","Ten flashes are coming. You get 100 seconds for each. Pick one action before the time runs out. You can't go back.");
   if(f.done>f.i||!F)return `<div class="hello"><h2>${f.i+1>=f.n?"That was the last flash":"Flash "+(f.i+1)+" is closed"}</h2><p>${lastRes()}</p>${f.i+1<f.n?"<p>The next one opens in a few seconds.</p>":"<p>Next, you explain your decisions to the judge.</p>"}</div>`;
   let mine=null;try{mine=JSON.parse(localStorage.getItem(fKey(F.id)+"-"+f.closeAt));}catch(e){}
-  return `<section class="flash"><div class="fh"><span class="eye">Flash ${f.i+1} of ${f.n}</span>${until(f.closeAt,"huge")}</div><h2>${esc(F.title)}</h2><p class="imp">${esc(F.impact)}</p>
+  return `<section class="flash"><div class="fh"><span class="tw">Flash <b>${f.i+1}</b> of ${f.n}</span>${ring({run:true,end:f.closeAt,len:f.closeAt-f.openAt},until(f.closeAt,"huge"),"sm")}</div><h2>${esc(F.title)}</h2><p class="imp">${esc(F.impact)}</p>
    <div class="opts">${F.opts.map((o,i)=>`<button class="opt ${mine===o.i?"on":""}" data-a="pickf" data-x="${o.i}" ${o.ok?"":"disabled"}><i>${"ABC"[i]}</i><span>${esc(o.label)}${o.ok?"":"<small>You can't afford this, even with the overdraft</small>"}</span><b class="n">${o.cost<0?"Saves "+L(-o.cost):o.cost?L(o.cost):"Free"}</b></button>`).join("")}</div>
    <p class="mute">${mine==null?"Tap one action.":"Saved. You can change it until time runs out."} In the bank: ${L(ACCT.bal)}. If you run short, the overdraft opens by itself.</p></section>`;}
 function lastRes(){const r=ACCT.res[ACCT.res.length-1];return r?`You chose: ${esc(r.label)}. ${r.cost?(r.cost>0?"Cost "+L(r.cost):"Saved "+L(-r.cost))+".":"It was free."}`:"";}
 function resTable(){return `<table class="t"><thead><tr><th></th><th>Flash</th><th>What you did</th><th class="r">Cost</th></tr></thead><tbody>${ACCT.res.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.title)}</td><td>${esc(r.label)}${r.r?`<br>${chip(EN.RN[r.r],"r-"+r.r)} <small>${esc(r.why)}</small>`:""}</td><td class="r n">${r.cost<0?"-":""}${L(Math.abs(r.cost))}</td></tr>`).join("")}</tbody></table>`;}
 function explainPlay(){const r=PUB.run||{order:[],cur:0};return `<div class="two w"><section class="card"><h3>Your ten decisions</h3><p class="mute">You get 5 minutes to explain, then 3 minutes of questions. Say one line on each, then go deeper on the ones the judge picks.</p>${resTable()}</section><section class="card"><h3>Speaking order</h3>${orderList(r)}</section></div>`;}
-function finalPlay(){const k=ACCT.marks;if(!k)return hello("The results are coming","Watch the big screen.");const parts=[...new Set(G.marks.map(x=>x.part))];const tot=r2(Object.values(k).reduce((a,b)=>a+(b||0),0));
-  return `<div class="two w"><section class="card"><h3>Your marks</h3><table class="t"><tbody>${parts.map(p=>{const ms=G.marks.filter(x=>x.part===p);return `<tr><td>${p}</td><td class="r n">${r2(ms.reduce((a,x)=>a+(k[x.id]||0),0))} of ${ms.reduce((a,x)=>a+x.max,0)}</td></tr>`;}).join("")}<tr class="tot"><td>Total</td><td class="r n">${tot} of 100</td></tr></tbody></table><p>Money left after paying the bank: <b class="n">${L(ACCT.finalBal)}</b></p></section><section class="card"><h3>How your decisions were rated</h3>${resTable()}</section></div>`;}
+/* the wedding card each player can photograph and keep */
+function keepsake(tot){const c=C[ACCT.client];if(!c)return "";const i=(PUB.final||[]).findIndex(x=>x&&x.name===PUB.players[ACCT.p].name),pick=ACCT.pick||{};
+  const vs=G.cats.map(k=>{const v=k.live?(ACCT.deals.find(d=>V[d.v].cat===k.id&&EN.HOLDS.includes(d.s))||{}).v:pick[k.id]||(G.vendors.find(v=>v.cat===k.id)||{}).id;return v?`<li>${icon(k.id)}<b>${V[v].name}</b><small>${k.name}</small></li>`:"";}).join("");
+  return `<section class="wcard th-${c.id}"><div class="pic">${emblem(c.id)}</div><p>With joy, you are invited to</p><h2>${c.name}</h2><p>a wedding in ${c.city}, planned by</p><h3>${esc(PUB.players[ACCT.p].name)}</h3><ul>${vs}</ul><footer><span>${i>=0?["Winner","2nd place","3rd place"][i]||i+1+"th place":"Planner"}</span><b>${tot} of 100</b><span>Atharva 40, TAPMI Manipal</span></footer></section><p class="mute keep">This card is yours. Take a photo of it.</p>`;}
+function finalPlay(){const k=ACCT.marks;if(k&&!UI.finT){UI.finT=now();setTimeout(render,STILL?0:9000);}if(!k)UI.finT=0;if(!k||now()-UI.finT<(STILL?0:8900))return hello("The results are coming","Watch the big screen.");const parts=[...new Set(G.marks.map(x=>x.part))];const tot=r2(Object.values(k).reduce((a,b)=>a+(b||0),0));
+  const w=(PUB.final||[])[0],won=w&&w.name===PUB.players[ACCT.p].name;if(won&&!UI.cheer){UI.cheer=1;setTimeout(()=>shower(150),300);}
+  return `${won?`<div class="hello wonit"><h2>You won Band Baaja Budget</h2><p>Eight planners. One winner. Take a bow.</p></div>`:""}${keepsake(tot)}<div class="two w"><section class="card"><h3>Your marks</h3><table class="t"><tbody>${parts.map(p=>{const ms=G.marks.filter(x=>x.part===p);return `<tr><td>${p}<span class="meter"><i style="width:${Math.round(100*ms.reduce((a,x)=>a+(k[x.id]||0),0)/ms.reduce((a,x)=>a+x.max,0))}%"></i></span></td><td class="r n">${r2(ms.reduce((a,x)=>a+(k[x.id]||0),0))} of ${ms.reduce((a,x)=>a+x.max,0)}</td></tr>`;}).join("")}<tr class="tot"><td>Total</td><td class="r n">${tot} of 100</td></tr></tbody></table><p>Money left after paying the bank: <b class="n">${L(ACCT.finalBal)}</b></p></section><section class="card"><h3>How your decisions were rated</h3>${resTable()}</section></div>`;}
 
 /* ================= VENDOR STALL ================= */
 const WHY=[["bundle","Takes two deals from this stall"],["full","Will pay the full price now"],["time","Accepts a less popular time"],["other","Another good reason"]];
+/* what a vendor has really received: nothing until the banker approves */
+const got=d=>M.settled?d.price:M.cheques.filter(q=>q.d===d.id&&q.s==="paid").reduce((t,q)=>t+q.a,0);
 function drawVendor(){const st=G.stalls.find(s=>s.id===UI.stall);
   if(!st)return paint(brand(pill())+`<div class="center"><div class="gate card"><h2>Which stall are you running?</h2>${G.stalls.map(s=>`<button class="btn wide" data-a="stall" data-x="${s.id}"><b>${s.name}</b><small>${s.who}</small></button>`).join("")}</div></div>`,"stalls");
   const cats=G.cats.filter(c=>c.stall===st.id).map(c=>c.id),vs=G.vendors.filter(v=>cats.includes(v.cat)),mk=M.phase==="market",open=M.deals.filter(d=>cats.includes(V[d.v].cat)&&EN.OPEN.includes(d.s)),done=M.deals.filter(d=>cats.includes(V[d.v].cat)&&EN.HOLDS.includes(d.s)&&!d.auto).reverse();
-  paint(brand(pill()+`<button class="link" data-a="stall" data-x="">Change stall</button>`)+`<div class="strip"><div><span>Stall</span><b>${st.name}</b></div><div><span>Deals signed here</span><b class="n">${done.length}</b></div>${M.clock?`<div class="r"><span>${esc(M.clock.label)}</span><b>${clockTag(M.clock)}</b></div>`:""}</div>${M.ann?`<div class="ann">${esc(M.ann.x)}</div>`:""}
-  <main class="wrap">${mk?"":`<p class="note">${M.phase==="settle"?"The market is closed. Send every cheque to the bank desk now.":"The market is not open yet. You can read your price list below."}</p>`}
+  paint(brand(pill()+`<button class="link" data-a="stall" data-x="">Change stall</button>`)+`<div class="strip"><div><span>Stall</span><b>${st.name}</b></div><div><span>Deals signed here</span><b class="n">${done.length}</b></div><div><span>Received from the bank</span><b class="n">${L(done.reduce((t,d)=>t+got(d),0))}</b></div>${M.clock?`<div class="r"><span>${esc(M.clock.label)}</span><b>${clockTag(M.clock)}</b></div>`:""}</div>${M.ann?`<div class="ann">${esc(M.ann.x)}</div>`:""}
+  <main class="wrap">${mk?"":`<p class="note">${M.phase==="settle"?"The market is closed. Send every cheque to the bank desk now. You are paid only when the banker approves.":"The market is not open yet. You can read your price list below."}</p>`}
   <section class="card start"><h3>Start with a player</h3><div class="row l"><label>Player<select id="vp" data-keep>${M.players.map((p,i)=>`<option value="${i}">${esc(p.name)}${p.client?" ("+C[p.client].name+")":""}</option>`).join("")}</select></label><label>Vendor<select id="vv" data-keep>${vs.map(v=>`<option value="${v.id}" ${EN.slotsLeft(M,v.id)<=0?"disabled":""}>${v.name}${EN.slotsLeft(M,v.id)<=0?" (full)":""}</option>`).join("")}</select></label><button class="btn gold" data-a="talk" ${mk?"":"disabled"}>Start talking</button></div></section>
   ${open.length?`<h2 class="ttl">Open talks</h2><div class="talks">${open.map(talkCard).join("")}</div>`:""}
-  <div class="two w"><section class="card"><h3>Signed at this stall</h3>${done.length?`<table class="t"><thead><tr><th>Player</th><th>Vendor</th><th class="r">Price</th><th class="r">Cheque</th><th>Status</th></tr></thead><tbody>${done.map(d=>{const q=M.cheques.filter(x=>x.d===d.id).pop();return `<tr><td>${pn(M,d.p)}</td><td>${V[d.v].name}</td><td class="r n">${L(d.price)}</td><td class="r n">${q?L(q.a)+(q.no?" no. "+esc(q.no):""):"None"}</td><td>${dchip(d.s)}${d.s==="cheque"?"<small>Send it to the bank</small>":""}</td></tr>`;}).join("")}</tbody></table>`:`<p class="mute">No deals yet.</p>`}</section>
+  <div class="two w"><section class="card"><h3>Signed at this stall</h3>${done.length?`<table class="t"><thead><tr><th>Player</th><th>Vendor</th><th class="r">Price</th><th class="r">Cheque</th><th>Status</th></tr></thead><tbody>${done.map(d=>{const q=M.cheques.filter(x=>x.d===d.id).pop();return `<tr><td>${pn(M,d.p)}</td><td>${V[d.v].name}</td><td class="r n">${L(d.price)}</td><td class="r n">${q?L(q.a)+(q.no?" no. "+esc(q.no):""):"None"}</td><td>${d.s==="cheque"?chip("Not paid yet","s-cheque")+"<small>Waiting for the banker</small>":chip(M.settled?"Paid in full":q?"Paid "+L(got(d)):"Booked","ok")}</td></tr>`;}).join("")}</tbody></table>`:`<p class="mute">No deals yet.</p>`}</section>
   <section class="card"><h3>Your price list</h3><table class="t"><thead><tr><th>Vendor</th><th>Left</th><th class="r">Lowest</th></tr></thead><tbody>${vs.map(v=>`<tr><td>${v.name} ${cls(v)}<br><small>${v.plate?"₹"+v.plate+" a plate":L(v.price)}. ${EN.needsCheque(v.id)?"25% cheque locks it":"No advance, a signed slip locks it"}</small></td><td class="n">${v.slots?EN.slotsLeft(M,v.id)+" of "+v.slots:"No limit"}</td><td class="r n">${SCRIPT?"-"+SCRIPT.floors[v.id]+"%":"Load script"}</td></tr>`).join("")}</tbody></table>
   <p class="note">Give 5% off for each good reason, down to your lowest price. Keep the lowest price secret. One player gets 3 minutes, then goes to the back of the line.</p></section></div></main>`,"vend"+st.id);}
 function talkCard(d){const v=V[d.v],c=C[M.players[d.p].client],fl=SCRIPT?SCRIPT.floors[d.v]:0,ps=UI.ps[d.id]||(UI.ps[d.id]={off:0,why:[]}),left=EN.slotsLeft(M,d.v),riv=M.deals.filter(x=>x.v===d.v&&x!==d&&EN.OPEN.includes(x.s)),top=Math.max(0,...riv.map(x=>x.price||0));
@@ -602,13 +821,13 @@ function talkCard(d){const v=V[d.v],c=C[M.players[d.p].client],fl=SCRIPT?SCRIPT.
 
 /* ================= BANK ================= */
 const requests=()=>M.players.flatMap((p,i)=>Object.values(inOf(i).req||{}).map(parse).filter(q=>q&&!((M.reqDone[i]||{})[q.id])).map(q=>({...q,p:i}))).sort((a,b)=>a.t-b.t);
-function drawBank(){const rq=requests(),qs=M.cheques,given=qs.filter(q=>q.s==="given"),clr=qs.filter(q=>q.s==="clearing").sort((a,b)=>a.due-b.due),old=qs.filter(q=>["cleared","bounced"].includes(q.s)).sort((a,b)=>b.t-a.t),vn=q=>V[EN.dealById(M,q.d).v].name,s=UI.sel;
-  const risk=q=>{const b=EN.bal(M,q.p)+(M.od[q.p]?3:0)-clr.filter(x=>x!==q&&x.p===q.p&&x.due<=(q.due||Infinity)).reduce((t,x)=>t+x.a,0);return b+1e-9>=q.a?chip("Enough money","ok"):chip("Will bounce","no");};
-  paint(brand(pill())+`<div class="strip"><div><span>Bank desk</span><b>${M.closed?"Closed for loans":"Open"}</b></div><div><span>Loans given</span><b class="n">${L(Object.values(M.loan).reduce((a,b)=>a+b,0))}</b></div><div><span>Cheques cleared</span><b class="n">${old.filter(q=>q.s==="cleared").length}</b></div><div><span>Bounced</span><b class="n">${old.filter(q=>q.s==="bounced").length}</b></div>${M.clock?`<div class="r"><span>${esc(M.clock.label)}</span><b>${clockTag(M.clock)}</b></div>`:""}</div>
+function drawBank(){const rq=requests(),qs=M.cheques,given=EN.waiting(M),old=qs.filter(q=>["paid","bounced"].includes(q.s)).sort((a,b)=>b.t-a.t),vn=q=>V[EN.dealById(M,q.d).v].name,s=UI.sel;
+  const row=q=>{const have=EN.canSpend(M,q.p),good=have+1e-9>=q.a;return `<div class="req"><div><b>${pn(M,q.p)}</b> to ${vn(q)} <b class="n">${L(q.a)}</b><small>${q.no?`Cheque no. ${esc(q.no)}. `:""}Can pay up to ${L(have)}${M.od[q.p]?", with the overdraft":""}.</small></div>${good?`<button class="btn gold sm" data-a="appr" data-x="${q.id}">Approve payment</button>`:chip("Short by "+L(r2(q.a-have)),"no")+sure("bnc:"+q.id,"Bounce it","ghost sm")}</div>`;};
+  paint(brand(pill())+`<div class="strip"><div><span>Bank desk</span><b>${M.closed?"Closed for loans":"Open"}</b></div><div><span>Loans given</span><b class="n">${L(Object.values(M.loan).reduce((a,b)=>a+b,0))}</b></div><div><span>Paid to vendors</span><b class="n">${L(old.filter(q=>q.s==="paid").reduce((t,q)=>t+q.a,0))}</b></div><div><span>Bounced</span><b class="n">${old.filter(q=>q.s==="bounced").length}</b></div>${M.clock?`<div class="r"><span>${esc(M.clock.label)}</span><b>${clockTag(M.clock)}</b></div>`:""}</div>
   <main class="wrap bank"><div><section class="card"><h3>Requests ${rq.length?chip(rq.length,"no"):""}</h3>${rq.map(q=>`<div class="req"><div><b>${pn(M,q.p)}</b> asks for ${q.k==="loan"?`a loan of <b class="n">${L(q.a)}</b>`:"an overdraft"}<small>In the bank ${L(EN.bal(M,q.p))}. Borrowed ${L(EN.loanOf(M,q.p))} so far.</small></div><button class="btn gold sm" data-a="reqok" data-x="${q.p}" data-y="${q.id}">Approve</button><button class="btn ghost sm" data-a="reqno" data-x="${q.p}" data-y="${q.id}">Decline</button></div>`).join("")||`<p class="mute">No one is waiting.</p>`}</section>
-  <section class="card"><h3>Cheques on the way ${given.length?chip(given.length,"no"):""}</h3>${given.map(q=>`<div class="req"><div><b>${pn(M,q.p)}</b> to ${vn(q)} <b class="n">${L(q.a)}</b>${q.no?` <small>Cheque no. ${esc(q.no)}</small>`:""}</div>${risk(q)}<button class="btn gold sm" data-a="dep" data-x="${q.id}">Cheque is here</button></div>`).join("")||`<p class="mute">Nothing to collect.</p>`}
-  <h4>Clearing now</h4>${clr.map(q=>`<div class="req"><div><b>${pn(M,q.p)}</b> to ${vn(q)} <b class="n">${L(q.a)}</b></div>${risk(q)}${until(q.due)}</div>`).join("")||`<p class="mute">Nothing is clearing.</p>`}
-  <h4>Done</h4><table class="t"><tbody>${old.slice(0,40).map(q=>`<tr><td>${pn(M,q.p)}</td><td>${vn(q)}</td><td class="r n">${L(q.a)}</td><td>${chip(q.s==="cleared"?"Cleared":"Bounced",q.s==="cleared"?"ok":"no")}</td></tr>`).join("")}</tbody></table></section></div>
+  <section class="card"><h3>Cheques waiting for you ${given.length?chip(given.length,"no"):""}</h3>${given.length?`<p class="mute">Approve only when the paper cheque is in your hand. The vendor is paid only then.</p>`:""}${given.map(row).join("")||`<p class="mute">No cheque is waiting.</p>`}
+  ${M.phase==="settle"?`<h4>Final payments</h4>${M.settled?`<p class="pos">Approved. Every vendor is paid in full.</p>`:`<p>This brings in the rest of each client's money and pays every vendor the balance.</p>${given.length?`<p class="note">First decide every cheque above.</p>`:sure("pay","Approve the final payments","gold")}`}`:""}
+  <h4>Done</h4><table class="t"><tbody>${old.slice(0,40).map(q=>`<tr><td>${pn(M,q.p)}</td><td>${vn(q)}</td><td class="r n">${L(q.a)}</td><td>${chip(q.s==="paid"?"Paid":"Bounced",q.s==="paid"?"ok":"no")}</td></tr>`).join("")}</tbody></table></section></div>
   <div><section class="card"><h3>All accounts</h3><table class="t click"><thead><tr><th>Player</th><th class="r">Balance</th><th class="r">Loan</th><th>Overdraft</th><th class="r">Promised</th></tr></thead><tbody>${M.players.map((p,i)=>`<tr class="${s===i?"on":""}" data-a="sel" data-x="${i}" tabindex="0"><td><b>${esc(p.name)}</b><br><small>${p.client?C[p.client].name:"No client"}</small></td><td class="r n ${EN.bal(M,i)<0?"neg":""}">${L(EN.bal(M,i))}</td><td class="r n">${L(EN.loanOf(M,i))}</td><td>${M.od[i]?"Yes":"No"}${EN.odUsed(M,i)?`<br><small>Used ${L(EN.odUsed(M,i))}</small>`:""}</td><td class="r n">${p.client?L(EN.committed(M,i)):""}</td></tr>`).join("")}</tbody></table></section>
   ${s!=null?`<section class="card"><h3>${pn(M,s)}</h3><div class="row l"><label>Loan in ₹ lakh<input id="bl" type="number" step="0.5" min="0.5" max="6" data-keep></label><button class="btn gold sm" data-a="bloan" ${M.closed?"disabled":""}>Give loan</button><button class="btn ghost sm" data-a="bod" ${M.od[s]||M.closed?"disabled":""}>${M.od[s]?"Overdraft on":"Approve overdraft"}</button></div>
   ${statement(M.led[s]||[])}<details><summary>Correct a mistake</summary><div class="row l"><label>Amount, minus to take away<input id="fxa" type="number" step="0.05" data-keep></label><label>Reason<input id="fxn" data-keep></label><button class="btn ghost sm" data-a="fix">Add entry</button></div></details></section>`:`<p class="mute">Tap a player to see their statement or give a loan.</p>`}</div></main>`,"bank");}
@@ -627,7 +846,7 @@ const flashTitle=id=>{const f=SCRIPT&&SCRIPT.flashes.find(x=>x.id===id);return f
 function rankTable(rk){return `<table class="t"><thead><tr><th></th><th>Player</th><th>Client</th>${["Pitch","Plan","Market","Flashes","Money"].map(x=>`<th class="r">${x}</th>`).join("")}<th class="r">Total</th></tr></thead><tbody>${rk.map((x,i)=>{const b=EN.marksOf(M,x.p).by;return `<tr><td class="n">${i+1}</td><td><b>${esc(x.name)}</b></td><td>${x.client?C[x.client].name:""}</td>${["Pitch","Plan","Market","Flashes","Money"].map(pt=>`<td class="r n">${r2(G.marks.filter(q=>q.part===pt).reduce((t,q)=>t+(b[q.id]||0),0))}</td>`).join("")}<td class="r n"><b>${x.total}</b></td></tr>`;}).join("")}</tbody></table>`;}
 
 /* ================= HOST DESK ================= */
-const STEPS=[["lobby","Welcome",10],["study","Client study",30],["pitch","Pitches",40],["alloc","Clients chosen",8],["plan","Planning",20],["market","Market",60],["settle","Break",10],["flash","Flashes",19],["explain","Explanations",64],["final","Results",15]];
+const STEPS=[["lobby","Welcome",10],["study","Client study",G.time.study],["pitch","Pitches",40],["alloc","Clients chosen",8],["plan","Planning",20],["market","Market",60],["settle","Break",10],["flash","Flashes",19],["explain","Explanations",64],["final","Results",15]];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const all8=()=>Array.from({length:NP},(_,i)=>i);
 function clearStage(m,ph){m.phase=ph;m.clock=null;m.ann=null;}
@@ -638,13 +857,12 @@ const GO={
   plan:(m,t)=>{for(const c of G.clients)if(m.players.filter(p=>p.client===c.id).length!==2)return "Every client needs exactly 2 players first.";clearStage(m,"plan");m.clock=mkClock("Planning time",G.time.plan,t);},
   market:(m,t)=>{all8().forEach(p=>{const x=parse((IN[m.players[p].code]||{}).plan);if(x)EN.setPlan(m,p,x);});clearStage(m,"market");EN.openMarket(m,t);m.clock=mkClock("Market closes in",G.time.market,t);EN.feed(m,t,"The market is open","");},
   settle:(m,t)=>{clearStage(m,"settle");m.clock=mkClock("Break",G.time.break,t);m.deals.forEach(d=>{if(EN.OPEN.includes(d.s))d.s="dropped";});EN.feed(m,t,"The market is closed","");},
-  flash:(m,t)=>{if(!m.settled)return "Pay all vendors first.";if(!SCRIPT)return "Load the script under Setup first.";clearStage(m,"flash");m.closed=true;m.fl.order=SCRIPT.flashes.filter(f=>!f.backup).map(f=>f.id);m.fl.i=-1;m.fl.done=0;m.fl.openAt=0;},
+  flash:(m,t)=>{if(!m.settled)return "The banker must approve the final payments first.";if(!SCRIPT)return "Load the script under Setup first.";clearStage(m,"flash");m.closed=true;m.fl.order=SCRIPT.flashes.filter(f=>!f.backup).map(f=>f.id);m.fl.i=-1;m.fl.done=0;m.fl.openAt=0;},
   explain:(m,t)=>{if((m.fl.done||0)<m.fl.order.length)return "Finish all the flashes first.";clearStage(m,"explain");m.run={order:shuffle(all8()),cur:0,step:"wait"};},
   final:m=>{clearStage(m,"final");m.run=null;m.reveal=0;}};
 function openFlash(m,i,t){m.fl.i=i;m.fl.openAt=t;m.fl.closeAt=t+G.time.flash*1000;m.fl.title=flashTitle(m.fl.order[i]);m.fl.nIn=0;m.fl.nextAt=0;}
 let busy=false;
-async function drive(){if(!organiser||!M||!scriptKnown||busy)return;const v=view(),t=now();if(v!=="desk"&&v!=="bank")return;
-  if(M.cheques.some(q=>q.s==="clearing"&&q.due<=t)){busy=true;await act((m,t)=>EN.clearDue(m,t)>0);busy=false;return;}
+async function drive(){if(!organiser||!M||!scriptKnown||busy)return;const v=view(),t=now();
   if(v!=="desk")return;
   if(M.phase==="plan"){for(let p=0;p<NP;p++){const x=parse(inOf(p).plan);if(x&&x.done&&(!M.plans[p]||M.plans[p].at!==x.at)){busy=true;await act(m=>EN.setPlan(m,p,x));busy=false;return;}}}
   if(M.phase==="flash"&&M.fl.i>=0){const id=M.fl.order[M.fl.i],f=SCRIPT&&SCRIPT.flashes.find(x=>x.id===id);if(!f)return;
@@ -658,15 +876,15 @@ function clockCtl(){const c=M.clock;return c?`<div class="ctl"><div><span class=
 function turnCtl(kind){const r=M.run,p=r.order[r.cur],a=kind==="pitch"?[G.time.talk,G.time.qa]:[G.time.explain,G.time.explainQa],last=r.cur>=NP-1;
   return `<div class="now"><span class="eye">Number ${r.cur+1} of ${NP}</span><h3>${pn(M,p)}</h3>${clockCtl()}<div class="row l">${r.step==="wait"?`<button class="btn gold" data-a="turn" data-x="talk">Start ${a[0]} minutes to speak</button>`:r.step==="talk"?`<button class="btn gold" data-a="turn" data-x="qa">Start ${a[1]} minutes of questions</button>`:last?"":`<button class="btn gold" data-a="turn" data-x="next">Next player</button>`}${r.cur>0||r.step!=="wait"?`<button class="btn ghost" data-a="turn" data-x="back">Go back</button>`:""}</div>
   ${kind==="pitch"?`<label>Pitching for<select id="want" data-i="want">${`<option value="">Pick the client</option>`+G.clients.map(c=>`<option value="${c.id}" ${M.players[p].want===c.id?"selected":""}>${c.name}</option>`).join("")}</select></label>`:""}</div>`;}
-function stageBody(){const ph=M.phase,q=M.cheques.filter(x=>["given","clearing"].includes(x.s)).length,nd=M.players.filter((p,i)=>M.plans[i]&&M.plans[i].done).length;
+function stageBody(){const ph=M.phase,q=EN.waiting(M).length,nd=M.players.filter((p,i)=>M.plans[i]&&M.plans[i].done).length;
   switch(ph){
   case "lobby":return `<p>Welcome everyone, explain the rules and hand out the cheque books. Check that all 8 players have signed in.</p>${M.players.some(p=>!p.code)?`<p class="note hot">The players have no codes yet. Go to Setup and make them.</p>`:""}${SCRIPT?"":`<p class="note hot">The flash script is not loaded. Go to Setup.</p>`}<div class="row l">${goBtn("study",`Start the ${G.time.study} minute client study`)}</div>`;
-  case "study":return clockCtl()+`<p>Hand out the Client Books now. Players read all four clients and choose who to pitch for.</p><div class="row l">${goBtn("pitch","Draw the order and start pitches")}</div>`;
+  case "study":return clockCtl()+`<p>Hand out the Client Books now. Tell players to follow the ${G.time.study} minute reading plan on page 1. They keep the book, so they can read more while others pitch.</p><div class="row l">${goBtn("pitch","Draw the order and start pitches")}</div>`;
   case "pitch":return turnCtl("pitch")+`<div class="row l">${goBtn("alloc","All pitches done: choose clients",M.run.cur>=NP-1&&M.run.step==="qa"?1:0)}</div>`;
   case "alloc":return `<p>The judge gives each client to 2 players. Use the draw for the places that are still open.</p><table class="t"><thead><tr><th>Player</th><th>Pitched for</th><th>Gets</th></tr></thead><tbody>${M.players.map((p,i)=>`<tr><td><b>${esc(p.name)}</b></td><td>${p.want?C[p.want].name:""}</td><td><select id="al_${i}" data-i="alloc" data-k="${i}"><option value="">Not chosen</option>${G.clients.map(c=>`<option value="${c.id}" ${p.client===c.id?"selected":""}>${c.name}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table><p>${G.clients.map(c=>{const n=M.players.filter(p=>p.client===c.id).length;return chip(c.name+": "+n+" of 2",n===2?"ok":n>2?"no":"");}).join(" ")}</p><div class="row l"><button class="btn ghost" data-a="lots">Draw the rest by lot</button>${goBtn("plan",`Start ${G.time.plan} minutes of planning`)}</div>`;
-  case "plan":return clockCtl()+`<p><b class="n">${nd}</b> of ${NP} plans handed in. ${M.players.map((p,i)=>chip(esc(p.name),M.plans[i]&&M.plans[i].done?"ok":"")).join(" ")}</p><p>Set up the four stalls while they plan. Opening the market saves every plan as it is and pays in the clients' first payments.</p><div class="row l">${left(M.clock)>0&&nd<NP?sure("market","Open the market now"):goBtn("market","Open the market")}</div>`;
-  case "market":return clockCtl()+`<p>${q} cheques on their way through the bank.</p>${dealGrid()}<div class="row l">${left(M.clock)>0?sure("settle","Close the market early"):goBtn("settle","Close the market")}</div>`;
-  case "settle":return clockCtl()+`<ol class="steps"><li class="${q?"":"ok"}">Take every cheque to the bank desk. ${q?`${q} still not cleared.`:"All cleared."}</li><li class="${M.settled?"ok":""}">Pay all vendors: the rest of each client's money comes in, and every vendor balance is paid.</li></ol>${dealGrid()}<div class="row l">${M.settled?goBtn("flash","Start the flashes"):q?sure("pay","Clear the last cheques now and pay all vendors"):`<button class="btn gold" data-a="pay">Pay all vendors</button>`}</div>`;
+  case "plan":return clockCtl()+`<p>Give each player the detailed brief for their own client now, and only that one.</p><p><b class="n">${nd}</b> of ${NP} plans handed in. ${M.players.map((p,i)=>chip(esc(p.name),M.plans[i]&&M.plans[i].done?"ok":"")).join(" ")}</p><p>Set up the four stalls while they plan. Opening the market saves every plan as it is and pays in the clients' first payments.</p><div class="row l">${left(M.clock)>0&&nd<NP?sure("market","Open the market now"):goBtn("market","Open the market")}</div>`;
+  case "market":return clockCtl()+`<p>${q?`${q} ${q===1?"cheque is":"cheques are"} waiting for the banker.`:"No cheque is waiting."} A vendor is paid only when the banker approves.</p>${dealGrid()}<div class="row l">${left(M.clock)>0?sure("settle","Close the market early"):goBtn("settle","Close the market")}</div>`;
+  case "settle":return clockCtl()+`<ol class="steps"><li class="${q?"":"ok"}">Take every cheque to the bank desk. ${q?`${q} still waiting for the banker.`:"All decided."}</li><li class="${M.settled?"ok":""}">The banker approves the final payments: the rest of each client's money comes in, and every vendor gets the balance.</li></ol>${dealGrid()}<div class="row l">${M.settled?goBtn("flash","Start the flashes"):`<p class="note">Waiting for the bank desk.</p>`}</div>`;
   case "flash":{const f=M.fl,on=f.i>=0&&(f.done||0)<=f.i;return f.i<0?`<p>Ten flashes, 100 seconds each, for everyone at the same time. They run by themselves from here. Keep this page open.</p><div class="row l"><button class="btn gold" data-a="fl1">Open flash 1</button></div>`:`<div class="now"><span class="eye">Flash ${f.i+1} of ${f.order.length}</span><h3>${esc(f.title)}</h3>${on?until(f.closeAt,"huge"):`<p>${f.done<f.order.length?f.auto?`The next one opens in ${until(f.nextAt)}`:"Waiting for you.":"All flashes are done."}</p>`}<p><b class="n">${f.nIn||0}</b> of ${NP} have answered.</p></div>${f.done<f.order.length?`<div class="row l"><button class="btn ghost" data-a="flauto">${f.auto?"Pause after this flash":"Run by itself again"}</button>${!on&&!f.auto?`<button class="btn gold" data-a="flnext">Open the next flash</button>`:""}</div>`:`<div class="row l">${goBtn("explain","Draw the order and start explanations")}</div>`}`;}
   case "explain":return turnCtl("explain")+`<div class="row l">${goBtn("final","All done: go to results",M.run.cur>=NP-1&&M.run.step==="qa"?1:0)}</div>`;
   case "final":{const miss=EN.ranking(M).filter(x=>x.miss).length;return `${miss?`<p class="note hot">The judge still has marks to give for ${miss} players. Wait before you reveal.</p>`:`<p class="note">All marks are in.</p>`}${rankTable(EN.ranking(M))}<p>The big screen shows places from 8th up to the winner, one click at a time. The last click also shows each player their own marks.</p><div class="row l">${M.reveal<NP?`<button class="btn gold" data-a="rev" ${miss?"disabled":""}>Reveal place ${NP-M.reveal}</button>`:chip("Everything is revealed","ok")}${M.reveal?`<button class="btn ghost" data-a="revback">Hide the last one</button>`:""}</div>`;}}return "";}
@@ -694,37 +912,44 @@ async function demo(to){if(mode!=="local")return;const ORD=STEPS.map(s=>s[0]),n=
       const mine=IN;EN.openMarket(m,t);clearStage(m,"market");m.clock=mkClock("Market closes in",60,t-21*60000);
       all8().forEach(p=>{const c=m.players[p].client,need=r2(6.5-C[c].upfront);if(need>0)EN.giveLoan(m,p,Math.min(6,Math.ceil(need*2)/2),t);if(p%3===1)EN.giveOd(m,p,t);
         (p===7&&W2[c]||p===4&&W2[c]||W[c]).forEach(([v,o],i)=>{if(n===5&&i>(p%4)+1)return;const e=EN.talk(m,p,v,t);if(e)return;const d=m.deals[m.deals.length-1];if(n===5&&i===(p%4)+1&&p%2)return;const x=EN.agree(m,d.id,r2(d.list*(1-o/100)),["other"],15,t);if(x||d.s!=="agreed"||(n===5&&i===(p%4)+1))return;
-          EN.takeCheque(m,d.id,1001+m.cheques.length,t);const q=m.cheques[m.cheques.length-1];if(q&&(n>5||i<2)){EN.deposit(m,q.id,t-(n>5||i===0?9:2)*60000,.5);}});});EN.clearDue(m,t);}
+          EN.takeCheque(m,d.id,1001+m.cheques.length,t);const q=m.cheques[m.cheques.length-1];if(q&&(n>5||i===0)&&EN.approve(m,q.id,t))EN.bounce(m,q.id,t);});});}
     if(n>=6)GO.settle(m,t);if(n>=7){EN.settle(m,t);const e=GO.flash(m,t);if(e)return e;}
     if(n>=8){m.fl.order.forEach((id,i)=>{const f=SCRIPT.flashes.find(x=>x.id===id);openFlash(m,i,t);const a={};all8().forEach(p=>{const F=EN.flashFor(m,p,f),w=["S","A","S","W","S","A","S","S"][(p*3+i)%8],o=F.opts.find(o=>o.r===w&&o.ok);a[p]=o?o.i:null;});EN.closeFlash(m,f,a,t);all8().forEach(p=>m.fl.res[p][id].title=f.title);m.fl.done=i+1;});GO.explain(m,t);m.run.step="talk";m.clock=mkClock("Explaining",5,t);}
     if(n>=9){GO.final(m,t);all8().forEach(p=>{m.marks[p]={};G.marks.filter(k=>!k.auto).forEach((k,i)=>m.marks[p][k.id]=Math.max(1,k.max-((p*2+i)%3)));});}
   },"Practice round ready: "+STAGE[to]);}
 
 /* ================= PROJECTOR ================= */
-let seenFeed=null,seenSfx=null,seenFl="",seenRev=0;
-function drawScreen(){const P=PUB,ph=P.phase,c=P.clock,big=(e,t,s,x)=>`<div class="sbig"><span class="eye">${e}</span><h1>${t}</h1>${s?`<p>${s}</p>`:""}${x||""}</div>`;let b="",key=ph;
-  if(ph==="lobby")b=big("Young Business Leader · Day 2","Band Baaja Budget","8 planners. 4 clients. ₹30 lakh each. One wedding that must not go wrong.",mandala());
-  if(ph==="study")b=`<div class="shead"><h1>Meet the clients</h1>${clockTag(c,"huge")}</div><div class="clients c4">${G.clients.map(x=>clientCard(x)).join("")}</div>`;
-  if(ph==="pitch"||ph==="explain"){const r=P.run,p=P.players[r.order[r.cur]],cl=C[p.client];key+=r.cur+r.step;b=`<div class="duo">${big(ph==="pitch"?"The client pitch":"Explain your decisions",esc(p.name),r.step==="wait"?"Up next":r.step==="talk"?(ph==="pitch"?"Pitching now":cl?cl.name:""):"Questions from the floor",r.step==="wait"?"":clockTag(c,"mega"))}<aside>${orderList(r)}</aside></div>`;}
-  if(ph==="alloc")b=`<div class="shead"><h1>Who gets which client?</h1></div><div class="clients c4">${G.clients.map(x=>`<article class="client"><span class="eye">${x.tag} · ${x.city}</span><h3>${x.name}</h3>${[0,1].map(i=>{const q=P.players.filter(p=>p.client===x.id)[i];return `<div class="seat ${q?"on":""}">${q?esc(q.name):"Open"}</div>`;}).join("")}</article>`).join("")}</div>`;
-  if(ph==="plan")b=big("Stage 2","Plan the wedding","Split ₹30 lakh. Keep a buffer. Know what you must borrow.",clockTag(c,"mega")+`<div class="seats">${P.players.map(p=>`<span class="seat ${p.in?"on":""}">${esc(p.name)}</span>`).join("")}</div>`);
-  if(ph==="market")b=`<div class="shead"><h1>The Marketplace</h1>${clockTag(c,"huge")}</div><div class="mkt">${EN.LIVE.map(k=>`<section><h3>${CAT[k].name}</h3>${G.vendors.filter(v=>v.cat===k&&v.slots).map(v=>{const l=P.slots[v.id],ds=P.deals.filter(d=>d.v===v.id),n=ds.filter(d=>EN.OPEN.includes(d.s)).length;return `<div class="mv ${l<=0?"full":n>l?"hot":""}"><b>${v.name}</b><span class="dots">${Array.from({length:v.slots},(_,i)=>`<i class="${i<v.slots-l?"on":""}"></i>`).join("")}</span><small>${l<=0?ds.filter(d=>EN.HOLDS.includes(d.s)).map(d=>esc(P.players[d.p].name)).join(", "):n>l?"Rivals are bidding":n?n+" talking":l+" open"}</small></div>`;}).join("")}</section>`).join("")}</div><div class="ticks">${P.feed.slice(0,5).map(f=>`<span class="f-${f.k}">${esc(f.x)}</span>`).join("")}</div>`;
-  if(ph==="settle")b=big("The market is closed",P.settled?"Every vendor is paid":"Last cheques are clearing",P.settled?"Take a breath. The twists are next.":"Bank desk: 8 minutes to clear the last ones.",clockTag(c,"mega"));
-  if(ph==="flash"){const f=P.fl,on=f.i>=0&&f.done<=f.i;key+=f.i+(on?"a":"b");b=f.i<0?big("Stage 4","Shaadi mein twist hai","Ten flashes. 100 seconds each. No going back."):on?`<div class="fscreen"><span class="eye">Flash ${f.i+1} of ${f.n}</span><h1>${esc(f.title)}</h1>${until(f.closeAt,"mega")}<div class="seats">${Array.from({length:NP},(_,i)=>`<span class="dot ${i<f.nIn?"on":""}"></span>`).join("")}</div><p>${f.nIn} of ${NP} have decided</p></div>`:big("Flash "+(f.i+1)+" of "+f.n,"Time is up",f.done<f.n?"Get ready for the next one.":"All ten are done. Now explain yourselves.");}
-  if(ph==="final"){const F=P.final||[];key+="f";b=F.length&&F[0]?`<div class="sbig win"><span class="eye">Winner of Band Baaja Budget</span><h1>${esc(F[0].name)}</h1><p>${F[0].total} of 100 · ${C[F[0].client].name}</p></div>`:`<div class="shead"><h1>The results</h1></div>`;b+=`<ol class="board ${F.length&&F[0]?"sm":""}">${Array.from({length:NP},(_,i)=>{const x=F[i];return `<li class="${x?"on":""}${x&&!F[0]&&!F[i-1]?" new":""}"><b>${i+1}</b><span>${x?esc(x.name):""}</span><em>${x?x.total:""}</em></li>`;}).join("")}</ol>`;}
-  paint(brand(`<b class="stg">${STAGE[ph]}</b>`)+(P.ann?`<div class="ann">${esc(P.ann.x)}</div>`:"")+`<main class="scr">${b}</main><button class="fs" data-a="full">Full screen</button>`,"scr"+key);screenSounds();}
-const mandala=()=>`<svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true">${[0,1,2].map(r=>Array.from({length:[8,16,24][r]},(_,i)=>`<path d="M0 ${-24-r*24} q ${10-r} -14 0 -26 q ${-10+r} 12 0 26" transform="rotate(${i*360/[8,16,24][r]})"/>`).join("")).join("")}<circle r="18"/><circle r="50"/><circle r="74"/><circle r="98"/></svg>`;
+let seenFeed=null,seenSfx=null;
+function drawScreen(){const P=PUB,ph=P.phase,c=P.clock;if(!stageReady(ph))return;const big=(e,t,s,x)=>`<div class="sbig"><span class="eye">${e}</span><h1>${t}</h1>${s?`<p>${s}</p>`:""}${x||""}</div>`;let b="",key=ph;
+  if(ph==="lobby")b=`<div class="sbig title"><span class="eye">Young Business Leader · Day 2</span><h1>${"Band Baaja Budget".split(" ").map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(" ")}</h1><p>8 planners. 4 families. ₹30 lakh each. One wedding that must not go wrong.</p></div>`;
+  if(ph==="study")b=`<div class="shead"><h1>Meet the clients</h1>${clockTag(c,"huge")}</div><div class="clients c4 tour">${G.clients.map(x=>clientCard(x)).join("")}</div>`;
+  if(ph==="pitch"||ph==="explain"){const r=P.run,q=r.order[r.cur],p=P.players[q],cl=C[p.client],wait=r.step==="wait";key+=r.cur+r.step;
+    const own=ph==="explain"?P.deals.filter(d=>d.p===q&&EN.HOLDS.includes(d.s)):[];
+    const line=wait?"Up next":r.step==="talk"?(ph==="pitch"?"Pitching now":"Speaking now"):"Questions from the floor";
+    b=`<div class="duo"><div class="stand ${cl&&ph==="explain"?"th-"+cl.id:""}"><span class="eye">${ph==="pitch"?"Win your client":cl?cl.name:""}</span><h1>${esc(p.name)}</h1>${wait||!c?`<p class="nextup">${line}</p>`:ring(c,clockTag(c,"mega")+`<p>${line}</p>`)}${own.length?`<div class="own">${own.map(d=>`<span>${icon(V[d.v].cat)}${V[d.v].name}</span>`).join("")}</div>`:""}</div><aside>${orderList(r)}</aside></div>`;}
+  if(ph==="alloc")b=`<div class="shead"><h1>Who gets which client?</h1></div><div class="clients c4">${G.clients.map(x=>`<article class="client th-${x.id}"><div class="pic">${emblem(x.id)}</div><span class="eye">${x.tag} · ${x.city}</span><h3>${x.name}</h3>${[0,1].map(i=>{const q=P.players.filter(p=>p.client===x.id)[i];return `<div class="seat ${q?"on":""}">${q?esc(q.name):"Open"}</div>`;}).join("")}</article>`).join("")}</div>`;
+  if(ph==="plan")b=`<div class="sbig"><span class="eye">Stage 2</span><h1 class="mid">Plan the wedding</h1>${ring(c||{left:0,len:1},clockTag(c,"mega")+"<p>to plan ₹30 lakh</p>")}<div class="seats">${P.players.map(p=>`<span class="seat ${p.in?"on":""}">${esc(p.name)}</span>`).join("")}</div></div>`;
+  if(ph==="market"){const n=signedN(P);b=`<div class="shead"><h1>The Marketplace</h1><div class="lit"><b>${n}</b><span>of ${NP*EN.LIVE.length} windows lit.<br>Every booking lights one.</span></div>${clockTag(c,"huge")}</div><div class="mkt">${EN.LIVE.map(k=>`<section><h3>${icon(k)}${CAT[k].name}</h3><div class="awn"></div>${G.vendors.filter(v=>v.cat===k&&v.slots).map(v=>{const l=P.slots[v.id],ds=P.deals.filter(d=>d.v===v.id),n=ds.filter(d=>EN.OPEN.includes(d.s)).length;return `<div class="mv ${l<=0?"full":n>l?"hot":""}"><b>${v.name}</b><span class="dots">${Array.from({length:v.slots},(_,i)=>`<i class="${i<v.slots-l?"on":""}"></i>`).join("")}</span><small>${l<=0?ds.filter(d=>EN.HOLDS.includes(d.s)).map(d=>esc(P.players[d.p].name)).join(", "):n>l?"Rivals are bidding":n?n+" talking":l+" open"}</small></div>`;}).join("")}</section>`).join("")}<div class="ticks">${P.feed.slice(0,3).map(f=>`<span class="f-${f.k}">${esc(f.x)}</span>`).join("")}</div></div>`;}
+  if(ph==="settle")b=big("The market is closed",P.settled?"Every vendor is paid":"Last cheques at the bank",P.settled?"Take a breath. The twists are next.":"No vendor is paid until the banker approves.",clockTag(c,"mega"));
+  if(ph==="flash"){const f=P.fl,on=f.i>=0&&f.done<=f.i;key+=f.i+(on?"a":"b");b=f.i<0?big("Stage 4","Shaadi mein twist hai","Ten flashes. 100 seconds each. No going back."):on?`<div class="fscreen"><div class="ftxt"><span class="eye">Flash ${f.i+1} of ${f.n}</span><h1>${esc(f.title)}</h1><div class="seats">${Array.from({length:NP},(_,i)=>`<span class="dot ${i<f.nIn?"on":""}"></span>`).join("")}</div><p>${f.nIn} of ${NP} have decided</p></div>${ring({run:true,end:f.closeAt,len:f.closeAt-f.openAt},until(f.closeAt,"mega"))}</div>`:big("Flash "+(f.i+1)+" of "+f.n,"Time is up",f.done<f.n?"Get ready for the next one.":"All ten are done. Now explain yourselves.");}
+  if(ph==="final"){const F=P.final||[],won=F.length&&F[0];key+="f";b=won?`<div class="sbig win th-${F[0].client}"><span class="eye">Winner of Band Baaja Budget</span>${emblem(F[0].client)}<h1>${esc(F[0].name)}</h1><p>${F[0].total} of 100 · ${C[F[0].client].name}</p></div>`:`<div class="shead"><h1>The results</h1></div>`;b+=`<ol class="board ${won?"sm":""}">${Array.from({length:NP},(_,i)=>{const x=F[i];return `<li class="${x?"on":""}"><b>${i+1}</b><span>${x?esc(x.name):""}</span><em>${x?x.total:""}</em></li>`;}).join("")}</ol>`;}
+  paint(brand(`<b class="stg">${STAGE[ph]}</b>`)+(P.ann?`<div class="ann">${esc(P.ann.x)}</div>`:"")+`<main class="scr s-${ph}">${b}</main><button class="fs" data-a="full">Full screen</button>`,"scr"+key);fitScreen();screenSounds();watchScreen(P);}
+/* the big screen never scrolls: shrink the page a little if the projector is small */
+function fitScreen(){const s=$(".scr");if(!s)return;s.style.zoom=1;s.querySelectorAll(".win h1,.stand h1").forEach(e=>fitName(e,e.parentNode.clientWidth));for(let z=1;z>.5&&document.documentElement.scrollHeight>innerHeight+1;z-=.04)s.style.zoom=z;}
+/* long names get smaller letters, never two lines */
+function fitName(e,w){e.style.fontSize="";e.style.whiteSpace="nowrap";const n=e.offsetWidth>w?Math.max(e.scrollWidth,e.offsetWidth):e.scrollWidth;if(n>w)e.style.fontSize=Math.floor(parseFloat(getComputedStyle(e).fontSize)*w/n*.98)+"px";}
+/* small taps for small news. Deals, bounces, twists and places make their own sound in fx.js */
 function screenSounds(){const P=PUB,top=P.feed[0]?P.feed[0].t+P.feed[0].x:"";
-  if(seenFeed!=null&&top&&top!==seenFeed){const k=P.feed[0].k;SFX[k==="deal"?"deal":k==="sold"?"sold":k==="bounce"?"bounce":"tap"]();}seenFeed=top||"";
-  const fk=P.phase+P.fl.i+"/"+P.fl.done;if(seenFl&&fk!==seenFl&&P.phase==="flash"&&P.fl.i>=0)(P.fl.done>P.fl.i?SFX.gong:SFX.flash)();seenFl=fk;
-  const rv=(P.final||[]).filter(Boolean).length;if(rv>seenRev)(rv>=NP?SFX.win:SFX.deal)();seenRev=rv;
+  if(seenFeed!=null&&top&&top!==seenFeed&&!["deal","sold","bounce"].includes(P.feed[0].k))SFX.tap();seenFeed=top||"";
   if(P.sfx!==seenSfx){if(seenSfx!==null&&P.sfx)SFX.win();seenSfx=P.sfx;}}
 
 /* ---- sounds, made by the browser, projector only ---- */
 let ac=null;const aud=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();}catch(e){}return PUB&&PUB.snd?ac:null;};
 function tone(f,at,d,type,vol,to){const a=aud();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.2,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+0.05);}
 const dha=(t,v)=>{tone(150,t,0.28,"sine",v||0.5,58);tone(900,t,0.05,"square",0.05,300);},tin=(t,v)=>tone(520,t,0.12,"triangle",v||0.25,430);
-const SFX={tap(){tin(0,.12);},deal(){dha(0);tin(.14);tin(.24);dha(.36);tone(1046,.42,.5,"triangle",.12);},sold(){dha(0);dha(.16);dha(.32,.6);tone(784,.4,.6,"triangle",.14);tone(1175,.5,.7,"triangle",.12);},bounce(){tone(300,0,.35,"sawtooth",.12,120);tone(200,.3,.5,"sawtooth",.12,70);},
+function hiss(at,d,vol,f0,f1){const a=aud();if(!a)return;const t=a.currentTime+at,n=a.sampleRate*d|0,bf=a.createBuffer(1,n,a.sampleRate),x=bf.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=bf;f.type="bandpass";f.Q.value=.8;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+d*.35);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(a.destination);s.start(t);}
+const SFX={curtain(){hiss(0,1,.22,300,1100);dha(.92,.6);},reveal(){hiss(0,1.1,.16,900,260);[523,659,784].forEach((f,i)=>tone(f,.15+i*.12,.9,"triangle",.1));},stamp(){hiss(0,.25,.1,1800,500);dha(.42,.7);tone(90,.42,.3,"square",.12,50);tin(.75);tin(.87);tone(1046,.95,.5,"triangle",.1);},
+  roll(d){for(let t=0,i=0;t<d;t+=.075,i++)i%2?tin(t,.05+.18*t/d):dha(t,.12+.35*t/d);},pop(){tone(120,0,.3,"sine",.16,45);hiss(.02,.5,.07,2400,700);},tap(){tin(0,.12);},deal(){dha(0);tin(.14);tin(.24);dha(.36);tone(1046,.42,.5,"triangle",.12);},sold(){dha(0);dha(.16);dha(.32,.6);tone(784,.4,.6,"triangle",.14);tone(1175,.5,.7,"triangle",.12);},bounce(){tone(300,0,.35,"sawtooth",.12,120);tone(200,.3,.5,"sawtooth",.12,70);},
   flash(){[0,.18,.36].forEach(t=>{tone(880,t,.12,"square",.1);tone(660,t+.09,.1,"square",.1);});dha(.56,.6);},gong(){tone(110,0,2.2,"sine",.45,98);tone(220,0,1.6,"triangle",.14,196);},tick(){tone(1200,0,.04,"square",.05);},
   win(){[0,.15,.3,.38,.53,.68,.83,.91].forEach((t,i)=>i%3===2?tin(t):dha(t));[523,659,784,1046].forEach((f,i)=>tone(f,.95+i*.14,.9,"triangle",.18));}};
 
@@ -745,18 +970,18 @@ const A={
   cheque(id){const n=$("#cq_"+id).value.trim();act((m,t)=>EN.takeCheque(m,id,n,t),"Signed. Send the cheque to the bank desk.");},drop(id){act((m,t)=>EN.dropDeal(m,id,t));},
   reqok(p,id){const q=requests().find(x=>x.id===id);if(q)act((m,t)=>{const e=q.k==="loan"?EN.giveLoan(m,q.p,q.a,t):EN.giveOd(m,q.p,t);if(e)return e;(m.reqDone[q.p]=m.reqDone[q.p]||{})[id]="yes";},"Approved.");},
   reqno(p,id){act((m,t)=>{(m.reqDone[p]=m.reqDone[p]||{})[id]="no";EN.alertTo(m,+p,t,"The bank said no to your request. Talk to the banker.","bad");},"Declined.");},
-  dep(id){const r=Math.random();act((m,t)=>EN.deposit(m,id,t,r),"Clearing has started.");},sel(x){UI.sel=UI.sel===+x?null:+x;render();},
+  appr(id){act((m,t)=>EN.approve(m,id,t),"Approved. The vendor is paid.");},sel(x){UI.sel=UI.sel===+x?null:+x;render();},
   bloan(){const a=+$("#bl").value,p=UI.sel;$("#bl").value="";act((m,t)=>EN.giveLoan(m,p,a,t),"Loan given.");},bod(){const p=UI.sel;act((m,t)=>EN.giveOd(m,p,t),"Overdraft approved.");},
   fix(){const a=+$("#fxa").value,n=$("#fxn").value.trim(),p=UI.sel;if(!a||!n)return say2("Type an amount and a reason.",1);$("#fxa").value="";$("#fxn").value="";act((m,t)=>{EN.post(m,p,a,"Correction: "+n,t);},"Entry added.");},
   jp(x){UI.judge=+x;UI.jt="marks";render();},jrank(){UI.jt="rank";render();},
   mk(id,y){const p=UI.judge,k=G.marks.find(x=>x.id===id);act(m=>{const v=EN.marksOf(m,p).by[id];(m.marks[p]=m.marks[p]||{})[id]=Math.min(k.max,Math.max(0,(v==null?(+y>0?0:1):Math.round(v))+ +y));});},
   dtab(x){UI.deskTab=x;render();},go(x){act((m,t)=>GO[x](m,t),STAGE[x]);},
   arm(x){if(UI.arm!==x){UI.arm=x;clearTimeout(UI.armT);UI.armT=setTimeout(()=>{UI.arm="";render();},5000);return render();}UI.arm="";clearTimeout(UI.armT);
-    if(GO[x])return A.go(x);if(x==="pay")return A.pay();if(x==="codes")return A.codes();
-    if(x==="reopen")return act((m,t)=>{if(m.settled)return "Vendors are already paid.";clearStage(m,"market");m.clock=mkClock("Market closes in",5,t);});
+    if(GO[x])return A.go(x);if(x==="pay")return A.pay();if(x.startsWith("bnc:"))return act((m,t)=>EN.bounce(m,x.slice(4),t),"The cheque bounced.");if(x==="codes")return A.codes();
+    if(x==="reopen")return act((m,t)=>{if(m.settled)return "Vendors are already paid in full.";clearStage(m,"market");m.clock=mkClock("Market closes in",5,t);});
     if(x==="reset")return act(m=>{const f=EN.fresh();f.rev=m.rev;f.snd=m.snd;f.players.forEach((p,i)=>{p.name=m.players[i].name;p.code=m.players[i].code;});for(const k in m)delete m[k];Object.assign(m,f);},"The round is reset.").then(ok=>{if(ok){DB.set("wedding/in",null).catch(()=>{});UI.deskTab="run";render();}});
-    if(x.startsWith("undo:"))return act((m,t)=>{const d=EN.dealById(m,x.slice(5));if(!d)return false;m.cheques.forEach(q=>{if(q.d!==d.id)return;if(q.s==="cleared")EN.post(m,d.p,q.a,"Cheque returned: "+V[d.v].name,t);q.s="void";});d.s="dropped";EN.alertTo(m,d.p,t,"Your deal with "+V[d.v].name+" was cancelled by the organisers.","warn");},"Deal cancelled.");render();},
-  pay(){act((m,t)=>EN.settle(m,t),"All vendors are paid.");},codes(){act(newCodes,"New codes are ready.");},cards:printCards,
+    if(x.startsWith("undo:"))return act((m,t)=>{const d=EN.dealById(m,x.slice(5));if(!d)return false;m.cheques.forEach(q=>{if(q.d!==d.id)return;if(q.s==="paid")EN.post(m,d.p,q.a,"Cheque returned: "+V[d.v].name,t);q.s="void";});d.s="dropped";EN.alertTo(m,d.p,t,"Your deal with "+V[d.v].name+" was cancelled by the organisers.","warn");},"Deal cancelled.");render();},
+  pay(){act((m,t)=>EN.settle(m,t),"Approved. All vendors are paid in full.");},codes(){act(newCodes,"New codes are ready.");},cards:printCards,
   lots(){act(m=>{const open=G.clients.flatMap(c=>Array(Math.max(0,2-m.players.filter(p=>p.client===c.id).length)).fill(c.id));const o=shuffle(open);m.players.forEach(p=>{if(!p.client)p.client=o.pop()||null;});},"Drawn by lot.");},
   ck(x){act((m,t)=>{const c=m.clock;if(!c)return false;if(x==="pause"){c.left=Math.max(0,c.end-t);c.run=false;}else if(x==="run"){c.end=t+c.left;c.run=true;}else{const d=+x*60000;if(c.run)c.end=Math.max(t,c.end+d);else c.left=Math.max(0,c.left+d);}});},
   turn(x){act((m,t)=>{const r=m.run,pit=m.phase==="pitch";if(!r)return false;if(x==="talk"){r.step="talk";m.clock=mkClock(pit?"Pitch":"Explaining",pit?G.time.talk:G.time.explain,t);}
@@ -783,10 +1008,11 @@ document.addEventListener("change",async e=>{const i=e.target.dataset.i,k=e.targ
   if(i==="alloc")act(m=>{m.players[+k].client=v||null;});
   if(i==="script"){const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(s.kind!=="band-baaja-budget-script"||!s.flashes||!s.floors)throw 0;await DB.set("wedding/script",JSON.stringify(s));say2("Script loaded.");}catch(x){say2("That is not the wedding script file, or it could not be saved.",1);}}});
 let lastTick="";
-setInterval(()=>{const t=now();document.querySelectorAll(".clock").forEach(e=>{if(!e.dataset.end)return;const l=Math.max(0,e.dataset.end-t);const s=mmss(l);if(e.textContent!==s)e.textContent=s;e.classList.toggle("low",l<30000);e.classList.toggle("zero",l<=0);});
+setInterval(()=>{const t=now();document.querySelectorAll(".clock").forEach(e=>{if(!e.dataset.end)return;const l=Math.max(0,e.dataset.end-t);const s=mmss(l);if(e.dataset.s!==s){e.dataset.s=s;e.innerHTML=digits(s);}e.classList.toggle("low",l<30000);e.classList.toggle("zero",l<=0);});
   if(view()==="screen"&&PUB&&PUB.phase==="flash"&&PUB.fl.done<=PUB.fl.i){const s=Math.ceil((PUB.fl.closeAt-t)/1000);if(s<=10&&s>0&&s!==lastTick){lastTick=s;SFX.tick();}}
-  drive();},250);
-window.addEventListener("hashchange",()=>{lastKey="";render();});
+  tickRings(t);if(view()==="screen"&&PUB)warnTime(PUB);drive();},250);
+window.addEventListener("resize",()=>{if(view()==="screen")fitScreen();});
+window.addEventListener("hashchange",()=>{lastKey="";stageNow="";seen=null;mine=null;clearMoments();render();});
 try{UI.stall=localStorage.getItem("bbb-stall")||null;}catch(e){}
 connect();
 </script>
